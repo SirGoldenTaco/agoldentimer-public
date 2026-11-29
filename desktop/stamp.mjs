@@ -1,0 +1,17 @@
+import * as ResEdit from 'resedit';
+import * as PE from 'pe-library';
+import fs from 'fs';
+const exe = PE.NtExecutable.from(fs.readFileSync('dist/aGoldenTimer/aGoldenTimer-win_x64.exe'), {ignoreCert:true});
+const res = PE.NtExecutableResource.from(exe);
+const ico = ResEdit.Data.IconFile.from(fs.readFileSync('app/icons/app.ico'));
+const groups = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
+const gid = groups.length ? groups[0].id : 1, lang = groups.length ? groups[0].lang : 1033;
+ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, gid, lang, ico.icons.map(i=>i.data));
+let vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0] || ResEdit.Resource.VersionInfo.createEmpty();
+const L={lang:1033,codepage:1200};
+vi.setStringValues(L,{FileDescription:'aGoldenTimer',ProductName:'aGoldenTimer',CompanyName:'aGolden',InternalName:'aGoldenTimer',OriginalFilename:'aGoldenTimer.exe',LegalCopyright:''});
+const RUN=parseInt(process.env.GITHUB_RUN_NUMBER||'0',10); vi.setFileVersion(1,RUN,0,0,1033); vi.setProductVersion(1,RUN,0,0,1033);
+vi.outputToResourceEntries(res.entries);
+res.outputResource(exe);
+fs.writeFileSync('aGoldenTimer.exe', Buffer.from(exe.generate()));
+console.log('ok groups', groups.length);

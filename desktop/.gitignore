@@ -1,0 +1,8 @@
+app/index.html
+bin/
+dist/
+node_modules/
+FlipAndFuse.exe
+.tmp/
+neutralinojs.log
+app/js/

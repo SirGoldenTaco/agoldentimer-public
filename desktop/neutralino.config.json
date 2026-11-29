@@ -1,0 +1,63 @@
+{
+  "applicationId": "local.agolden.timer.public",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 47833,
+  "documentRoot": "/app/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "logging": {
+    "enabled": false,
+    "writeToLogFile": false
+  },
+  "nativeAllowList": [
+    "app.exit",
+    "os.execCommand",
+    "os.getEnv",
+    "filesystem.writeFile",
+    "filesystem.getStats",
+    "window.show",
+    "window.hide",
+    "window.unminimize",
+    "os.setTray",
+    "window.minimize",
+    "window.focus",
+    "window.maximize",
+    "window.unmaximize",
+    "window.isMaximized",
+    "window.setAlwaysOnTop",
+    "window.setFullScreen",
+    "window.exitFullScreen",
+    "window.getPosition",
+    "window.getSize",
+    "window.move",
+    "window.setSize",
+    "window.minimize",
+    "window.isMinimized"
+  ],
+  "modes": {
+    "window": {
+      "title": "aGoldenTimer",
+      "width": 1100,
+      "height": 860,
+      "minWidth": 460,
+      "minHeight": 500,
+      "center": true,
+      "icon": "/app/icons/appIcon.png",
+      "enableInspector": false,
+      "resizable": true,
+      "exitProcessOnClose": false,
+      "useSavedState": true
+    }
+  },
+  "cli": {
+    "binaryName": "aGoldenTimer",
+    "resourcesPath": "/app/",
+    "extensionsPath": "/extensions/",
+    "binaryVersion": "6.10.0",
+    "clientVersion": "6.10.0",
+    "clientLibrary": "/app/js/neutralino.js"
+  }
+}
