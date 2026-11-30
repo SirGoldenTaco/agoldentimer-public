@@ -13,6 +13,10 @@ Free and open source. The downloads are built from the code in this repository b
 
 <sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in).</sub>
 
+## First start
+
+The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+
 ## What it does
 
 - **Coin flip and dice:** d3 to d20: call heads or tails, *Best of 3*, a built-in coin sound or your own, stats and the last 10 flips and rolls.
@@ -124,6 +128,10 @@ That's the complete list of addresses in the code. There's no account, no ads, n
   ```
 
 ## Removing it
+
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
+
+**By hand:**
 
 **Windows:** Close it (also from the tray) and delete `aGoldenTimer.exe`. Its data goes with the app's WebView storage; [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public)'s Uninstall removes it all.
 

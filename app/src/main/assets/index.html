@@ -1,6 +1,10 @@
 <!doctype html>
 <html class="ff" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>aGoldenTimer</title>
+<!-- aGolden start setup, first paint: the app's screen stays hidden until the start setup is up (only the first time
+     and once after an update); the start setup block at the end of the page does the rest -->
+<script id="ag-setup-early">try{if(localStorage.getItem("ag-setup-done")!=="1"&&!/[?&]editor=/.test(location.search))document.documentElement.classList.add("agsu-wait")}catch(e){}</script>
+<style id="ag-setup-early-css">html.agsu-wait body>*:not(#ag-setup-o){visibility:hidden!important}</style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -447,6 +451,7 @@ select option:disabled{color:var(--muted)}
     <label class="toggle" id="dogWrap" hidden><input type="checkbox" id="dogOpt"> Reopen the app if it's closed while a timer runs</label>
     <label class="toggle" id="trayWrap" hidden><input type="checkbox" id="trayOpt"> Minimize to the system tray <span style="opacity:.7">(the minimize button hides the window next to the clock)</span></label>
     <label class="toggle" id="trayCloseWrap" hidden><input type="checkbox" id="trayCloseOpt"> Close to the system tray <span style="opacity:.7">(the X hides the window instead of quitting; quit from the icon next to the clock)</span></label>
+    <label class="toggle" id="askQuitWrap" hidden><input type="checkbox" id="askQuitOpt"> Ask before quitting <span style="opacity:.7">(the X, when it doesn't close to the tray, and Quit ask first)</span></label>
     <label class="toggle" id="startWrap" hidden><input type="checkbox" id="startOpt"> <span id="startName">Start with Windows</span> <span style="opacity:.7">(opens hidden when you sign in: in the tray if one of the tray switches is on, otherwise minimized)</span></label>
     <label class="toggle" id="bubbleWrap" hidden><input type="checkbox" id="bubbleOpt"> Floating bubble</label>
     <h3 class="set-h">Log</h3>
@@ -1283,7 +1288,10 @@ function actOn(id,a){
   else if(a==="add"){const add=60000,e=getE(t.id);
     if(t.state==="running"){const left=t.endAt-now;const inc=Math.min(add,MAX_MS-left);if(inc<=0)return;t.endAt+=inc;t.dur+=inc;if(e)e.dur+=inc;}
     else if(t.state==="paused"){const inc=Math.min(add,MAX_MS-t.remain);if(inc<=0)return;t.remain+=inc;t.dur+=inc;if(e)e.dur+=inc;}}
-  else if(a==="cancel"){logFinish(t.id,"cancelled");alarmDone(t);removeT(t.id);}
+  else if(a==="cancel"){logFinish(t.id,"cancelled");
+    // an alarm's countdown: Cancel switches that alarm off (it used to skip only this ringing, so the next one came straight back)
+    const al=t.alarm&&(TT.alarms||[]).find(x=>x.id===t.alarm); if(al){al.on=false;al.last=Math.min(al.last||0,now);}
+    removeT(t.id); renderAlarms();}
   else if(a==="dismiss"){alarmDone(t);removeT(t.id);}
   else if(a==="again"){removeT(t.id);startTimer({label:t.label,cat:t.cat,dur:t.dur});}
   tSave(); renderActive(); renderTLog(); syncNative(); updateAlarmSound();
@@ -1328,6 +1336,7 @@ function armAlarms(){
   if(!TT.ready||!TT.alarms)return false;
   const now=Date.now(); let changed=false;
   TT.alarms.forEach(a=>{
+    if((a.last||0)>now){a.last=now;changed=true;}   // a "last rang" in the future (left by the old Cancel): it would skip days
     const mine=TT.active.filter(t=>t.alarm===a.id);
     if(!a.on){                                  // switched off: drop the countdown (a ringing one stays until dismissed)
       mine.filter(t=>t.state!=="ringing").forEach(t=>{const e=getE(t.id);if(e){e.status="cancelled";e.end=now;}removeT(t.id);changed=true;});
@@ -1432,11 +1441,13 @@ function renderActive(){
       :'<span data-left-t>'+fmt(Math.max(0,left))+'</span><small>'+(t.state==="paused"?"Paused · ":"")+'of '+fmt(t.dur)+'</small>';
     const pill=t.state==="ringing"?'<span class="pill completed">Done</span>':(t.state==="paused"?'<span class="pill paused">Paused</span>':'<span class="pill running">Running</span>');
     const startTxt=e.start?'<span class="tt">Started <b>'+clockS(e.start)+'</b></span>':'';
-    const endTxt=t.state==="running"?'<span class="tt">Est. done <b>'+(e.pausedMs?clockU(t.endAt):fin)+'</b></span>'
+    const day=t.state==="running"&&new Date(t.endAt).toDateString()!==new Date(now).toDateString()?new Date(t.endAt).toLocaleDateString([],{weekday:"short"})+" ":"";
+    const endTxt=t.state==="running"?'<span class="tt">'+(t.alarm?"Rings":"Est. done")+' <b>'+day+(e.pausedMs?clockU(t.endAt):fin)+'</b></span>'
       :t.state==="paused"?'<span class="tt">Paused <b>'+(e.pauseAt?clockS(e.pauseAt):"")+'</b></span>'
       :'<span class="tt">Completed <b>'+fin+'</b></span>';
     const btns=t.state==="ringing"
       ?'<button class="primary" data-a="dismiss">Dismiss</button><button data-a="again">Run again</button>'
+      :t.alarm&&t.state==="running"?'<button data-a="cancel">Turn off this alarm</button>'      // an alarm at a set time: no pause or +1 min
       :(t.state==="running"?'<button data-a="pause">Pause</button>':'<button data-a="resume">Resume</button>')+'<button data-a="add">+1 min</button><button data-a="cancel">Cancel</button>';
     return '<div class="tcard s-'+esc(t.state)+'" data-id="'+esc(t.id)+'"><div class="tchead"><span class="dot" style="background:'+catColor(t.cat)+'"></span><b>'+esc(t.label)+'</b>'+pill+'</div>'+
       '<div class="tcleft">'+big+'</div><div class="fuse"><span data-bar style="width:'+pct+'%"></span></div>'+
@@ -1929,12 +1940,11 @@ initTimers();
     document.getElementById("ffOneClose").onclick=()=>Neutralino.app.exit();
     document.getElementById("ffOneKill").onclick=async()=>{for(const p of others){try{await killCopy(p);}catch(e){}} box.remove();};
   }catch(e){}})();
-  // Watchdog on the PC: closing the window while a timer runs only minimizes it, so the timer keeps going and rings.
+  // The X: only "Close to the system tray" decides. On: it hides next to the clock (a running timer keeps going and rings).
+  // Off: it quits, always (timers are saved with their end times, so they carry on when it's opened again).
   try{Neutralino.events.on("windowClose",()=>{
-    let run=false; try{run=state==="running"||(TT.active||[]).some(t=>t.state==="running");}catch(e){}
     if(closeOn()){toTray().catch(()=>Neutralino.app.exit());}
-    else if(run){(trayOn()?toTray():Neutralino.window.minimize()).catch(()=>Neutralino.app.exit());}
-    else Neutralino.app.exit();
+    else askThenQuit();
   });}catch(e){}
   // "Minimize to the system tray": the minimize button hides the window next to the clock; the icon's menu brings it back.
   let trayUp=false, trayBusy=false;
@@ -1942,12 +1952,26 @@ initTimers();
   const traySet=async()=>{try{await Neutralino.os.setTray(trayWant()?{icon:"/app/icons/appIcon.png",menuItems:[{id:"show",text:"Show aGoldenTimer"},{id:"sep",text:"-"},{id:"quit",text:"Quit"}]}:{menuItems:[]});trayUp=trayWant();}catch(e){trayUp=false;}};
   const toTray=async()=>{if(!trayUp)await traySet(); if(!trayUp)return Neutralino.window.minimize(); return Neutralino.window.hide();};
   const fromTray=async()=>{try{await Neutralino.window.show();try{if(await Neutralino.window.isMinimized())await Neutralino.window.unminimize();}catch(e){}await Neutralino.window.focus();}catch(e){}};
-  try{Neutralino.events.on("trayMenuItemClicked",ev=>{const id=ev&&ev.detail&&ev.detail.id; if(id==="show")fromTray(); else if(id==="quit")Neutralino.app.exit();});}catch(e){}
+  try{Neutralino.events.on("trayMenuItemClicked",ev=>{const id=ev&&ev.detail&&ev.detail.id; if(id==="show")fromTray(); else if(id==="quit"){fromTray(); askThenQuit();}});}catch(e){}
   const trayCheck=async()=>{if(!trayOn()||trayBusy)return; trayBusy=true; try{if(await Neutralino.window.isMinimized())await toTray();}catch(e){} trayBusy=false;};
   try{Neutralino.events.on("windowMinimize",trayCheck);}catch(e){}
   setInterval(trayCheck,1000);                    // also covers builds that don't announce a minimize
   $("trayWrap").hidden=false; $("trayOpt").checked=trayOn();
   $("trayOpt").onchange=()=>{store.set("ff.d.tray",$("trayOpt").checked); traySet();};
+  // "Ask before quitting" (off at first): the X (when it doesn't close to the tray) and Quit ask "Quit aGoldenTimer?" first
+  const askOn=()=>store.get("ff.d.askQuit",false)===true;
+  function askThenQuit(){
+    if(!askOn()) return Neutralino.app.exit();
+    if(document.getElementById("ffAskQuit")) return;
+    const box=document.createElement("div"); box.id="ffAskQuit"; box.style.cssText="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center";
+    box.innerHTML='<div style="background:#10241d;border:1px solid #e3b04b;border-radius:14px;max-width:380px;padding:20px;color:#eef3ea;font-family:var(--f-body)"><b style="font-size:18px;color:#e3b04b">Quit aGoldenTimer?</b><p style="opacity:.8;margin:8px 0 16px">Settings → Ask before quitting turns this question off.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="ffAqNo">Cancel</button><button type="button" id="ffAqYes">Quit</button></div></div>';
+    document.body.appendChild(box);
+    document.getElementById("ffAqNo").onclick=()=>box.remove();
+    document.getElementById("ffAqYes").onclick=()=>Neutralino.app.exit();
+    try{document.getElementById("ffAqYes").focus();}catch(e){}
+  }
+  $("askQuitWrap").hidden=false; $("askQuitOpt").checked=askOn();
+  $("askQuitOpt").onchange=()=>store.set("ff.d.askQuit",$("askQuitOpt").checked);
   $("trayCloseWrap").hidden=false; $("trayCloseOpt").checked=closeOn();
   $("trayCloseOpt").onchange=()=>{store.set("ff.d.trayClose",$("trayCloseOpt").checked); traySet();};
   if(trayWant())traySet();
@@ -1977,6 +2001,50 @@ initTimers();
       else await Neutralino.os.execCommand('reg.exe delete "'+RUN+'" /v "'+idOf(f)+'" /f');};
     get().then(v=>{if(v===null)return; $("startName").textContent=LNX?"Start when I sign in":"Start with Windows"; $("startWrap").hidden=false; $("startOpt").checked=v;
       $("startOpt").onchange=async()=>{await set($("startOpt").checked); $("startOpt").checked=!!(await get());};},()=>{});
+    // Settings → Danger zone (the shared card): Reset the app and Uninstall, after 3 presses and this pop-up's Yes.
+    // Reset: the timers, log and settings this app keeps are cleared and it opens again. Uninstall: it closes, then one
+    // visible command window deletes its own program file, shortcuts and own install folder (and, for "delete its
+    // settings", the folders it keeps its data in). Nothing else on the computer is touched.
+    window.agDanger={
+      info:async()=>{const f=await selfFile();return {can:{reset:true,uninstall:!!f,uninstallAll:!!f},exe:f};},
+      run:async(what)=>{
+        const f=await selfFile(), name="aGoldenTimer";
+        const T={reset:["Reset "+name+"?","Every timer, the log and every setting are deleted, and "+name+" starts fresh. Files you saved stay."],
+          uninstall:["Uninstall "+name+"?",name+" closes and is deleted from this computer:\n"+f+"\n\nIts settings stay in case you install it again."],
+          uninstallAll:["Uninstall "+name+" and delete its settings?",name+" closes and is deleted from this computer:\n"+f+"\n\nIts timers, log and settings are deleted too."]}[what];
+        if(!T)return {ok:false};
+        let yes=false; try{yes=(await Neutralino.os.showMessageBox(T[0],T[1],"YES_NO","WARNING"))==="YES";}catch(e){yes=confirm(T[0]+"\n\n"+T[1]);}
+        if(!yes)return {ok:false,cancelled:true};
+        try{await set(false);}catch(e){}
+        if(what==="reset"){try{localStorage.clear();sessionStorage.clear();}catch(e){} location.reload(); return {ok:true};}
+        if(!f)return {ok:false,note:"This copy wasn't started from an installed file."};
+        const me=Number(NL_PID), base=f.split(/[\\/]/).pop(), dir=f.replace(/[\\/][^\\/]*$/,"");
+        if(LNX){
+          const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'";
+          let home="";try{home=String(await Neutralino.os.getEnv("HOME")||"");}catch(e){}
+          const data=[home+"/.local/share/"+base.replace(/\.appimage$/i,"")];
+          const sh="while kill -0 "+me+" 2>/dev/null; do sleep 0.4; done; sleep 0.5; rm -f "+q(f)+"; for x in "+q(home+"/.local/share/applications")+"/*.desktop "+q(home+"/.config/autostart")+"/*.desktop; do [ -f \"$x\" ] && grep -qF "+q(f)+" \"$x\" && rm -f \"$x\"; done"+(what==="uninstallAll"?"; rm -rf "+data.map(q).join(" "):"");
+          await Neutralino.os.execCommand("nohup sh -c "+q(sh)+" >/dev/null 2>&1 &",{background:true});
+        }else{
+          // one plain, visible command window after it quits: its own .exe, its WebView2 / .tmp folders next to it, its
+          // own install folder (only %LOCALAPPDATA%\Programs\aGolden…, never Downloads, Desktop or any other folder),
+          // its Start menu / desktop shortcut (its own name) and, for "delete its settings", its data folders
+          const env=async n=>String(((await Neutralino.os.execCommand("cmd /c echo %"+n+"%")).stdOut)||"").trim();
+          const roam=await env("APPDATA"), local=await env("LOCALAPPDATA"), desk=await env("USERPROFILE")+"\\Desktop";
+          const progs=(local+"\\Programs").toLowerCase(), own=dir.toLowerCase().indexOf(progs+"\\")===0&&dir.slice(progs.length+1).indexOf("\\")<0&&/^agolden/i.test(dir.slice(progs.length+1));
+          const nm=base.replace(/\.exe$/i,""), data=[roam+"\\"+base, local+"\\"+base, roam+"\\"+nm];
+          const Q=x=>'"'+x+'"', W="timeout /t 3 /nobreak >nul", twice=(c,x)=>c+" & if exist "+Q(x)+" ("+W+" & "+c+")";
+          const lnk=[roam+"\\Microsoft\\Windows\\Start Menu\\Programs\\"+name+".lnk", roam+"\\Microsoft\\Windows\\Start Menu\\Programs\\"+nm+".lnk", desk+"\\"+name+".lnk", desk+"\\"+nm+".lnk"];
+          const parts=["title Removing "+name+"...","echo Removing "+name+"...",W,twice("del /f /q "+Q(f),f),twice("rmdir /s /q "+Q(f+".WebView2"),f+".WebView2")]
+            .concat(lnk.map(x=>"del /f /q "+Q(x)+" 2>nul"))
+            .concat(own?[twice("rmdir /s /q "+Q(dir),dir)]:[])
+            .concat(what==="uninstallAll"?data.map(x=>twice("rmdir /s /q "+Q(x),x)):[])
+            .concat(["echo.","echo "+name+" is uninstalled"+(what==="uninstallAll"?", with its settings.":". Its settings are kept in case you install it again."),"timeout /t 4 >nul"]);
+          await Neutralino.os.execCommand('cmd /c start "Removing '+name+'" cmd /c "'+parts.join(" & ")+'"',{background:true});
+        }
+        await Neutralino.app.exit(); return {ok:true};
+      }
+    };
     // opened by it: hidden (in the tray if there is one, otherwise minimized)
     if(window.NL_ARGS&&NL_ARGS.indexOf("--hidden")>=0)setTimeout(()=>{(trayWant()?toTray():Neutralino.window.minimize()).catch(()=>{});},300);
   })();
@@ -2019,26 +2087,19 @@ initTimers();
       const dir=String(window.NL_PATH||"").replace(/\//g,"\\").replace(/\\$/,"");
       let exe=String((window.NL_ARGS&&NL_ARGS[0])||"").replace(/\//g,"\\");
       if(!/\.exe$/i.test(exe)||exe.indexOf("\\")<0)exe=dir+"\\aGoldenTimer.exe";
-      const tmp=dir+"\\aGoldenTimer.update.exe", ps1=dir+"\\aGoldenTimer.update.ps1";
+      const tmp=dir+"\\aGoldenTimer.update.exe";
       // curl.exe ships with Windows 10/11 and drops the token when GitHub redirects to the file host
       const dl=await Neutralino.os.execCommand('curl.exe -sSL --fail '+(D.token?'-H "Authorization: Bearer '+D.token+'" ':'')+'-H "Accept: application/octet-stream" -o "'+tmp+'" "'+pending.url+'"');
       if(dl.exitCode!==0)throw new Error("download failed (code "+dl.exitCode+")");
       const st=await Neutralino.filesystem.getStats(tmp);
       if(!st||st.size<1000000||(pending.size&&st.size!==pending.size))throw new Error("the download looks incomplete");
-      // after the app closes: replace the exe (retrying while Windows lets go of it), reopen it as a normal
-      // standalone app (no terminal window), then delete this script. Runs hidden.
-      const q=x=>"'"+String(x).replace(/'/g,"''")+"'";
-      const script=["$ErrorActionPreference = 'SilentlyContinue'",
-        "$exe = "+q(exe), "$new = "+q(tmp),
-        "for ($i = 0; $i -lt 30; $i++) {",
-        "  Start-Sleep -Milliseconds 700",
-        "  try { Move-Item -LiteralPath $new -Destination $exe -Force -ErrorAction Stop; break } catch {}",
-        "}",
-        "Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe)",
-        "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force"].join("\r\n");
-      await Neutralino.filesystem.writeFile(ps1,script);
+      // after the app closes: ONE visible command window ("Updating aGoldenTimer…") puts the new .exe in place (trying
+      // again while Windows lets go of the old one) and opens it. No PowerShell, no script file, nothing hidden.
+      const Q=x=>'"'+x+'"', W="timeout /t 2 /nobreak >nul";
+      const mv="move /y "+Q(tmp)+" "+Q(exe)+" >nul", again=" & if exist "+Q(tmp)+" ("+W+" & "+mv+")";
+      const parts=["chcp 65001 >nul","title Updating aGoldenTimer...","echo Updating aGoldenTimer...",W,mv+again+again+again,"start \"\" /d "+Q(dir)+" "+Q(exe)];
       say("Restarting to finish the update…");
-      await Neutralino.os.execCommand('powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "'+ps1+'"',{background:true});
+      await Neutralino.os.execCommand('cmd /c start "Updating aGoldenTimer" cmd /c "'+parts.join(" & ")+'"',{background:true});
       setTimeout(()=>Neutralino.app.exit(),400);
     }catch(e){busy=false;say("Update didn't finish: "+e.message+". Tap Check for updates to try again.");}
   }
@@ -2115,6 +2176,30 @@ initTimers();
     busyWin=false;
   }
   window.ffDesktopRaise=raise;
+  /* where the window was: kept in aGoldenTimer's own storage (its settings folder), not in a .tmp folder beside the exe
+     (Neutralino's own "saved state" wrote .tmp\window_state.config.json next to the exe, so it's off). Put back when it
+     opens; looked at every 2 s while it's open (not while minimized, hidden or raised for an alarm). */
+  (async()=>{
+    const s0=store.get("ff.d.win",null);
+    try{
+      if(s0&&s0.w>=300&&s0.h>=300&&typeof s0.x==="number"&&s0.x>-200&&s0.y>-50&&s0.x<20000&&s0.y<20000){
+        await W.setSize({width:Math.round(s0.w),height:Math.round(s0.h)}); await W.move(Math.round(s0.x),Math.round(s0.y));
+        if(s0.max) await W.maximize();
+      }
+    }catch(e){}
+    let last=JSON.stringify(s0||{});
+    setInterval(async()=>{
+      if(raised||busyWin||document.hidden)return;
+      try{
+        if(W.isMinimized&&await W.isMinimized())return;
+        const max=await W.isMaximized(), cur=store.get("ff.d.win",{})||{};
+        const next=max?Object.assign({},cur,{max:true}):(()=>null)();
+        let v=next;
+        if(!max){const p=await W.getPosition(),z=await W.getSize(); if(!p||!z||!z.width)return; v={x:p.x,y:p.y,w:z.width,h:z.height,max:false};}
+        const t=JSON.stringify(v); if(t!==last){last=t; store.set("ff.d.win",v);}
+      }catch(e){}
+    },2000);
+  })();
   setInterval(()=>{const ringing=!!alarmLoop;
     if(ringing&&!raised&&($("frontOpt").checked||$("flashOpt").checked))raise(true);
     else if(!ringing&&raised)raise(false);},300);
@@ -2166,6 +2251,525 @@ var SYNC = {on:false, dev:"", others:{}};
 var rndOwner = null;
 </script>
 
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<!-- aGolden start setup: the first time the app opens on a device, a step-by-step walk through every group of settings
+     (the app's own Settings cards, live), with Back / Next / Skip the start setup; Settings → Start setup runs it again.
+     Same block in every aGolden app. -->
+<script id="ag-setup">
+(function () {
+  var KEY = "ag-setup-done";
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var APP = (document.querySelector("script[data-agname]") || { getAttribute: function () { return document.title; } }).getAttribute("data-agname") || document.title || "";
+  var T = FR ? { h: "Configuration de départ", run: "Refaire la configuration de départ", runWhy: "Passe en revue tous les réglages, un groupe à la fois.", skip: "Passer la configuration", back: "Retour", next: "Suivant", done: "Terminer",
+      welcome: "Bienvenue dans ", upd: "Si vous venez de mettre l'app à jour, vos réglages sont gardés tels quels : ces écrans les montrent comme ils sont maintenant.", hello: "Quelques écrans passent en revue tous les réglages, un groupe à la fois. Changez ce que vous voulez, ou laissez tout comme c'est : rien ne change si vous ne le changez pas.", again: "Vous pourrez refaire cette configuration en tout temps : Réglages → Configuration de départ.",
+      step: "Étape ", of: " sur ", end: "Tout est prêt", endWhy: "Vos choix sont enregistrés. Tout se change plus tard dans Réglages.", start: "Commencer" }
+    : { h: "Start setup", run: "Run the start setup again", runWhy: "Goes through every setting again, one group at a time.", skip: "Skip the start setup", back: "Back", next: "Next", done: "Done",
+      welcome: "Welcome to ", upd: "If you just updated from an older version, your settings are kept as they are: these screens show them as they are now.", hello: "A few screens go through every setting, one group at a time. Change what you want, or leave everything as it is: nothing changes unless you change it.", again: "You can run this again any time: Settings → Start setup.",
+      step: "Step ", of: " of ", end: "All set", endWhy: "Your choices are saved. Everything can be changed later in Settings.", start: "Start" };
+  var done = function () { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return true; } };
+  var setDone = function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} };
+  /* The first open (and the one after an update): the app's own screen never shows before the start setup. Its content
+     stays hidden (the page's background only) from the first paint (the small ag-setup-early part in <head>) until the
+     setup is on screen, or for at most a few seconds if the setup can't open yet (e.g. Settings needs a sign-in first). */
+  var veil = function (on) { document.documentElement.classList.toggle("agsu-wait", !!on); };
+  if (!document.getElementById("ag-setup-early-css")) { var vs = document.createElement("style"); vs.id = "ag-setup-early-css"; vs.textContent = "html.agsu-wait body>*:not(#ag-setup-o){visibility:hidden!important}"; document.head.appendChild(vs); }
+  if (!done() && !/[?&]editor=/.test(location.search)) { veil(true); setTimeout(function () { veil(false); }, 4000); } else veil(false);
+  /* where Settings is (the same search as the Updates card) */
+  function settingsRoot() {
+    var s = document.getElementById("textsize-slot"), e = document.querySelector("[data-ag-settings]");
+    if (e) return e;          // an app that says where its Settings is
+    if (s && s.closest) { e = s.closest("[id^=pane-],[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings]"); if (e && e !== document.body) return e; }
+    if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
+    var ids = ["tab-set", "tab-settings", "settings", "page-settings", "view-settings", "viewSettings", "set", "setPage", "pane-settings", "sec-settings"];
+    for (var i = 0; i < ids.length; i++) { e = document.getElementById(ids[i]); if (e) return e; }
+    e = document.querySelector("[data-page=settings],[data-view=settings],[data-tab-page=settings],[data-pane=app],[data-pane=settings],[data-pane=set]"); if (e) return e;
+    if (s) { e = s.closest(".card"); if (e && e.parentNode && e.parentNode !== document.body) return e.parentNode; }
+    return null;
+  }
+  /* the groups of settings, in the order Settings shows them: each card is one group (its title: its own heading, or the
+     heading just before it); rows that aren't in cards are grouped under the heading above them. Only what has something
+     to set and is shown on this device. */
+  var isHead = function (e) { return /^(H1|H2|H3|H4)$/.test(e.tagName) || /(^|\s)(sec|set-h|sync-head|sh)(\s|$)/.test(e.className || ""); };
+  var hasCtl = function (e) { return !!(e.matches && e.matches("input,select,textarea,button") || e.querySelector("input,select,textarea,button,[role=switch],.agts")); };
+  var shown = function (e) { return !e.hidden && getComputedStyle(e).display !== "none"; };
+  var words = function (e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+  function groups(root) {
+    var out = [], loose = null, head = null;
+    function flush() { if (loose && loose.nodes.some(hasCtl)) out.push(loose); loose = null; }
+    (function walk(box) {
+      for (var i = 0; i < box.children.length; i++) {
+        var c = box.children[i];
+        if (c.id === "ag-setup-card" || c.hasAttribute("data-ag-nosetup") || c.tagName === "SCRIPT" || c.tagName === "STYLE" || !shown(c)) continue;
+        if (c.id === "signin" || /(^|\s)signin(\s|$)/.test(c.className || "")) continue;
+        var isCard = /(^|\s)card(\s|$)/.test(c.className || "") || c.tagName === "SECTION" || c.tagName === "FIELDSET";
+        if (!isHead(c) && /^(DIV|SECTION)$/.test(c.tagName) && c.querySelector(":scope > .card")) { flush(); walk(c); continue; }      // a box that holds cards (the Updates card inside another one: its own screen)
+        if (isCard) {
+          flush();
+          if (hasCtl(c)) { var own = c.querySelector(".sec,h2,h3,b,strong"); out.push({ title: words(own) && words(own).length < 60 ? words(own) : words(head), nodes: [c] }); }
+          head = null; continue;
+        }
+        if (isHead(c) && !hasCtl(c)) { flush(); head = c; loose = { title: words(c), nodes: [] }; continue; }
+        if (!loose) loose = { title: words(head), nodes: [] };
+        loose.nodes.push(c);
+      }
+    })(root);
+    flush();
+    // Updates is always the last screen (as it's the last thing in Settings)
+    var up = out.filter(function (g) { return g.nodes.some(function (n) { return n.id === "ag-upd" || (n.querySelector && n.querySelector("#ag-upd")); }); });
+    out = out.filter(function (g) { return up.indexOf(g) < 0; }).concat(up);
+    // rows with no heading of their own: named after what they hold
+    out.forEach(function (g, i) {
+      if (g.title && g.title.length < 60) return;
+      var all = g.nodes.map(words).join(" ");
+      g.title = g.nodes.some(function (n) { return n.querySelector("#textsize-slot,.agts,#ag-theme") || n.id === "ag-theme"; }) && g.nodes.length <= 3 ? (/\b(language|langue)\b/i.test(all) ? (FR ? "Langue et affichage" : "Language and display") : (FR ? "Affichage" : "Display")) : (FR ? "Général" : "General");
+    });
+    return out;
+  }
+  var css = "#ag-setup-o{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#14161a);color:var(--text,#eceef2);display:flex;flex-direction:column;overflow:hidden}" +
+    "#ag-setup-o .agsu-top{padding:14px 16px 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line,#2c3038)}" +
+    "#ag-setup-o .agsu-top b{color:var(--gold,#e3b341);font-size:13px;letter-spacing:.06em;text-transform:uppercase}#ag-setup-o .agsu-top .agsu-st{flex:1;opacity:.7;font-size:13px}" +
+    "#ag-setup-o .agsu-dots{display:flex;gap:5px}#ag-setup-o .agsu-dots i{width:8px;height:8px;border-radius:50%;background:var(--line,#2c3038)}#ag-setup-o .agsu-dots i.on{background:var(--gold,#e3b341)}" +
+    "#ag-setup-o .agsu-body{flex:1;overflow:auto;padding:16px;max-width:900px;width:100%;margin:0 auto;box-sizing:border-box}" +
+    "#ag-setup-o .agsu-body h2{margin:4px 0 10px;font-size:22px}#ag-setup-o .agsu-body p{opacity:.85;line-height:1.5;margin:0 0 10px}" +
+    "#ag-setup-o .agsu-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#2c3038);max-width:900px;width:100%;margin:0 auto;box-sizing:border-box}" +
+    "#ag-setup-o .agsu-foot .agsu-sp{flex:1}" +
+    // the footer's buttons look the same in every app and every theme (not each app's own button rules): Next / Start /
+    // Done gold, Back outlined, "Skip the start setup" a plain link on the left; nothing moves or changes size on hover
+    // every state (normal, hover, press, focus) of each footer button is set here in full, with the same weight, so no
+    // app rule and no rule of this block can change a size, a padding or a font on hover: only a small colour change
+    "#ag-setup-o .agsu-foot button,#ag-setup-o .agsu-foot button:hover,#ag-setup-o .agsu-foot button:active,#ag-setup-o .agsu-foot button:focus,#ag-setup-o .agsu-foot button:focus-visible{box-sizing:border-box!important;margin:0!important;width:auto!important;height:auto!important;min-height:40px!important;max-width:none!important;border-radius:8px!important;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;cursor:pointer!important;" +
+      "transform:none!important;translate:none!important;scale:none!important;transition:background-color .15s,color .15s,border-color .15s!important;box-shadow:none!important;filter:none!important;opacity:1!important;outline:none!important;flex:0 0 auto!important;white-space:nowrap!important}" +
+    "#ag-setup-o .agsu-foot .agsu-next,#ag-setup-o .agsu-foot .agsu-next:hover,#ag-setup-o .agsu-foot .agsu-next:active,#ag-setup-o .agsu-foot .agsu-next:focus,#ag-setup-o .agsu-foot .agsu-next:focus-visible{min-width:120px!important;padding:9px 20px!important;background:#e2b13c!important;color:#1a1406!important;border:1px solid #e2b13c!important}" +
+    "#ag-setup-o .agsu-foot .agsu-next:hover,#ag-setup-o .agsu-foot .agsu-next:active{background:#ebbd4f!important;border-color:#ebbd4f!important}" +
+    "#ag-setup-o .agsu-foot .agsu-back,#ag-setup-o .agsu-foot .agsu-back:hover,#ag-setup-o .agsu-foot .agsu-back:active,#ag-setup-o .agsu-foot .agsu-back:focus,#ag-setup-o .agsu-foot .agsu-back:focus-visible{min-width:96px!important;padding:9px 20px!important;background:transparent!important;color:var(--text,#e8e8e8)!important;border:1px solid var(--line,#3a3f48)!important}" +
+    "#ag-setup-o .agsu-foot .agsu-back:hover,#ag-setup-o .agsu-foot .agsu-back:active{border-color:#e2b13c!important}" +
+    "#ag-setup-o .agsu-foot .agsu-skip,#ag-setup-o .agsu-foot .agsu-skip:hover,#ag-setup-o .agsu-foot .agsu-skip:active,#ag-setup-o .agsu-foot .agsu-skip:focus,#ag-setup-o .agsu-foot .agsu-skip:focus-visible{min-width:0!important;padding:9px 4px!important;background:transparent!important;border:1px solid transparent!important;color:var(--dim,#9aa1ad)!important;text-decoration:underline!important;font-weight:500!important}" +
+    "#ag-setup-o .agsu-foot .agsu-skip:hover,#ag-setup-o .agsu-foot .agsu-skip:active{color:var(--text,#e8e8e8)!important}" +
+    "#ag-setup-o .agsu-foot button:focus-visible{outline:2px solid #e2b13c!important;outline-offset:2px!important}" +
+    "#ag-setup-o .agsu-foot{flex-wrap:nowrap!important}#ag-setup-o .agsu-foot .agsu-sp{flex:1 1 auto!important;min-width:8px}" +
+    "@media (max-width:440px){#ag-setup-o .agsu-foot{flex-wrap:wrap!important}}" +
+    "#ag-setup-o .agsu-body>h2{display:block!important;margin:4px 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--text,#eceef2)!important;font:700 22px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important}" +
+    "#ag-setup-o .agsu-body>p{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--text,#eceef2)!important;opacity:.85!important;margin:0 0 10px!important}" +
+    "#ag-setup-o .agsu-top b{color:#e2b13c!important;font:700 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important}" +
+    "#ag-setup-o .agsu-top .agsu-st{font:13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important}";
+  var open = null;
+  function start(manual) {
+    if (open) return true;
+    var root = settingsRoot(); if (!root) return false;
+    var mine = document.getElementById("ag-setup-card"); if (mine) mine.remove();        // not one of the screens (it comes back after)
+    var list = groups(root); if (!list.length) return false;
+    if (!document.getElementById("ag-setup-css")) { var st = document.createElement("style"); st.id = "ag-setup-css"; st.textContent = css; document.head.appendChild(st); }
+    // each card moves into the setup while it's on screen, and goes back to its place after (a marker keeps its spot)
+    var marks = list.map(function (g) { return g.nodes.map(function (c) { var m = document.createComment("ag-setup"); c.parentNode.insertBefore(m, c); return m; }); });
+    var rootWasHidden = root.hidden;
+    var o = document.createElement("div"); o.id = "ag-setup-o"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", T.h);
+    o.innerHTML = '<div class="agsu-top"><b></b><span class="agsu-st"></span><span class="agsu-dots"></span></div><div class="agsu-body"></div>' +
+      '<div class="agsu-foot"><button type="button" class="agsu-skip"></button><span class="agsu-sp"></span><button type="button" class="ghost agsu-back"></button><button type="button" class="agsu-next"></button></div>';
+    document.body.appendChild(o); document.documentElement.style.overflow = "hidden"; veil(false);
+    // a first "Language" screen in apps that have more than one language (before the welcome)
+    var I = window.agI18n, L = I && I.many ? 1 : 0;
+    if (L) setLangAsked();
+    var body = o.querySelector(".agsu-body"), n = list.length + 2 + L, at = 0;
+    o.querySelector(".agsu-top b").textContent = T.h;
+    o.querySelector(".agsu-skip").textContent = T.skip;
+    for (var k = 0; k < n; k++) o.querySelector(".agsu-dots").appendChild(document.createElement("i"));
+    var hid = [];        // a card's own heading, while the screen shows the same words as its title
+    function putBack() { hid.forEach(function (h) { h.style.display = ""; }); hid = []; list.forEach(function (g, i) { g.nodes.forEach(function (c, k) { var m = marks[i][k]; if (m.parentNode) m.parentNode.insertBefore(c, m); }); }); }
+    function show(i) {
+      at = i; putBack(); body.textContent = ""; body.scrollTop = 0;
+      var dots = o.querySelectorAll(".agsu-dots i"); for (var d = 0; d < dots.length; d++) dots[d].className = d === i ? "on" : "";
+      o.querySelector(".agsu-st").textContent = T.step + (i + 1) + T.of + n;
+      var back = o.querySelector(".agsu-back"), next = o.querySelector(".agsu-next");
+      back.textContent = T.back; back.hidden = i === 0;
+      next.textContent = i === L ? T.start : i === n - 1 ? T.done : T.next;
+      o.querySelector(".agsu-skip").hidden = i === n - 1;
+      if (L && i === 0) {
+        var lh = document.createElement("h2"); lh.textContent = "Language"; body.appendChild(lh);
+        var lc = document.createElement("div"); lc.className = "card"; body.appendChild(lc); langPicker(lc);
+      }
+      else if (i === L) { var h = document.createElement("h2"); h.textContent = T.welcome + APP; var p = document.createElement("p"); p.textContent = T.hello; var pu = document.createElement("p"); pu.textContent = T.upd; var p2 = document.createElement("p"); p2.textContent = T.again; body.append(h, p, pu, p2); }
+      else if (i === n - 1) { var h2 = document.createElement("h2"); h2.textContent = T.end; var q = document.createElement("p"); q.textContent = T.endWhy; var q2 = document.createElement("p"); q2.textContent = T.again; body.append(h2, q, q2); }
+      else {
+        var g = list[i - 1 - L], t = document.createElement("h2"); t.textContent = g.title; body.appendChild(t);
+        var wrap = document.createElement("div"); wrap.className = g.nodes.length === 1 && /(^|\s)card(\s|$)/.test(g.nodes[0].className) ? "" : "card"; body.appendChild(wrap);
+        g.nodes.forEach(function (c) { wrap.appendChild(c); });
+        var own = g.nodes[0].querySelector && g.nodes[0].querySelector(".sec,h2,h3,b,strong"); if (own && words(own) === g.title && !hasCtl(own)) { own.style.display = "none"; hid.push(own); }
+      }
+      try { next.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function close() {
+      putBack(); marks.forEach(function (a) { a.forEach(function (m) { if (m.parentNode) m.parentNode.removeChild(m); }); });
+      root.hidden = rootWasHidden; o.remove(); document.documentElement.style.overflow = ""; open = null; window.agSetupOpen = false; setDone();
+      window.agBack = prevBack;
+      if (!manual && cameFrom) { var back = again(cameFrom); if (back) { try { back.click(); } catch (e) {} } }      // back to the screen the app opened on
+      cameFrom = null;
+      placeCard();
+    }
+    o.querySelector(".agsu-next").onclick = function () { if (at === n - 1) close(); else show(at + 1); };
+    o.querySelector(".agsu-back").onclick = function () { if (at > 0) show(at - 1); };
+    o.querySelector(".agsu-skip").onclick = close;
+    // Android's Back key: the previous screen (on the first one, it leaves the setup as it is)
+    var prevBack = window.agBack;
+    window.agBack = function () { if (at > 0) show(at - 1); else close(); return true; };
+    o.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); if (at > 0) show(at - 1); } });
+    open = { close: close }; window.agSetupOpen = true;
+    // after picking another language the page opens again in it: the setup carries on at the welcome
+    var back2 = 0; try { back2 = sessionStorage.getItem("ag-setup-lang") === "1" ? L : 0; sessionStorage.removeItem("ag-setup-lang"); } catch (e) {}
+    show(back2);
+    return true;
+  }
+  window.agSetup = { start: function () { start(true); }, done: done };
+  /* the language list (Start setup's first screen and Settings → Language): "Same as Windows" first, then each one */
+  function langPicker(box) {
+    var I = window.agI18n; if (!I) return;
+    var sys = /Android/i.test(navigator.userAgent) ? "Same as the phone" : /Linux/i.test(navigator.platform || navigator.userAgent) && !/Android/i.test(navigator.userAgent) ? "Same as the computer" : "Same as Windows";
+    var list = [{ code: "auto", name: sys + " (" + I.systemName() + ")" }].concat(I.langs);
+    // a search box above the languages: by its own name (Français), its English name (French) or its code (fr)
+    var q = document.createElement("input"); q.type = "search"; q.className = "aglang-q"; q.placeholder = "Search languages (Français, French, fr…)"; q.setAttribute("aria-label", "Search languages"); q.spellcheck = false;
+    var none = document.createElement("div"); none.className = "aglang-none"; none.textContent = "No language matches."; none.hidden = true;
+    var g = document.createElement("div"); g.className = "aglang-grid"; g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", "Language");
+    var fold = function (x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    q.oninput = function () { var w = fold(q.value.trim()), n = 0;
+      Array.prototype.forEach.call(g.children, function (b) { var hit = !w || b.getAttribute("data-find").indexOf(w) >= 0; b.hidden = !hit; if (hit) n++; });
+      none.hidden = n > 0; };
+    list.forEach(function (l) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "aglang" + ((I.chosen || "auto") === l.code ? " on" : ""); b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", (I.chosen || "auto") === l.code ? "true" : "false"); b.textContent = l.name;
+      if (l.code !== "auto") { b.setAttribute("lang", l.code); b.setAttribute("data-no-t", ""); } else b.classList.add("aglang-auto");       // each language in its own language, never translated
+      b.setAttribute("data-find", fold(l.name + " " + (l.en || "") + " " + l.code + (l.code === "auto" ? " system auto windows" : "")));
+      b.onclick = function () { if (window.agSetupOpen) { try { sessionStorage.setItem("ag-setup-lang", "1"); } catch (e) {} } I.set(l.code);
+        Array.prototype.forEach.call(g.children, function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+        try { sessionStorage.removeItem("ag-setup-lang"); } catch (e) {} };          // same language: nothing to reload, stay here
+      g.appendChild(b);
+    });
+    if (!document.getElementById("aglang-css")) { var st = document.createElement("style"); st.id = "aglang-css";
+      st.textContent = ".aglang-q{box-sizing:border-box;width:100%;margin:2px 0 8px!important;padding:8px 12px;border-radius:8px;font:inherit;background:var(--well,var(--card2,#14161a));color:var(--text,#e8e8e8);border:1px solid var(--line,#33373f)}" +
+        ".aglang-none{opacity:.7;font-size:13px;margin:4px 0}.aglang[hidden]{display:none!important}" +
+        ".aglang-menu{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer;margin:0!important;background:transparent;color:inherit;border:1px solid var(--line,#33373f)}" +
+        ".aglang-menu .aglang-cur{flex:1;font-weight:600}.aglang-menu .aglang-arr{opacity:.7}.aglang-panel{margin-top:10px}" +
+        ".aglang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-rows:46px;gap:8px;margin:4px 0}.aglang-grid>.aglang{box-sizing:border-box!important;height:46px!important;min-height:0!important;display:flex!important;align-items:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;line-height:1.2!important;font-weight:400!important}.aglang-grid>.aglang.on{font-weight:700!important}.aglang-grid>.aglang-auto{grid-column:1/-1}.aglang{text-align:left;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;margin:0!important;background:transparent!important;color:inherit!important;border:1px solid rgba(127,127,127,.45)!important;box-shadow:none!important}.aglang:hover{border-color:#e3b341!important}.aglang.on{background:#e3b341!important;color:#1b1503!important;border-color:#e3b341!important;font-weight:700}";
+      document.head.appendChild(st); }
+    box.appendChild(q); box.appendChild(g); box.appendChild(none);
+    return q;
+  }
+  window.agLangPicker = langPicker;
+  /* Updated from a version without languages, with the setup already done: one screen to pick the language (once) */
+  var LASKED = "ag-lang-asked";
+  var langAsked = function () { try { return localStorage.getItem(LASKED) === "1"; } catch (e) { return true; } };
+  var setLangAsked = function () { try { localStorage.setItem(LASKED, "1"); } catch (e) {} };
+  function askLang() {
+    if (!window.agI18n || !window.agI18n.many || langAsked() || !done() || open || document.getElementById("ag-lang-o")) return;
+    if (!document.getElementById("ag-setup-css")) { var st = document.createElement("style"); st.id = "ag-setup-css"; st.textContent = css; document.head.appendChild(st); }
+    var o = document.createElement("div"); o.id = "ag-setup-o"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Language");
+    o.innerHTML = '<div class="agsu-top"><b></b></div><div class="agsu-body"></div><div class="agsu-foot"><span class="agsu-sp"></span><button type="button" class="agsu-next"></button></div>';
+    o.querySelector(".agsu-top b").textContent = "Language";
+    var body = o.querySelector(".agsu-body"), h = document.createElement("h2"); h.textContent = "Choose your language"; body.appendChild(h);
+    var p = document.createElement("p"); p.textContent = "This version can show itself in other languages. You can change it any time in Settings → Language."; body.appendChild(p);
+    var c = document.createElement("div"); c.className = "card"; body.appendChild(c);
+    setLangAsked();             // asked once: picking one reopens the page in it, and this screen doesn't come back
+    langPicker(c);
+    var next = o.querySelector(".agsu-next"); next.textContent = "Continue";
+    var shut = function () { o.remove(); document.documentElement.style.overflow = ""; window.agSetupOpen = false; };
+    next.onclick = shut;
+    o.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); shut(); } });
+    document.body.appendChild(o); document.documentElement.style.overflow = "hidden"; window.agSetupOpen = true;
+    try { next.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* Settings → Language: its own card at the top of Settings (only in apps with more than one language) */
+  function placeLang() {
+    if (!window.agI18n || !window.agI18n.many || window.agSetupOpen) return;
+    var root = settingsRoot(); if (!root || document.getElementById("ag-lang-card")) return;
+    var c = document.createElement("div"); c.className = "card"; c.id = "ag-lang-card"; c.setAttribute("data-ag-nosetup", "");
+    var h = document.createElement("div"); h.className = "sec"; h.textContent = "Language"; h.style.marginTop = "0"; c.appendChild(h);
+    // a menu: the language in use (in its own language), and pressing it opens the search box and the list
+    var I = window.agI18n, cur = I.chosen && I.chosen !== "auto" ? (I.langs.filter(function (l) { return l.code === I.chosen; })[0] || {}).name : null;
+    var m = document.createElement("button"); m.type = "button"; m.className = "aglang-menu"; m.setAttribute("aria-expanded", "false");
+    m.innerHTML = '<span class="aglang-cur"></span><span class="aglang-arr">▸</span>';
+    var curEl = m.querySelector(".aglang-cur");
+    if (cur) { curEl.textContent = cur; curEl.setAttribute("data-no-t", ""); curEl.setAttribute("lang", I.chosen); }
+    else curEl.textContent = (/Android/i.test(navigator.userAgent) ? "Same as the phone" : /Linux/i.test(navigator.platform || navigator.userAgent) ? "Same as the computer" : "Same as Windows") + " (" + I.systemName() + ")";
+    var panel = document.createElement("div"); panel.className = "aglang-panel"; panel.hidden = true;
+    var q = langPicker(panel);
+    // open or folded: remembered on this device, and the card comes back the same way when the app opens
+    var LOPEN = "ag-lang-open";
+    var shut = function (closed, focus) { panel.hidden = closed; m.setAttribute("aria-expanded", closed ? "false" : "true"); m.querySelector(".aglang-arr").textContent = closed ? "▸" : "▾";
+      try { localStorage.setItem(LOPEN, closed ? "0" : "1"); } catch (e) {}
+      if (!closed && focus && q) { q.value = ""; q.oninput(); q.focus(); } };
+    m.onclick = function () { shut(!panel.hidden, true); };
+    h.style.cursor = "pointer"; h.onclick = function () { shut(!panel.hidden, true); };       // the card's title folds and unfolds it too
+    var wasOpen = false; try { wasOpen = localStorage.getItem(LOPEN) === "1"; } catch (e) {}
+    c.appendChild(m); c.appendChild(panel); shut(!wasOpen, false);
+    // next to the display settings (text size, theme) when the app has them, else just above the Danger zone / Updates
+    var disp = root.querySelector("#textsize-slot,.agts,#ag-theme"), at = disp;
+    while (at && at.parentNode !== root) at = at.parentNode;
+    if (!at) at = document.getElementById("ag-danger") || document.getElementById("ag-upd");
+    if (at && at.parentNode === root) root.insertBefore(c, at); else root.appendChild(c);
+  }
+  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+     a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
+     (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
+  var AGB = window.agBottom || (window.agBottom = (function () {
+    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    function order(root) {
+      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      for (var i = els.length - 1; i >= 0; i--) {
+        var next = i === els.length - 1 ? null : els[i + 1];
+        if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
+        else if (els[i].nextElementSibling !== next) { root.insertBefore(els[i], next); moved++; }
+      }
+      return moved;
+    }
+    var mine = function (n) { return n && n.nodeType === 1 && (n.matches(OWN) || !!n.closest(OWN)); };
+    // true when every change in this batch was made inside (or was the move of) one of these cards
+    function own(ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], t = m.target.nodeType === 1 ? m.target : m.target.parentNode;
+        if (mine(t)) continue;
+        var all = Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes));
+        if (all.length && all.every(function (n) { return n.nodeType !== 1 ? false : n.matches(OWN); })) continue;
+        return false;
+      }
+      return true;
+    }
+    return { order: order, own: own };
+  })());
+  /* Settings: a "Start setup" card just above Updates (Check for updates and Force update stay the last thing) */
+  var keep = null;
+  function placeCard() {
+    var root = settingsRoot(); if (!root) return;
+    if (window.agSetupOpen) return;
+    var c = document.getElementById("ag-setup-card") || keep;
+    if (!c) {
+      c = document.createElement("div"); c.className = "card"; c.id = "ag-setup-card";
+      c.innerHTML = '<div class="sec" style="margin-top:0"></div><div style="font-size:13px;opacity:.75;margin:0 0 8px"></div><button type="button" class="ghost small" style="margin:0"></button>';
+      c.querySelector(".sec").textContent = T.h; c.children[1].textContent = T.runWhy; c.querySelector("button").textContent = T.run;
+      c.querySelector("button").onclick = function () { start(true); };
+      keep = c;
+    }
+    if (c.parentNode !== root) root.appendChild(c);
+    AGB.order(root);      // above the Danger zone and Updates
+  }
+  /* apps that only draw Settings when it's opened: its tab is opened for the setup, and the screen the app was on comes
+     back after (an app that needs signing in first: the setup waits until Settings is there) */
+  var cameFrom = null, triedNav = false;
+  function settingsNav() {
+    var all = document.querySelectorAll("[data-tab],[data-view],[data-page],nav button,nav a,#tabs>*,#nav>*,.tabs>*,[role=tab]");
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i], k = b.getAttribute("data-tab") || b.getAttribute("data-view") || b.getAttribute("data-page") || "";
+      var w = (b.getAttribute("aria-label") || b.getAttribute("title") || b.textContent || "").replace(/\s+/g, " ").trim();
+      if (!b.offsetParent || b.closest("#ag-setup-o")) continue;
+      if (/^(set|settings|setting|prefs|options)$/i.test(k) || /^(⚙\uFE0F?\s*)?(settings|réglages|paramètres)$/i.test(w)) return b;
+    }
+    return null;
+  }
+  function activeNav(nav) {
+    var box = nav.parentNode; if (!box) return null;
+    return box.querySelector(":scope > .on, :scope > .active, :scope > .sel, :scope > [aria-selected=true], :scope > [aria-current]");
+  }
+  // the same tab button again (apps often draw their tabs anew when one is pressed)
+  function again(b) {
+    if (document.contains(b)) return b;
+    var keys = ["data-tab", "data-view", "data-page", "id"];
+    for (var i = 0; i < keys.length; i++) { var v = b.getAttribute(keys[i]); if (v) { var e = document.querySelector("[" + keys[i] + '="' + v.replace(/"/g, '\\"') + '"]'); if (e) return e; } }
+    return null;
+  }
+  function autoStart() {
+    if (done() || open) return true;
+    if (start(false)) return true;
+    if (triedNav) return false;
+    var nav = settingsNav(); if (!nav) return false;
+    triedNav = true; var was = activeNav(nav); if (was === nav) return false;
+    cameFrom = was; try { nav.click(); } catch (e) {}
+    setTimeout(function () { if (!start(false)) { var back = cameFrom && again(cameFrom); if (back) back.click(); cameFrom = null; veil(false); } }, 700);
+    return true;
+  }
+  /* once per device: the first time the app opens, and once after updating from a version that didn't have it (nothing
+     here sets or resets a setting: the screens show the app's own controls with what's set now) */
+  function go() {
+    placeCard(); placeLang(); setTimeout(askLang, 600); var t = 0, waiting = false;
+    var auto = !done() && !/[?&]editor=/.test(location.search);        // an app's second window (an editor of its own): never there
+    new MutationObserver(function (ms) { if (t || AGB.own(ms)) return; t = setTimeout(function () { t = 0; placeCard(); placeLang(); if (waiting && !done() && autoStart()) waiting = false; }, 250); }).observe(document.body, { childList: true, subtree: true });
+    if (!auto) return;
+    // as soon as the app has drawn its Settings (tried right away, then again for late rows); the screen stays hidden meanwhile
+    var tries = 0;
+    var attempt = function () { if (done() || open) return; if (autoStart()) return; if (++tries < 6) setTimeout(attempt, 250); else { waiting = true; veil(false); } };
+    setTimeout(attempt, 400);
+    setTimeout(function () { waiting = false; }, 10 * 60 * 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+
+<!-- aGolden Danger zone: a dark red card at the end of Settings (just above Updates), folded until you open it, with
+     "Reset the app" and "Uninstall". Each button is pressed 3 times, then the app itself asks once more in a pop-up
+     (Windows / Linux / Android's own), and only a Yes there does it. Same block in every aGolden app. -->
+<script id="ag-danger-js">
+(function () {
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var T = FR ? {
+      h: "Zone de danger", open: "Afficher", shut: "Masquer",
+      why: "Pour remettre l'app à zéro ou la désinstaller sans autre programme. Chaque bouton s'appuie 3 fois, puis l'app demande encore une fois.",
+      reset: "Réinitialiser l'app", resetW: "Remet tous les réglages comme au premier démarrage et efface ce que l'app garde (connexions, listes, historique). Vos fichiers enregistrés restent.",
+      un: "Désinstaller", unW: "Ferme l'app et la supprime de cet appareil. Vos réglages restent au cas où vous la réinstallez. Vos fichiers enregistrés restent.",
+      unAll: "Désinstaller et effacer ses réglages", unAllW: "Comme Désinstaller, et efface aussi son dossier de réglages. Vos fichiers enregistrés restent.",
+      unA: "Désinstaller", unAW: "Android demande de confirmer, puis supprime l'app et ce qu'elle garde. Vos fichiers enregistrés (Documents ou le dossier choisi) restent.",
+      more: function (n) { return n === 1 ? "Appuyez encore 1 fois" : "Appuyez encore " + n + " fois"; }, fail: "Ça n'a pas marché : " }
+    : {
+      h: "Danger zone", open: "Show", shut: "Hide",
+      why: "Reset the app or uninstall it without anything else installed. Press a button 3 times, then the app asks once more.",
+      reset: "Reset the app", resetW: "Every setting goes back to how it was on the first start, and what the app keeps (sign-ins, lists, history) is deleted. Files you saved stay.",
+      un: "Uninstall", unW: "Closes the app and deletes it from this device. Its settings stay in case you install it again. Files you saved stay.",
+      unAll: "Uninstall and delete its settings", unAllW: "Like Uninstall, and its settings folder is deleted too. Files you saved stay.",
+      unA: "Uninstall", unAW: "Android asks you to confirm, then removes the app and what it keeps. Files you saved (Documents or the folder you picked) stay.",
+      more: function (n) { return "Press " + n + " more time" + (n === 1 ? "" : "s"); }, fail: "That didn't work: " };
+  /* who does the work: the app's own (window.agDanger), the Android app (AGDanger), or the Windows / Linux app (trayOpt) */
+  function bridge() {
+    if (window.agDanger && window.agDanger.run) return window.agDanger;
+    if (window.AGDanger && window.AGDanger.run) return {
+      info: function () { try { return Promise.resolve(JSON.parse(window.AGDanger.info())); } catch (e) { return Promise.resolve(null); } },
+      run: function (w) { try { return Promise.resolve(JSON.parse(window.AGDanger.run(w))); } catch (e) { return Promise.resolve({ ok: false, note: String(e) }); } } };
+    if (typeof window.trayOpt === "function") return {
+      info: function () { return window.trayOpt({ __x: "danger", v: "info" }); },
+      run: function (w) { return window.trayOpt({ __x: "danger", v: w }); } };
+    return null;
+  }
+  function settingsRoot() {
+    var u = document.getElementById("ag-upd"); if (u && u.parentNode) return u.parentNode;
+    var s = document.getElementById("textsize-slot"), e;
+    if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
+    var ids = ["tab-set", "tab-settings", "settings", "page-settings", "view-settings", "viewSettings", "set", "setPage", "pane-settings", "sec-settings"];
+    for (var i = 0; i < ids.length; i++) { e = document.getElementById(ids[i]); if (e) return e; }
+    return null;
+  }
+  var info = null;
+  function card() {
+    // not the app's own "card": its own look, the same in every app
+    var c = document.createElement("div"); c.className = "agd-card"; c.id = "ag-danger"; c.setAttribute("data-ag-nosetup", "");
+    if (!document.getElementById("agd-css")) {
+      var st = document.createElement("style"); st.id = "agd-css";
+      // one look in every app, whatever the app's own card and button rules are: every box property is set here, and
+      // nothing moves on hover / press / focus (no transform, transition or shadow from the app gets in)
+      var R = "transform:none!important;translate:none!important;scale:none!important;rotate:none!important;transition:none!important;animation:none!important;filter:none!important;box-shadow:none!important;";
+      st.textContent = "#ag-danger{display:block!important;box-sizing:border-box!important;width:auto!important;margin:14px 0!important;padding:0!important;border:1px solid rgba(200,40,40,.6)!important;border-radius:10px!important;background:rgba(150,20,20,.14)!important;font-size:14px!important;line-height:1.4!important;overflow:hidden!important;" + R + "}" +
+        "#ag-danger,#ag-danger *,#ag-danger *:hover,#ag-danger *:active,#ag-danger *:focus,#ag-danger:hover,#ag-danger:active,#ag-danger:focus-within{" + R + "}" +
+        "#ag-danger .agd-head,#ag-danger .agd-head:hover,#ag-danger .agd-head:active,#ag-danger .agd-head:focus{display:flex!important;align-items:center!important;gap:10px!important;box-sizing:border-box!important;width:100%!important;min-height:46px!important;height:auto!important;" +
+          "margin:0!important;padding:12px 16px!important;background:transparent!important;border:0!important;border-radius:0!important;outline:none!important;color:#e05252!important;font:700 15px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:.02em!important;text-align:left!important;cursor:pointer!important;opacity:1!important;" + R + "}" +
+        "#ag-danger .agd-head:hover{background:rgba(200,40,40,.10)!important}" +
+        "#ag-danger .agd-head *{pointer-events:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;color:inherit!important}" +
+        "#ag-danger .agd-head .agd-t{flex:1 1 auto!important;font-size:15px!important}#ag-danger .agd-head .agd-s{font-weight:500!important;font-size:13px!important;opacity:.85!important;white-space:nowrap!important}" +
+        "#ag-danger .agd-head:focus-visible{outline:2px solid #e05252!important;outline-offset:-3px!important}" +
+        "#ag-danger .agd-body{padding:0 16px 14px!important;margin:0!important}#ag-danger .agd-why{font-size:13px!important;opacity:.85;margin:0 0 10px!important}" +
+        "#ag-danger .agd-row{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;padding:8px 0!important;margin:0!important;border-top:1px solid rgba(200,40,40,.25)!important}" +
+        "#ag-danger .agd-row .agd-w{flex:1 1 220px!important;font-size:13px!important;opacity:.85}" +
+        "#ag-danger .agd-b{background:#8b1a1a!important;color:#fff!important;border:1px solid #b02a2a!important;border-radius:6px!important;padding:8px 14px!important;font:600 14px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif!important;cursor:pointer!important;min-width:270px!important;min-height:0!important;width:auto!important;margin:0!important}" +
+        "#ag-danger .agd-b:hover{background:#a32020!important}#ag-danger .agd-b:disabled{opacity:.5!important;cursor:default!important}" +
+        "#ag-danger .agd-b.agd-armed{background:#c62828!important}#ag-danger .agd-m{font-size:13px!important;min-height:1em;margin-top:6px!important;color:#e05252!important}" +
+        "@media (max-width:520px){#ag-danger .agd-b{min-width:0!important;width:100%!important}}";
+      document.head.appendChild(st);
+    }
+    c.innerHTML = '<button type="button" class="agd-head" aria-expanded="false"><span aria-hidden="true">⚠</span><span class="agd-t">' + T.h + '</span><span class="agd-s">' + T.open + ' ▸</span></button><div class="agd-body" hidden></div>';
+    var head = c.querySelector(".agd-head"), body = c.querySelector(".agd-body");
+    head.onclick = function () {
+      var open = body.hidden; body.hidden = !open; head.setAttribute("aria-expanded", open ? "true" : "false");
+      head.querySelector(".agd-s").textContent = open ? T.shut + " ▾" : T.open + " ▸";
+      if (open) fill(body);
+    };
+    return c;
+  }
+  function fill(body) {
+    var B = bridge(); body.innerHTML = '<p class="agd-why">' + T.why + '</p><div class="agd-list"></div><div class="agd-m"></div>';
+    var list = body.querySelector(".agd-list"), m = body.querySelector(".agd-m");
+    var p = info ? Promise.resolve(info) : B.info();
+    p.then(function (r) {
+      info = r || { can: {} }; var can = info.can || {};
+      var rows = [];
+      if (can.reset) rows.push(["reset", T.reset, T.resetW]);
+      if (can.uninstall) rows.push(["uninstall", info.android ? T.unA : T.un, info.android ? T.unAW : T.unW]);
+      if (can.uninstallAll) rows.push(["uninstallAll", T.unAll, T.unAllW]);
+      rows.forEach(function (x) {
+        var row = document.createElement("div"); row.className = "agd-row";
+        row.innerHTML = '<div class="agd-w"></div><button type="button" class="agd-b"></button>';
+        row.querySelector(".agd-w").textContent = x[2];
+        var b = row.querySelector(".agd-b"); b.textContent = x[1];
+        var left = 3, timer = 0;
+        var calm = function () { left = 3; b.textContent = x[1]; b.classList.remove("agd-armed"); };
+        b.onclick = function () {
+          clearTimeout(timer); left--;
+          if (left > 0) { b.textContent = T.more(left); b.classList.add("agd-armed"); timer = setTimeout(calm, 5000); return; }
+          calm(); b.disabled = true; m.textContent = "";
+          Promise.resolve(B.run(x[0])).then(function (r) {           // the app asks in its own pop-up; nothing happens on a No
+            b.disabled = false; if (r && r.ok === false && !r.cancelled && r.note) m.textContent = r.note;
+          }, function (e) { b.disabled = false; m.textContent = T.fail + (e && e.message || e); });
+        };
+        list.appendChild(row);
+      });
+    }, function () {});
+  }
+  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+     a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
+     (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
+  var AGB = window.agBottom || (window.agBottom = (function () {
+    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    function order(root) {
+      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      for (var i = els.length - 1; i >= 0; i--) {
+        var next = i === els.length - 1 ? null : els[i + 1];
+        if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
+        else if (els[i].nextElementSibling !== next) { root.insertBefore(els[i], next); moved++; }
+      }
+      return moved;
+    }
+    var mine = function (n) { return n && n.nodeType === 1 && (n.matches(OWN) || !!n.closest(OWN)); };
+    // true when every change in this batch was made inside (or was the move of) one of these cards
+    function own(ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], t = m.target.nodeType === 1 ? m.target : m.target.parentNode;
+        if (mine(t)) continue;
+        var all = Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes));
+        if (all.length && all.every(function (n) { return n.nodeType !== 1 ? false : n.matches(OWN); })) continue;
+        return false;
+      }
+      return true;
+    }
+    return { order: order, own: own };
+  })());
+  function place() {
+    if (window.agSetupOpen || !bridge()) return;
+    var root = settingsRoot(); if (!root) return;
+    var c = document.getElementById("ag-danger") || card();
+    if (c.parentNode !== root) root.appendChild(c);      // the same element always: open or folded stays as it is
+    AGB.order(root);      // right above Updates (Updates stays last)
+  }
+  function go() { place(); var t = 0; new MutationObserver(function (ms) { if (t || AGB.own(ms)) return; t = setTimeout(function () { t = 0; place(); }, 250); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
 <!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings, and the switch
      "Install right away when I press Check for updates". Same block in every aGolden app. -->
 <script id="ag-updcard">
@@ -2187,7 +2791,7 @@ var rndOwner = null;
   function note(r) { return r && typeof r === "object" ? (r.note || r.message || (r.ok === false ? T.fail + (r.error || "") : "")) : typeof r === "string" ? r : ""; }
   function topButton() {
     var L = document.querySelectorAll("button"), i, t;
-    for (i = 0; i < L.length; i++) { if (L[i].closest("#ag-upd")) continue; t = L[i].textContent.replace(/\s+/g, " ").trim(); if (/^check for updates$|^(rechercher|vérifier) les mises à jour$|^update to v/i.test(t)) return L[i]; }
+    for (i = 0; i < L.length; i++) { if (L[i].closest("#ag-upd")) continue; t = (L[i].getAttribute("data-agen") || L[i].textContent).replace(/\s+/g, " ").trim(); if (/^check for updates$|^(rechercher|vérifier) les mises à jour$|^update to v/i.test(t)) return L[i]; }
     return null;
   }
   /* each app's own way to check and to install */
@@ -2257,7 +2861,7 @@ var rndOwner = null;
       try {
         var t = await check(); say(t);
         var found = /available|disponible|update to v/i.test(t || "") || [].some.call(document.querySelectorAll("button"), function (x) { return /^(update to v|mettre à jour vers)/i.test(x.textContent.replace(/\s+/g, " ").trim()); });
-        if (nowOn() && !has("updUI") && found) say(await window.agUpdInstall());
+        if (nowOn() && !has("updUI") && !window.agOwnUpdateAll && found) say(await window.agUpdInstall());
       } catch (e) { say(T.fail + (e && e.message || e)); }
       bc.disabled = false;
     };
@@ -2269,15 +2873,45 @@ var rndOwner = null;
     return c;
   }
   function version() { var v = document.querySelector("#agname .agv"); return v && v.textContent ? (FR ? "Version installée : " : "You have ") + v.textContent : ""; }
+  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+     a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
+     (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
+  var AGB = window.agBottom || (window.agBottom = (function () {
+    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    function order(root) {
+      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      for (var i = els.length - 1; i >= 0; i--) {
+        var next = i === els.length - 1 ? null : els[i + 1];
+        if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
+        else if (els[i].nextElementSibling !== next) { root.insertBefore(els[i], next); moved++; }
+      }
+      return moved;
+    }
+    var mine = function (n) { return n && n.nodeType === 1 && (n.matches(OWN) || !!n.closest(OWN)); };
+    // true when every change in this batch was made inside (or was the move of) one of these cards
+    function own(ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], t = m.target.nodeType === 1 ? m.target : m.target.parentNode;
+        if (mine(t)) continue;
+        var all = Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes));
+        if (all.length && all.every(function (n) { return n.nodeType !== 1 ? false : n.matches(OWN); })) continue;
+        return false;
+      }
+      return true;
+    }
+    return { order: order, own: own };
+  })());
   var busyFix = 0;
   function place() {
+    if (window.agSetupOpen) return;      // the start setup is showing this card on one of its screens
     var root = settingsRoot(); if (!root) return;
     var c = document.getElementById("ag-upd");
     if (!c) c = card();
-    var v = c.querySelector("#ag-upd-v"); if (v) v.textContent = version();
-    if (c.parentNode !== root || root.lastElementChild !== c) { busyFix++; root.appendChild(c); }      // always the last thing in Settings
+    var v = c.querySelector("#ag-upd-v"); if (v) { var nv = version(); if (v.textContent !== nv) v.textContent = nv; }      // only when it changed
+    if (c.parentNode !== root) { busyFix++; root.appendChild(c); }
+    AGB.order(root);      // always the last thing in Settings
   }
-  function go() { hookCommon(); place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  function go() { hookCommon(); place(); var t = 0; new MutationObserver(function (ms) { if (t || AGB.own(ms)) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 </script>
@@ -2359,7 +2993,7 @@ var rndOwner = null;
 <script data-agname="aGoldenTimer">
 (function () {
   var NAME = document.currentScript.getAttribute("data-agname"), ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAP5klEQVR42sWaeZBcV3XGf+e+18v0TI9GMyPNSEjWFkuyJEuyFmNbtoUIFjhgwDgDKWOgwOUYQ2HWwriCaixDgIJUbIgxYCBUICTGgiiswXKwkXfLluwR0sjyIiFrmZFGs/f6lnvyx+vu6e4ZSeSPhK7qmtd33n39nXu/851zz2k4w6u7G9PVhcOf+dXVhdPdjTnT/+VMk7ZtIwTQw+9oeeqXg8uPns6fF9gw9v8BOu46/qzWxLEN65r2y2U7huoxnc0A6QbZCvaF721csbNn6KP7/pi5pu90cXa2aMVaRWRimkzxhImPWvVp4lrrEWj1mKIKxgiphGFWa6J/+fzGX29anv7m6o889Xw3mK3R7XomAwxg/+3zaz+9Y/dg93MHx9Inhz1CtQhiBRSRiUlS+4Bag2Qy0kmAS0NadYcqCqKqxohh5vQYa89vzr9lfdsX3/v3e75UwlgxQiY4322+cOed9tufWvm1/3hi4DNP7R8h7pogERdHQKqBi9SDlqn5KLXYqf8Yga0xRGut0qKvYdG37vql03jXFe33fOzufR9713V/7Wzbts0C6pT5de+9O+2PPn/RJx/4/amtj+8bDloaY+I4OKpIzdKeecnP4lV1lJGJ9dN6A8tGRH/FdcQkY46+cjwXjufsJVtuWBh+6b6Hd3Z3Y3buREW7MbIV3fP9yy/4+rZjz/7nE6eSzSlXQlWpuL5M2CB1q15th1TYHn1QGyETIyVAWrmnmjr1uzGxE9GFVXCM6GjWt2+/tD38yNvnX3rZxx7bo93dxumdientxS6dk77z188MXlrwwtAx4lTTQ0p4pX6sPF56I4JBCEJLEIS4JrrP80MUcI2pmXvGBan3o8h+cYzY4fEw1trsNv5uz8D2/TNmGnfbNkJ9tWva3378ubf3D3uaiBmjdUBr2CNS/+wqIwUvDGlrSfDVT26gbVoSgMHRAp+96wkGR4vEXafigUKVD2g0v7ITAqKgIkhpLOaKMzDq03sk81f2t9fOlDdvO+UCPPbrvhUnhoqzw9AicUfKWyv1SlN21inBgxHwvYBFc2Zy1WXnkc16ADQ2xlm0bR/9AydIxhxshR1SMaKEvXIhRL4iVY4tINZaPTnste7oOb4a2OEC9A8W5ubyFhEJBRydQllkCvBS4lX1jicTLsNjBV47MUqqIVbagTzDYwWSCbfiKFLxmZIR5W0vGaFa5S+lXSj5k83kQ6d/0J9T1n38MIiHqhPgpFZKJsap4n4tZ40IhWJIwQs5cGiI99/+IJmsRybr8f7bH+TAoSEKXkihGGKMYESqxEeQOrpW/5W6QKUKntoYgHvGkFznTDXqWbUbRiCb9wFh8XnTWL9iBisXtzGrvZFELNKxLTdfTN/pLHtfGuTZfQO89NpoRK0Gl5JQ4YeKMdVYpFa1pEq/qsC4kyRcpEaXJ0VdEVTBcSAILNliyIbVnbzvbYt5/YqZNKcTFSOLXpS6XLZ6FqrKu/5yEWPjRZ7Zd4of/eolnuzppyHp4vkh05oSjOd9bKi4rqk4tZapc4Yg454xOZLaGFBtnOMI+YJPS1OcOz68jmvfuAARIbQWVSUIQjK5gELJgGTcoSnl4roOyaTDGy9+HZvWv45f7DzMl763h4Vz0ty35Q08vOs4X/jublSrnLrGwTm7AXqGHKf6BscI2bzHX8xt5hufvZwl81sYy3g0pmL0DWR5eNcJnt1/iqP9GTI5H4CmVIy5nU2sXz6TN148m7mdaXJ5n3dftYj5s5oYGC4wt6ORG9+5lF89eoQne/ppaowThrVUmAqTO9XqS8lakZpAgmMgV4zAf7/7DcyYniST8witcte/9vCzhw4zMJLHOIaYa3BMNH9gtMhLR8d46OljfPdnB7juTQu48dqljGaKLFvYyvBYgad7+nnshT72HBygsSGGtVpFWa1gqrfCPWdyXqVMQWCZ1hTn7s9cSntLgjC09A1k+ezdz/DCS4OkGxO0NCcq+YyUDFCrNMQdEMgWQ775QC9PvNDPVz/xeuZ0NDKtKc7AUJ5/+cXBkviXtXZyIih1Fpha2SkxpT7b1OjGfDHg0+9byeLzWvD8kGMnM9x056PsPzRMW0sDjgNhqFgFtZDN+mSzPmqjfCYMFceBtpYk+w8Nc9Odj3K0P4NVy8rFrXzuQxdR9EKiJKwWuZ4hSTTn3AEFYyBb8Lnkwpm8c+N5jGWK+L7ltq/vou90jmnpJGFgQQURE+1WaNly02q23LSaILSRzhsDKoSBpSWdoO90jtu+/gyeZxkZK3LNFXO5ZMUMcnkfcyY1ZHJcOBf+6K3KDVcvQkRIJR1+8PMX6Xl5kHjcYXisgBdYRLRCGccRLlzUyoWLWnEciTJTBRHFCyxDY0XicYeel4f4wc9fJJV0EBHee/UitJT76J9w/DynAUag6IUsmtPM+mXtBEHI0ZMZtj9yBGMMa5a08cMvbmTZwhbyxRARxXGFkXGfXz56hF8+eoSRcR/HFUSUQjFk2cIWfvjFjaxZ0oYxhu2PHOHoyQxBELJ+WTuL5jRT9EKMTKGQddfmXCd9EcHzQtYsbSPdFMN1hJ3P9XFquADArPYUG1d3kE65WBv5n+dbOluTvGfzAt6zeQGdrUk83yICoYV0ymXj6g5mt6cQ4NRwgZ3P9eE6QroxxpqlbZEviPwvdqD6lKmTrV2+YBqiih9YdvWexio0N8a5f8ch7vlJLwtmpyl6AY5EQe76tyxgdnsDs9sbuP4tC8gXfBwRil7Agtlp7vlJL/++4xDpxjhWYVfvafzAImj0XfWLqkx5PjVTBbKyx5e5H4sZOtsbUFWyOY+j/RlcZyLbGhotcufNq7jluiUMjRZYOq+ZrjfNJ5P3yOQ9ut40n6XzmhkaLXDLdUvYevMqhkaLlb12HeFof4ZszkNV6WxvIBYz2OpTmkxxips6DtQuv1Ul5hqaGhxUlVwhYDznYyQyTgSKXsBoxuPW91xAOuXS0ZYknXLJ5gMgoswH3raIk4MFPnjN+YxnPIpeUEoRFCMwnvPJFQKaG2M0NTjEXIO1OqlQc85IrCUrRSamaEnXowg1cbwoXxa8EBSGxgvccPVCPN9S9ELGMl5lhTde1Ek8ZhgaKzA9najkSVpdHNGIx2onYziTJE2mkGqNSxgRvEAZy3pYqyTjDulUjNDayrx8McRGFpLJ+3hBiAjct/1F7tv+YuTYQUgmH+VGVi354kSRLbSWdEOMZNzB2ui7/ECjWABnlVRzxu2pGvD9kOMDOVSVVNJhbkcjfqCVTDFfCPB9iw0tGkaUGBjKs/vAILsPDDIwlI8oFyo2tPi+JV8IKgckP1DmdjaSSkY0PTGQww/CqQpJk7C5NfUYrasE6oT79x4exVqLEWHdBa08+PSJyq57gSWdcnCiogPWKrPmpfnA2xYBsGRempFxD5OMaJdKOniBnajIqbL+glaMgLWWfYdHy3WtKkyKyuSFduvFv8TCSuJkFeIxw56DQ4yMezQmHa5YNYPOtiRjuZCYa+g/nednD7+GVa1koACJeFTc/slDf6yiS0SN/sE8MddQDCydbUkuXzUDzw/I5kOePzhEPG4qpzWtrq7WlSbdqrJqnZaWQoJGQA6fyPD0HwbY/PpZdLQmuG7TXP5p20u0pOMMjHg83nOKhoSDKdWCVLUCwFSl5qFV8sWQgWGPZMJhZNzjg2+dT0drAlV4et8Ah09kSil1rV9O5Qi1FKqq01Qmlo6QIsL9Dx1h09qZeL7l+s3z2LV/kMf3nubK1TO46+NrSoD1nPm5EXjvHU/x2AsDbFjZzvWb55HJ+cRjhvsfOlI6StYUeyfjmjIOlOuVVRUKAGshlXTZfXCY7b8/xt9cdR6ZnE/3jcu59a499Lwywge+8DQiUtLus8CPAgg9r4ywdH6a7huXo9aSTsW4/6HX2H1wmKZUjNBOISoyYZAzmUJl6+yExgtRPUYEa6Oz7T0/fZkLFzaz+Lw009NxvvGJNdzxz/v47+ciCsWcaK6ltiJlogI3QajkiiFXrGrjjg+tYHo6TtwV9r86wj0/fbkkpbX10glnP1cuBDXV4pptVHAcQ7YQctu39nJ8IE/MgeZGl7tvXc3nbljCnBkNWFUs4DqGeCx6u47BEkX1181o4HM3LOHuW1fT3OgSc+D4QJ7bvrWXbCHEcUwpnmkdlip5Uc5GoVoVKpfDBSW0QiLucPRUgY/+4x6+fPMKVixsZiwbcMPmuWxe38GT+wbZfXCYoydzjOcmUom5HSnWLpnOZSvamDk9TrYQ0tzosu/QGLd/Zx/HThVoSDiEtqpmqhP52CSmVBsQdx1fjNRMkpJTV+pEJSOshYaEw/GBArd87Xk+/M6FXLtxFlaVliaXd1zeyTUbOskXAgp+xIVkzNCQdKPaaaBYVVwHfrzjKN/efohsMaQh4VT8p5Y2WsuM0gnRdSSoGDCrNXGsKWmwqo6WtFPLtUvVGlUwEklhIuZQDJSv/PggD+46Sdem2Vx8wXSmp+MYERqTLo1JrQky5TRh14Fhtj1ygudfHqEh4ZKIO4TlKoRW9w/qwItgVU1j0mHm9OTxigEb3jB9X+d/HT9pRGZqNM1IhTqlB5UKXLYEx5ayyHQqxt5Xx+h5ZYS5HSlWLprGBfOamNWWJN0QMXQ8H9A3WODAkQx7Xx3l6MkcIoZ0KiqflFfe6tQ5WYUVqIogHdNjo29ek3oewO3q6nJk1bbhf7hl2a+e7B29cWCkGMZdx9S0g6BSHS63hcrMCq2SjBtEDH2nC/yxL8cvngDXCDE3eowfWILSmTgRM6SSLqrRXM626nUO6wXWtjfHneXz0r91rnr4ZFdXl2MeWLZMUdh0Ues31p2fLhZ8NSKorZOw6gNOebwkDFHJRCHmGtIpl3SDW4nKxggNCYd0g0s65RJzDWFpTjn/0roUpr7pZ1VxBM0VQ9Ytbg42LGu9yyo8sGyZGtm61XZ3Y9be9PjeN1/ctvWSpS1mOOOFjqlqLdR9USRxEdlsXTIYanTurQ5E5c9hldG1C6IVqVZq7wHFMaJD436wbvE0Z/Patq9c+cnHn+nuxsjWrdYB2LkTurq6nK9875FHP/PuBe1jWXvJq315jEgYMyIiiFQXeat7Y9X1MqntmzHVvVJ7xqofL/ceSuPqhRpm8qFZt3ia03Vlxw8+fFfPp3p7e8299/bq1E1TQX94++otv3lm8O+ePTiWODXioYoag53cJzhHh/VcfeIpupVlDyhl7tI+Lc6685vDt17S9uUbv9azJQhVahOf2geXF8Tu+s6V63///MDH/3A4e3X/kNeayYdRwbW+e/On9IbP1jOeZIxijNCYdOhsTQyvnN/02w2rmu/Z8NGnnqyqO+tZ29Ld3ZitW0u9uCeumvm7p8ZW9Q15c/2AGNj/4596GGIufkdr8vhVa6f3yKbf9Ndj+pNe3d2YLv78P7cBzNl+bvM/VHMAPw+Twj0AAAAASUVORK5CYII=", ver = "";
-  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? (window.NL_OS === "Linux" || /Linux/.test(UA) ? "Linux" : "Windows") : "Web";
+  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? "Windows" : "Web";
   function place(d) {                       // into the window's corner, whatever column the page itself is laid out in
     // the row is as wide as the window; the app's text size (page zoom) is undone here, or it runs off the right edge
     var z = 1, e; for (e = d.parentNode; e && e.nodeType === 1; e = e.parentNode) z *= parseFloat(getComputedStyle(e).zoom) || 1;
@@ -2380,7 +3014,7 @@ var rndOwner = null;
     if (b.getAttribute("data-agfb")) return; b.setAttribute("data-agfb", "1");
     b.addEventListener("click", function () {
       if (typeof window.updBtnFlash === "function") return;
-      var label = b.textContent.replace(/\s+/g, " ").trim(); if (!/^check for updates$|^(rechercher|vérifier) les mises à jour$/i.test(label)) return;
+      var label = (b.getAttribute("data-agen") || b.textContent).replace(/\s+/g, " ").trim(); if (!/^check for updates$|^(rechercher|vérifier) les mises à jour$/i.test(label)) return;
       var fr = /^(rechercher|vérifier)/i.test(label), busyTxt = fr ? "Recherche en cours…" : "Checking for updates…", done = false;
       setTimeout(function () { if (b.textContent.trim() === label) b.textContent = busyTxt; }, 0);
       var where = "[id*=upd],[id*=Upd],[id*=toast],[class*=toast],[id*=msg],[id*=Msg],[id*=status],[id*=Status],#verbar,[class*=upd]";
@@ -2400,7 +3034,7 @@ var rndOwner = null;
         if (res === "avail") {
           if (b.textContent.trim() === busyTxt) b.textContent = label;
           // "Install right away when I press Check for updates" (the Updates card's switch): this check was started by you
-          if (window.agUpdNow && window.agUpdNow() && window.agUpdInstall) window.agUpdInstall();
+          if (window.agUpdNow && window.agUpdNow() && window.agUpdInstall && !window.agOwnUpdateAll) window.agUpdInstall();      // an app with its own "Update all" (aGoldenHub) installs everything itself, itself last
           return;
         }
         b.textContent = res === "ok" ? (fr ? "✓ À jour" : "✓ Up to date") : (fr ? "Vérification impossible" : "Couldn't check");
@@ -2416,7 +3050,7 @@ var rndOwner = null;
     var L = document.querySelectorAll("button"), i, b, t, moved = false;
     for (i = 0; i < L.length; i++) {
       b = L[i]; if (d.contains(b) || b.getAttribute("data-agtop")) continue;
-      t = b.textContent.replace(/\s+/g, " ").trim();
+      t = (b.getAttribute("data-agen") || b.textContent).replace(/\s+/g, " ").trim();
       var isUpd = /^check for updates$/i.test(t) || /^(rechercher|vérifier) les mises à jour$/i.test(t), isSet = /^⚙\s*(settings|paramètres|réglages)$/i.test(t);
       if (!isUpd && !isSet) continue;
       if (b.closest("#editor,#vEdit,dialog,.modal,[role=dialog],#ag-upd")) continue;      // (the Updates card in Settings keeps its own buttons)
@@ -2435,6 +3069,7 @@ var rndOwner = null;
       moved = true;
     }
     fold();
+    if (moved) tone(d);
     return moved;
   }
   var leftovers = [];
@@ -2487,21 +3122,45 @@ var rndOwner = null;
       if (par && par.hasAttribute && par.hasAttribute("data-agverp")) { par.style.display = ""; par.removeAttribute("data-agverp"); } }
     if (ver) { d.querySelector(".agv").textContent = "v" + ver; d.querySelector(".agv").style.display = ""; }
   }
+  /* Light or dark: from the colour actually behind the bar (the page's, or the window's when the page has none), checked
+     again whenever the theme changes. On a light page the text is dark and the gold darker, so every part stays readable
+     (the name, the version, the system's name, and the buttons moved up here, which take the bar's colour). */
+  function bgSum() {
+    var els = [document.body, document.documentElement];
+    for (var i = 0; i < els.length; i++) { if (!els[i]) continue; var c = getComputedStyle(els[i]).backgroundColor, v = c.replace(/[^\d.,]/g, "").split(",");
+      if (v.length >= 3 && !(v.length === 4 && +v[3] === 0) && c !== "transparent") return +v[0] + +v[1] + +v[2]; }
+    // no colour of its own: the window's (color-scheme dark paints it dark), else the system's
+    var cs = getComputedStyle(document.documentElement).colorScheme || "";
+    if (/dark/.test(cs) && !/light/.test(cs)) return 0;
+    if (/light/.test(cs) && !/dark/.test(cs)) return 700;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? 700 : 0;
+  }
+  function tone(d) {
+    var light = bgSum() > 450, gold = light ? "#8a5a00" : "#e3b341";
+    d.style.color = light ? "#17120b" : "#f3ecdc";
+    var g = d.querySelector(".agg"), v = d.querySelector(".agv");
+    if (g) g.style.color = gold;
+    if (v) { v.style.color = gold; v.style.borderColor = light ? "rgba(138,90,0,.5)" : "rgba(227,179,65,.45)"; }
+    var B = d.querySelectorAll(".agr button"); for (var i = 0; i < B.length; i++) { B[i].style.color = "inherit"; B[i].style.borderColor = light ? "rgba(0,0,0,.28)" : "rgba(128,128,128,.45)"; }
+  }
   function bar() {
     if (!document.body || document.getElementById("agname")) return;
     var d = document.createElement("div"); d.id = "agname";
     d.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:8px;box-sizing:border-box;padding-right:10px;padding:0 0 10px;font:800 18px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.1px;color:#f3ecdc;position:relative;z-index:2";
     var m = /^(a)(Golden)(.*)$/.exec(NAME) || ["", NAME, "", ""];
-    d.innerHTML = '<img alt="" width="24" height="24" style="border-radius:6px;display:block"><span>' + m[1] + '<span style="color:#e3b341">' + m[2] + '</span>' + m[3] + '</span>' +
+    d.innerHTML = '<img alt="" width="24" height="24" style="border-radius:6px;display:block"><span>' + m[1] + '<span class="agg" style="color:#e3b341">' + m[2] + '</span>' + m[3] + '</span>' +
       '<span class="agv" style="display:none;font-size:12px;font-weight:700;color:#e3b341;border:1px solid rgba(227,179,65,.45);border-radius:999px;padding:2px 8px"></span>' +
       '<span style="font-size:12px;font-weight:600;color:inherit;opacity:.7">' + PLAT + '</span>' +
       '<span class="agr" style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap"></span>';
     d.firstChild.src = ICON;
-    if (getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g, "").split(",").slice(0, 3).reduce(function (a, b) { return a + +b; }, 0) > 450) d.style.color = "#17120b";   // a light page
+    tone(d);
     document.body.insertBefore(d, document.body.firstChild);
     place(d); scan(d); topRow(d);
     window.addEventListener("resize", function () { place(d); });
-    new MutationObserver(function () { place(d); }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });   // text size changed
+    new MutationObserver(function () { place(d); tone(d); }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme", "data-agtheme", "data-mode"] });   // text size or theme changed
+    new MutationObserver(function () { tone(d); }).observe(document.body, { attributes: true, attributeFilter: ["style", "class", "data-theme", "data-agtheme", "data-mode"] });
+    try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { tone(d); }); } catch (e) {}
+    setTimeout(function () { tone(d); }, 300); setTimeout(function () { tone(d); }, 1500);      // a theme applied a moment after the page opened
     var t = 0;
     new MutationObserver(function (ms) { if (t) return;
       for (var i = 0, any = false; i < ms.length && !any; i++) any = ms[i].type !== "attributes" || !(d.contains(ms[i].target) || ms[i].target.hasAttribute("data-aghid") || ms[i].target.hasAttribute("data-agver") || ms[i].target.hasAttribute("data-agverp"));

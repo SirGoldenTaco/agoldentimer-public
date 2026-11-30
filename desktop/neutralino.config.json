@@ -16,6 +16,7 @@
     "app.exit",
     "os.execCommand",
     "os.getEnv",
+    "os.showMessageBox",
     "filesystem.writeFile",
     "filesystem.getStats",
     "window.show",
@@ -49,7 +50,7 @@
       "enableInspector": false,
       "resizable": true,
       "exitProcessOnClose": false,
-      "useSavedState": true
+      "useSavedState": false
     }
   },
   "cli": {
