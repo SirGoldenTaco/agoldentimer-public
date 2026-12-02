@@ -1,12 +1,15 @@
 ## What changed
 
-- **Fixed: alarms.** Cancelling an alarm's countdown now turns the alarm off (it used to come straight back, a day later). An alarm's card shows when it rings, with the day.
-- **New: Start setup.** The first time you open the app, and once after this update, a short setup goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is. Settings → Start setup → **Run the start setup again** shows it again.
-- **New, off: Ask before quitting.** The X (when it doesn't close to the tray) and **Quit** ask first.
-- **New: Settings → Danger zone** (folded until you open it): **Reset the app**, **Uninstall** and **Uninstall and delete its settings**. Each button must be pressed 3 times, then the app asks once more and shows what will be deleted. Uninstall removes the app's own file, its own folder in `%LOCALAPPDATA%\Programs` if it was installed there (in an unzipped copy: only the files on the app's own list, written when it was built, that are still exactly as they were: same name, size and SHA-256), its Start menu shortcuts and starting with Windows. Folders go only if nothing else is left in them. What only works once the app has closed is done by one plain, visible command window; no script file, nothing hidden. Files you saved with the app always stay. On Android, Uninstall opens Android's own uninstall screen (the app asks for permission to show it, nothing more).
-- **Fixed:** the X now does only what **Close to the system tray** says (off: the X quits), even with **Tell me about updates** on.
-- **The window's position is kept in the app's own settings** (no `.tmp` folder next to the `.exe` anymore).
-- **No PowerShell anymore.** Start with Windows uses Windows' own `reg.exe`; updating opens a visible window.
-- **Fixed:** the top bar is readable in the Light theme.
+- **Changed: the Windows and Linux app now runs in the same shell as the other aGolden apps.** Everything it keeps is in one folder, `C:\Users\<you>\aGolden\aGoldenTimer` (Linux `~/aGolden/aGoldenTimer`). The first time it opens, your timers, log and settings are copied over from the earlier version (Windows: `%APPDATA%\aGoldenTimer.exe`; Linux: `~/.local/share/aGoldenTimer`); that old folder is left exactly as it is and can be deleted once the new version shows your timers. The download is bigger than before.
+- **Changed:** same black and gold colours as the other aGolden apps; the version shows next to the name at the top left.
+- **Changed:** the .exe and the AppImage run from any folder, and you can move them any time; the app never moves itself.
+- **Changed: Danger zone.** **Uninstall** now also removes the app's settings, and **keeps your saved files** unless you tick **Also delete my saved files (N files, X MB)** (unticked). **Reset the app** empties only its settings. A folder you picked yourself always stays.
+- **Changed (Android):** files you save go to `Documents/aGoldenApps/aGoldenTimer` (older folders are moved there once); on Android, ticking the Uninstall box deletes them right away, even if you then cancel Android's own uninstall.
+- **Changed:** every pop-up is the app's own, in its look. A command window (while an update installs, or for Reset / Uninstall) is announced first by a pop-up saying what it does.
+- **New: Settings → aGoldenHub:** a card showing one of the other public aGolden apps, with a link to [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), and **Show the aGoldenHub bar at the bottom of the app** (off). Plain links: nothing is loaded or sent.
+- **Changed: Settings** is one panel with a card per group; each group's title folds it (remembered on this device).
+- **Fixed:** opening the app right after closing it no longer says it's already open: it waits a few seconds and opens.
+- **Fixed:** two phone-only switches (*Reopen the app if it's closed while a timer runs*, *Floating bubble*) and *Vibrate-only alarm notification* showed on Windows and Linux, where they did nothing; they no longer show there.
+- **Changed:** *Auto-check on launch* is now called **Check for updates when the app opens**. **Install updates automatically** (off): with both on, an update found when the app opens is installed without a press.
 
-No new internet connections.
+No new internet connections, and every setting stays off (the new aGoldenHub bar too).

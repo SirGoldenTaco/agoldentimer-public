@@ -2,3 +2,7 @@ build/
 .gradle/
 *.jks
 local.properties
+node_modules/
+desktop/dist/
+desktop/web/
+desktop/update-config.json

@@ -54,20 +54,19 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Build the Windows app
+          node-version: "22"
+      - name: Build aGoldenTimer.exe
         working-directory: desktop
         env:
           UPDATE_TOKEN: ''
         run: |
-          cp ../app/src/main/assets/index.html app/index.html
-          node inject.mjs
+          rm -rf web && mkdir web && cp -r ../app/src/main/assets/. web/
+          node -e "require('fs').writeFileSync('update-config.json', JSON.stringify({token: process.env.UPDATE_TOKEN || ''}))"
+          npm pkg set version="1.${{ github.run_number }}.0"
           npm install --no-audit --no-fund
-          npx --yes @neutralinojs/neu@11.8.0 update
-          npx --yes @neutralinojs/neu@11.8.0 build --embed-resources --release
-          test -f app/js/neutralino.js || (echo "Neutralino client library missing" && exit 1)
-          node stamp.mjs
-          cp aGoldenTimer.exe ../aGoldenTimer.exe
+          if [ -f helper/AgHelper.cs ]; then node helper/build.js; fi      # the helper program, built here from its source with the C# compiler that comes with Windows
+          npm run dist
+          cp dist/aGoldenTimer.exe ../aGoldenTimer.exe
 
       - name: Release page (what changed, SHA-256, VirusTotal, attestation)
         env:
@@ -157,18 +156,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Build the Linux app
+          node-version: "22"
+      - name: Build aGoldenTimer.AppImage
         working-directory: desktop
         env:
           UPDATE_TOKEN: ''
         run: |
-          cp ../app/src/main/assets/index.html app/index.html
-          node inject.mjs
+          rm -rf web && mkdir web && cp -r ../app/src/main/assets/. web/
+          node -e "require('fs').writeFileSync('update-config.json', JSON.stringify({token: process.env.UPDATE_TOKEN || ''}))"
+          npm pkg set version="1.${{ github.run_number }}.0"
           npm install --no-audit --no-fund
-          npx --yes @neutralinojs/neu@11.8.0 update
-          bash linux-appimage.sh aGoldenTimer "aGoldenTimer"
-          cp aGoldenTimer.AppImage ../aGoldenTimer.AppImage
+          npm run dist:linux
+          cp dist/aGoldenTimer.AppImage ../aGoldenTimer.AppImage
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: aGoldenTimer.AppImage

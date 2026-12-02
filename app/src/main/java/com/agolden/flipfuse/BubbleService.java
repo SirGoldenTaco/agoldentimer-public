@@ -82,8 +82,8 @@ public class BubbleService extends Service {
         bubble = new FrameLayout(this);
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(0xFFE3B04B);
-        bg.setStroke(dp(3), 0xFFA8771F);
+        bg.setColor(0xFFE3B341);
+        bg.setStroke(dp(3), 0xFFB8860B);
         bubble.setBackground(bg);
         bubble.setElevation(dp(6));
         text = new TextView(this);
@@ -112,7 +112,7 @@ public class BubbleService extends Service {
         closeTarget.setGravity(Gravity.CENTER);
         GradientDrawable cbg = new GradientDrawable();
         cbg.setShape(GradientDrawable.OVAL);
-        cbg.setColor(0xCC0F2A22);
+        cbg.setColor(0xCC14161A);
         cbg.setStroke(dp(2), 0xFFFFFFFF);
         closeTarget.setBackground(cbg);
         closeLp = new WindowManager.LayoutParams(dp(56), dp(56), type,

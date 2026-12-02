@@ -14,7 +14,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="aGoldenTimer"
-        android:textColor="#F0C24D"
+        android:textColor="#E3B341"
         android:textSize="14sp"
         android:textStyle="bold" />
     <Chronometer
@@ -29,12 +29,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="No timer running"
-        android:textColor="#CFE3DA"
+        android:textColor="#E8E6DF"
         android:textSize="16sp" />
     <TextView
         android:id="@+id/w_more"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#9FBFB2"
+        android:textColor="#9AA1AD"
         android:textSize="12sp" />
 </LinearLayout>

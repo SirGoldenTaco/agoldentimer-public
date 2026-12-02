@@ -66,12 +66,13 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<script>/* AMOLED: on a phone the dark background becomes pure black (those pixels switch off) */if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("amoled")</script><style>html.amoled{--felt:#000;--felt-2:#000}html.amoled,html.amoled body{background-color:#000}</style>
+<script>/* AMOLED: on a phone the dark background becomes pure black (those pixels switch off) */if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("amoled")</script><style>html.amoled{--felt:#000;--felt-2:#0c0d10;--rail:#24282f}html.amoled,html.amoled body{background-color:#000}</style>
 <style>
-/* Layout: two game-table panels side by side (coin | fuse timer), stacking on narrow screens. Deliberately single dark "felt table" theme. */
+/* Layout: two game-table panels side by side (coin | fuse timer), stacking on narrow screens. The same black and gold colours as every aGolden app (Dark / Light / AMOLED). */
+input[type=range]{accent-color:var(--gold)}
 :root{
-  --felt:#0f2a22; --felt-2:#143529; --rail:#1c4436; --ink:#eef3ea; --muted:#9fb8a9;
-  --gold:#e3b04b; --gold-dk:#a8771f; --ember:#ff6b3d; --line:rgba(238,243,234,.12);
+  --felt:#14161a; --felt-2:#1c1f25; --rail:#2c3038; --ink:#e8e6df; --muted:#9aa1ad;
+  --gold:#e3b341; --gold-dk:#b8860b; --ember:#ff6b3d; --line:rgba(232,230,223,.12);
   --f-display:"Alfa Slab One", Georgia, serif;
   --f-body:"Barlow", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -179,7 +180,7 @@ body.no-notes .tcnote,body.no-notes .tenote,body.no-notes #tNotesF{display:none!
 .alm-form #aName{flex:1 1 140px;min-width:0}
 .alm-days{display:flex;flex-wrap:wrap;gap:6px}
 .alm-days button{padding:6px 10px;font-size:13px;min-width:0}
-.alm-days button.on{background:var(--gold,#e3b04b);color:#17120b;border-color:transparent}
+.alm-days button.on{background:var(--gold,#e3b341);color:#17120b;border-color:transparent}
 .alm{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .alm .t{font-size:24px;font-weight:800;min-width:76px}
 .alm .w{flex:1 1 auto;min-width:0}
@@ -266,9 +267,6 @@ input,select,textarea,button{box-sizing:border-box}
 .tcard .temeta{margin-top:-2px}
 .tcard .tecontrols select{background:rgba(0,0,0,.25)}
 .tcsrc{font-size:12px;color:var(--muted);white-space:nowrap}
-.sync-chip{font-size:13px;padding:6px 12px;border-radius:999px}
-.sync-chip.ok{border-color:#5fc7a6;color:#5fc7a6}
-.sync-chip.bad{border-color:#ff8f7a;color:#ff8f7a}
 .sync-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sync-head button{font-size:13px;padding:6px 12px}
 .set-panel .toggle{padding:9px 0;font-size:15px;color:var(--text,inherit);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -356,7 +354,7 @@ input[type="text"],input[type="search"],select{font-family:var(--f-body)}
 .tetop{display:flex;align-items:center;gap:8px;min-width:0}
 .tetop b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pill{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pill.completed{color:#5fc7a6;border-color:rgba(95,199,166,.45)}
+.pill.completed{color:#e3b341;border-color:rgba(95,199,166,.45)}
 .pill.cancelled,.pill.missed{color:#ff8f7a;border-color:rgba(255,143,122,.4)}
 .pill.running{color:var(--gold);border-color:var(--gold-dk)}
 .pill.paused{color:var(--muted)}
@@ -365,12 +363,12 @@ input[type="text"],input[type="search"],select{font-family:var(--f-body)}
 @media (max-width:520px){.tecontrols{grid-template-columns:1fr}}
 .tecontrols select{padding:6px 8px;font-size:13px}
 /* drop-down lists: the open list gets a solid dark background (it inherited the see-through box colour and came out light grey) */
-select option,select optgroup{background:#10241d;color:var(--ink)}
+select option,select optgroup{background:#1c1f25;color:var(--ink)}
 select option:checked{background:#2a5a47;color:#fff}
 select option:disabled{color:var(--muted)}
 .tecontrols textarea{padding:6px 10px;font-size:14px;min-height:34px}
 .teactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.saved{font-size:12px;color:#5fc7a6}
+.saved{font-size:12px;color:#e3b341}
 .danger{color:#ff8f7a}
 .danger.armed{background:#7a2617;border-color:#ff8f7a;color:#fff}
 .cats summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
@@ -449,16 +447,12 @@ select option:disabled{color:var(--muted)}
     <h3 class="set-h">While a timer runs</h3>
     <label class="toggle"><input type="checkbox" id="awakeOpt"> Keep the screen awake while a timer runs</label>
     <label class="toggle" id="dogWrap" hidden><input type="checkbox" id="dogOpt"> Reopen the app if it's closed while a timer runs</label>
-    <label class="toggle" id="trayWrap" hidden><input type="checkbox" id="trayOpt"> Minimize to the system tray <span style="opacity:.7">(the minimize button hides the window next to the clock)</span></label>
-    <label class="toggle" id="trayCloseWrap" hidden><input type="checkbox" id="trayCloseOpt"> Close to the system tray <span style="opacity:.7">(the X hides the window instead of quitting; quit from the icon next to the clock)</span></label>
-    <label class="toggle" id="askQuitWrap" hidden><input type="checkbox" id="askQuitOpt"> Ask before quitting <span style="opacity:.7">(the X, when it doesn't close to the tray, and Quit ask first)</span></label>
-    <label class="toggle" id="startWrap" hidden><input type="checkbox" id="startOpt"> <span id="startName">Start with Windows</span> <span style="opacity:.7">(opens hidden when you sign in: in the tray if one of the tray switches is on, otherwise minimized)</span></label>
     <label class="toggle" id="bubbleWrap" hidden><input type="checkbox" id="bubbleOpt"> Floating bubble</label>
     <h3 class="set-h">Log</h3>
     <label class="toggle"><input type="checkbox" id="groupDay"> Group the log by day</label>
     <label class="toggle"><input type="checkbox" id="notesOpt"> Show notes <span style="opacity:.7">(the note boxes on timers, in the log and when making a custom timer; hiding them keeps your notes)</span></label>
     <h3 class="set-h" id="setUpdH" hidden>Updates</h3>
-    <label class="toggle" id="autoUpdWrap" hidden><input type="checkbox" id="autoUpd"> Auto-check on launch</label>
+    <label class="toggle" id="autoUpdWrap" hidden><input type="checkbox" id="autoUpd"> Check for updates when the app opens</label>
     <label class="toggle" id="autoInstWrap" hidden><input type="checkbox" id="autoInst"> Install updates automatically</label>
     <h3 class="set-h">Display</h3>
     <div class="ag-row"><div class="ag-t">Text size<small>Click the percentage to go back to 100%. On a PC, Ctrl + mouse wheel also changes it.</small></div><div id="textsize-slot"></div></div>
@@ -748,6 +742,8 @@ select option:disabled{color:var(--muted)}
 </div>
 <script>
 const $ = id => document.getElementById(id);
+// the app's version, shown in the top-left badge (the name bar reads it from here) and in Settings → Updates
+function agVer(v){ v=String(v||"").replace(/^v/i,""); if(!/^\d+(\.\d+)+$/.test(v))return; let e=document.getElementById("ver"); if(!e){e=document.createElement("span");e.id="ver";document.body.appendChild(e);} e.textContent="v"+v; }
 const store = {
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -1145,10 +1141,10 @@ window.ffUpdateStatus=msg=>{$("updStatus").textContent=msg;};
 if(window.AGoldenApp){
   $("upd").hidden=false;
   $("updBtn").hidden=true;   // on the phone: pull down to check (no button)
-  try{$("updStatus").textContent="Version "+AGoldenApp.versionName()+" · pull down to check for updates";}catch(e){}
+  try{agVer(AGoldenApp.versionName());$("updStatus").textContent="Pull down to check for updates";}catch(e){}
   $("updBtn").onclick=()=>{try{AGoldenApp.checkForUpdates()}catch(e){ffUpdateStatus("Couldn't check for updates.")}};
   $("updBtn").hidden=true;   // on the phone, pull down to check
-  try{$("updStatus").textContent="Version "+AGoldenApp.versionName()+" · Pull down to check for updates";}catch(e){}
+  try{agVer(AGoldenApp.versionName());$("updStatus").textContent="Pull down to check for updates";}catch(e){}
   if(AGoldenApp.setAutoInstall){$("autoInstWrap").hidden=false;try{$("autoInst").checked=AGoldenApp.autoInstall();}catch(e){}
     $("autoInst").onchange=()=>{try{AGoldenApp.setAutoInstall($("autoInst").checked);ffUpdateStatus($("autoInst").checked?"Updates will download and install by themselves.":"You'll be asked before each update.");}catch(e){}};}
   if(AGoldenApp.setAutoUpdate){$("autoUpdWrap").hidden=false;try{$("autoUpd").checked=AGoldenApp.autoUpdate();}catch(e){}
@@ -1158,7 +1154,7 @@ if(window.AGoldenApp){
 /* ================================================================ Timers & log page */
 var TT = {dayNames: {}, collapsed: {}, active: [], log: [], cats: [], presets: [], alarms: [], view: "log", shown: 50, q: "", fcats: [], fstatus: "", ready: false};
 var rndLog = null;
-var CAT_COLORS = ["#e3b04b", "#ff6b3d", "#5fc7a6", "#7aa7ff", "#c88cff", "#ff8fb1", "#c7d36b", "#9fb8a9"];
+var CAT_COLORS = ["#e3b341", "#ff6b3d", "#e3b341", "#7aa7ff", "#c88cff", "#ff8fb1", "#c7d36b", "#9aa1ad"];
 var MAX_MS = 24 * 3600 * 1000, LOG_CAP = 2000;
 var KINDS = {b5:{label:"5m break",dur:270000,cat:"break"}, b15:{label:"15m break",dur:870000,cat:"break"}, lunch:{label:"30m lunch",dur:1770000,cat:"lunch"}};
 function kindVal(){const r=document.querySelector('input[name="tkind"]:checked');return r?r.value:"b5";}
@@ -1893,233 +1889,41 @@ initTimers();
     el.classList.toggle("on",on);
   },250);
 })();
-/* ---------- updates (Windows app): check GitHub, download, swap the exe, restart ---------- */
+/* ---------- the PC app (Windows / Linux): updates and the alarm pop-up; the rest comes from the shared desktop shell ---------- */
 (function(){
-  const D=window.FF_DESKTOP; if(!D||!window.Neutralino)return;
-  let nlReady=false; try{Neutralino.events.on("ready",()=>{nlReady=true;const b=document.getElementById("agtDup");if(b)b.remove();});}catch(e){}
-  try{Neutralino.init();}catch(e){return;}
-  // the other copies of this app that are running (Windows: by the exe's name; Linux: by the program inside the AppImage)
-  const LNX=window.NL_OS==="Linux";
-  const otherCopies=async()=>{const me=Number(NL_PID);
-    if(LNX){const out=(await Neutralino.os.execCommand("pgrep -f 'usr/bin/aGoldenTimer( |$)'")).stdOut||"";return out.split(/\s+/).map(Number).filter(p=>p&&p!==me);}
-    const out=(await Neutralino.os.execCommand('tasklist /FI "IMAGENAME eq aGoldenTimer.exe" /FO CSV /NH')).stdOut||"";
-    return [...out.matchAll(/"aGoldenTimer\.exe","(\d+)"/gi)].map(x=>Number(x[1])).filter(x=>x&&x!==me);};
-  const killCopy=(p)=>Neutralino.os.execCommand(LNX?"kill -9 "+Number(p):"taskkill /PID "+Number(p)+" /T /F");
-  // A second launch while aGoldenTimer is still running (often hidden in the tray): the app's port belongs to the first
-  // copy, so this window gets that copy's page but can't use it (NE_CL_IVCTOKN). The copies find each other through the
-  // shared browser storage: the stray one asks, the real one comes to the front and closes the stray window.
-  (function(){
-    let chan=null; try{chan=new BroadcastChannel("agoldentimer-one");}catch(e){}
-    const say=(m)=>{try{chan&&chan.postMessage(m);}catch(e){} try{localStorage.setItem("agt-one",JSON.stringify(Object.assign({at:Date.now(),n:Math.random()},m)));}catch(e){}};
-    let last=0;
-    const heard=async(m)=>{
-      if(!m||m.type!=="dup"||!nlReady||Date.now()-last<4000)return; last=Date.now();
-      try{await Neutralino.window.show();try{if(await Neutralino.window.isMinimized())await Neutralino.window.unminimize();}catch(e){}await Neutralino.window.focus();}catch(e){}
-      try{for(const p of await otherCopies()){try{await killCopy(p);}catch(e){}}}catch(e){}
-    };
-    if(chan)chan.onmessage=(e)=>heard(e.data);
-    addEventListener("storage",(e)=>{if(e.key==="agt-one"&&e.newValue){try{heard(JSON.parse(e.newValue));}catch(x){}}});
-    setTimeout(()=>{
-      if(nlReady)return;
-      const box=document.createElement("div"); box.id="agtDup";
-      box.style.cssText="position:fixed;inset:0;z-index:99999;background:#0c1b16;display:flex;align-items:center;justify-content:center;padding:20px";
-      box.innerHTML='<div style="background:#10241d;border:1px solid #e3b04b;border-radius:14px;max-width:440px;padding:20px;color:#eef3ea;font-family:var(--f-body)"><b style="font-size:18px;color:#e3b04b">aGoldenTimer is already open</b><p style="color:#9fb8a9;margin:10px 0 0">Bringing the open one to the front and closing this window… If nothing happens, open it from the system tray (next to the clock), or right-click its tray icon and pick Quit, then start aGoldenTimer again.</p></div>';
-      document.body.appendChild(box);
-      say({type:"dup"}); let n=0; const t=setInterval(()=>{if(++n>8)return clearInterval(t); say({type:"dup"});},1500);
-    },4500);
-  })();
-  // One copy at a time: if another aGoldenTimer is running, say so and offer to close this one or force-close the other.
-  (async()=>{try{
-    const me=typeof NL_PID!=="undefined"?Number(NL_PID):0; if(!me)return;
-    const others=await otherCopies();
-    if(!others.length)return;
-    const box=document.createElement("div");
-    box.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
-    box.innerHTML='<div style="background:#10241d;border:1px solid #e3b04b;border-radius:14px;max-width:440px;padding:20px;color:#eef3ea;font-family:var(--f-body)"><b style="font-size:18px;color:#e3b04b">aGoldenTimer is already open</b><p style="color:#9fb8a9;margin:10px 0 16px">Only one copy can run at a time. Close the other one first (it may be in the system tray, next to the clock), or force it to close and keep this one.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button id="ffOneClose" class="btn">Close this one</button><button id="ffOneKill" class="btn" style="background:#e3b04b;color:#17120b">Force close the other</button></div></div>';
-    document.body.appendChild(box);
-    document.getElementById("ffOneClose").onclick=()=>Neutralino.app.exit();
-    document.getElementById("ffOneKill").onclick=async()=>{for(const p of others){try{await killCopy(p);}catch(e){}} box.remove();};
-  }catch(e){}})();
-  // The X: only "Close to the system tray" decides. On: it hides next to the clock (a running timer keeps going and rings).
-  // Off: it quits, always (timers are saved with their end times, so they carry on when it's opened again).
-  try{Neutralino.events.on("windowClose",()=>{
-    if(closeOn()){toTray().catch(()=>Neutralino.app.exit());}
-    else askThenQuit();
-  });}catch(e){}
-  // "Minimize to the system tray": the minimize button hides the window next to the clock; the icon's menu brings it back.
-  let trayUp=false, trayBusy=false;
-  const trayOn=()=>store.get("ff.d.tray",false)===true, closeOn=()=>store.get("ff.d.trayClose",false)===true, trayWant=()=>trayOn()||closeOn();
-  const traySet=async()=>{try{await Neutralino.os.setTray(trayWant()?{icon:"/app/icons/appIcon.png",menuItems:[{id:"show",text:"Show aGoldenTimer"},{id:"sep",text:"-"},{id:"quit",text:"Quit"}]}:{menuItems:[]});trayUp=trayWant();}catch(e){trayUp=false;}};
-  const toTray=async()=>{if(!trayUp)await traySet(); if(!trayUp)return Neutralino.window.minimize(); return Neutralino.window.hide();};
-  const fromTray=async()=>{try{await Neutralino.window.show();try{if(await Neutralino.window.isMinimized())await Neutralino.window.unminimize();}catch(e){}await Neutralino.window.focus();}catch(e){}};
-  try{Neutralino.events.on("trayMenuItemClicked",ev=>{const id=ev&&ev.detail&&ev.detail.id; if(id==="show")fromTray(); else if(id==="quit"){fromTray(); askThenQuit();}});}catch(e){}
-  const trayCheck=async()=>{if(!trayOn()||trayBusy)return; trayBusy=true; try{if(await Neutralino.window.isMinimized())await toTray();}catch(e){} trayBusy=false;};
-  try{Neutralino.events.on("windowMinimize",trayCheck);}catch(e){}
-  setInterval(trayCheck,1000);                    // also covers builds that don't announce a minimize
-  $("trayWrap").hidden=false; $("trayOpt").checked=trayOn();
-  $("trayOpt").onchange=()=>{store.set("ff.d.tray",$("trayOpt").checked); traySet();};
-  // "Ask before quitting" (off at first): the X (when it doesn't close to the tray) and Quit ask "Quit aGoldenTimer?" first
-  const askOn=()=>store.get("ff.d.askQuit",false)===true;
-  function askThenQuit(){
-    if(!askOn()) return Neutralino.app.exit();
-    if(document.getElementById("ffAskQuit")) return;
-    const box=document.createElement("div"); box.id="ffAskQuit"; box.style.cssText="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center";
-    box.innerHTML='<div style="background:#10241d;border:1px solid #e3b04b;border-radius:14px;max-width:380px;padding:20px;color:#eef3ea;font-family:var(--f-body)"><b style="font-size:18px;color:#e3b04b">Quit aGoldenTimer?</b><p style="opacity:.8;margin:8px 0 16px">Settings → Ask before quitting turns this question off.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="ffAqNo">Cancel</button><button type="button" id="ffAqYes">Quit</button></div></div>';
-    document.body.appendChild(box);
-    document.getElementById("ffAqNo").onclick=()=>box.remove();
-    document.getElementById("ffAqYes").onclick=()=>Neutralino.app.exit();
-    try{document.getElementById("ffAqYes").focus();}catch(e){}
-  }
-  $("askQuitWrap").hidden=false; $("askQuitOpt").checked=askOn();
-  $("askQuitOpt").onchange=()=>store.set("ff.d.askQuit",$("askQuitOpt").checked);
-  $("trayCloseWrap").hidden=false; $("trayCloseOpt").checked=closeOn();
-  $("trayCloseOpt").onchange=()=>{store.set("ff.d.trayClose",$("trayCloseOpt").checked); traySet();};
-  if(trayWant())traySet();
-  // "Start with Windows" (Linux: "Start when I sign in"), off until turned on: one entry in Windows' list of programs
-  // that start when you sign in (Task Manager → Startup apps), or one file in ~/.config/autostart. Named after this
-  // copy's own file, so different copies never touch each other's entry. Turning it off removes it.
-  (function(){
-    const selfFile=async()=>{
-      if(LNX){try{return String(await Neutralino.os.getEnv("APPIMAGE")||"");}catch(e){return "";}}
-      const dir=String(window.NL_PATH||"").replace(/\//g,"\\").replace(/\\$/,"");
-      let exe=String((window.NL_ARGS&&NL_ARGS[0])||"").replace(/\//g,"\\");
-      return /\.exe$/i.test(exe)&&exe.indexOf("\\")>=0?exe:"";
-    };
-    const RUN="HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-    const idOf=f=>String(f).split(/[\\/]/).pop().replace(/\.(exe|appimage)$/i,"").replace(/[^\w.-]/g,"");
-    const autoFile=async f=>{let h="";try{h=String(await Neutralino.os.getEnv("XDG_CONFIG_HOME")||"");}catch(e){} if(!h){try{h=String(await Neutralino.os.getEnv("HOME")||"")+"/.config";}catch(e){}} return h?h+"/autostart/"+idOf(f)+".desktop":"";};
-    const get=async()=>{const f=await selfFile(); if(!f)return null;
-      if(LNX){const a=await autoFile(f); if(!a)return null; try{await Neutralino.filesystem.getStats(a);return true;}catch(e){return false;}}
-      const r=await Neutralino.os.execCommand('reg.exe query "'+RUN+'" /v "'+idOf(f)+'"'); return r.exitCode===0&&String(r.stdOut||"").toLowerCase().indexOf(f.toLowerCase())>=0;};
-    const set=async on=>{const f=await selfFile(); if(!f)return;
-      if(LNX){const a=await autoFile(f); if(!a)return;
-        if(on){await Neutralino.os.execCommand("mkdir -p '"+a.replace(/\/[^/]*$/,"").replace(/'/g,"'\\''")+"'"); await Neutralino.filesystem.writeFile(a,["[Desktop Entry]","Type=Application","Name=aGoldenTimer",'Exec="'+f.replace(/(["`$\\])/g,"\\$1")+'" --hidden',"Terminal=false","X-GNOME-Autostart-enabled=true",""].join("\n"));}
-        else await Neutralino.os.execCommand("rm -f '"+a.replace(/'/g,"'\\''")+"'");
-        return;}
-      // reg.exe directly (no PowerShell, no cmd); the path is this program's own (Windows paths can't hold a quote)
-      if(on)await Neutralino.os.execCommand('reg.exe add "'+RUN+'" /v "'+idOf(f)+'" /t REG_SZ /d "\\"'+f+'\\" --hidden" /f');
-      else await Neutralino.os.execCommand('reg.exe delete "'+RUN+'" /v "'+idOf(f)+'" /f');};
-    get().then(v=>{if(v===null)return; $("startName").textContent=LNX?"Start when I sign in":"Start with Windows"; $("startWrap").hidden=false; $("startOpt").checked=v;
-      $("startOpt").onchange=async()=>{await set($("startOpt").checked); $("startOpt").checked=!!(await get());};},()=>{});
-    // Settings → Danger zone (the shared card): Reset the app and Uninstall, after 3 presses and this pop-up's Yes.
-    // Reset: the timers, log and settings this app keeps are cleared and it opens again. Uninstall: it closes, then one
-    // visible command window deletes its own program file, shortcuts and own install folder (and, for "delete its
-    // settings", the folders it keeps its data in). Nothing else on the computer is touched.
-    window.agDanger={
-      info:async()=>{const f=await selfFile();return {can:{reset:true,uninstall:!!f,uninstallAll:!!f},exe:f};},
-      run:async(what)=>{
-        const f=await selfFile(), name="aGoldenTimer";
-        const T={reset:["Reset "+name+"?","Every timer, the log and every setting are deleted, and "+name+" starts fresh. Files you saved stay."],
-          uninstall:["Uninstall "+name+"?",name+" closes and is deleted from this computer:\n"+f+"\n\nIts settings stay in case you install it again."],
-          uninstallAll:["Uninstall "+name+" and delete its settings?",name+" closes and is deleted from this computer:\n"+f+"\n\nIts timers, log and settings are deleted too."]}[what];
-        if(!T)return {ok:false};
-        let yes=false; try{yes=(await Neutralino.os.showMessageBox(T[0],T[1],"YES_NO","WARNING"))==="YES";}catch(e){yes=confirm(T[0]+"\n\n"+T[1]);}
-        if(!yes)return {ok:false,cancelled:true};
-        try{await set(false);}catch(e){}
-        if(what==="reset"){try{localStorage.clear();sessionStorage.clear();}catch(e){} location.reload(); return {ok:true};}
-        if(!f)return {ok:false,note:"This copy wasn't started from an installed file."};
-        const me=Number(NL_PID), base=f.split(/[\\/]/).pop(), dir=f.replace(/[\\/][^\\/]*$/,"");
-        if(LNX){
-          const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'";
-          let home="";try{home=String(await Neutralino.os.getEnv("HOME")||"");}catch(e){}
-          const data=[home+"/.local/share/"+base.replace(/\.appimage$/i,"")];
-          const sh="while kill -0 "+me+" 2>/dev/null; do sleep 0.4; done; sleep 0.5; rm -f "+q(f)+"; for x in "+q(home+"/.local/share/applications")+"/*.desktop "+q(home+"/.config/autostart")+"/*.desktop; do [ -f \"$x\" ] && grep -qF "+q(f)+" \"$x\" && rm -f \"$x\"; done"+(what==="uninstallAll"?"; rm -rf "+data.map(q).join(" "):"");
-          await Neutralino.os.execCommand("nohup sh -c "+q(sh)+" >/dev/null 2>&1 &",{background:true});
-        }else{
-          // one plain, visible command window after it quits: its own .exe, its WebView2 / .tmp folders next to it, its
-          // own install folder (only %LOCALAPPDATA%\Programs\aGolden…, never Downloads, Desktop or any other folder),
-          // its Start menu / desktop shortcut (its own name) and, for "delete its settings", its data folders
-          const env=async n=>String(((await Neutralino.os.execCommand("cmd /c echo %"+n+"%")).stdOut)||"").trim();
-          const roam=await env("APPDATA"), local=await env("LOCALAPPDATA"), desk=await env("USERPROFILE")+"\\Desktop";
-          const progs=(local+"\\Programs").toLowerCase(), own=dir.toLowerCase().indexOf(progs+"\\")===0&&dir.slice(progs.length+1).indexOf("\\")<0&&/^agolden/i.test(dir.slice(progs.length+1));
-          const nm=base.replace(/\.exe$/i,""), data=[roam+"\\"+base, local+"\\"+base, roam+"\\"+nm];
-          const Q=x=>'"'+x+'"', W="timeout /t 3 /nobreak >nul", twice=(c,x)=>c+" & if exist "+Q(x)+" ("+W+" & "+c+")";
-          const lnk=[roam+"\\Microsoft\\Windows\\Start Menu\\Programs\\"+name+".lnk", roam+"\\Microsoft\\Windows\\Start Menu\\Programs\\"+nm+".lnk", desk+"\\"+name+".lnk", desk+"\\"+nm+".lnk"];
-          const parts=["title Removing "+name+"...","echo Removing "+name+"...",W,twice("del /f /q "+Q(f),f),twice("rmdir /s /q "+Q(f+".WebView2"),f+".WebView2")]
-            .concat(lnk.map(x=>"del /f /q "+Q(x)+" 2>nul"))
-            .concat(own?[twice("rmdir /s /q "+Q(dir),dir)]:[])
-            .concat(what==="uninstallAll"?data.map(x=>twice("rmdir /s /q "+Q(x),x)):[])
-            .concat(["echo.","echo "+name+" is uninstalled"+(what==="uninstallAll"?", with its settings.":". Its settings are kept in case you install it again."),"timeout /t 4 >nul"]);
-          await Neutralino.os.execCommand('cmd /c start "Removing '+name+'" cmd /c "'+parts.join(" & ")+'"',{background:true});
-        }
-        await Neutralino.app.exit(); return {ok:true};
-      }
-    };
-    // opened by it: hidden (in the tray if there is one, otherwise minimized)
-    if(window.NL_ARGS&&NL_ARGS.indexOf("--hidden")>=0)setTimeout(()=>{(trayWant()?toTray():Neutralino.window.minimize()).catch(()=>{});},300);
-  })();
-  const REPO="SirGoldenTaco/agoldentimer-public";
-  const say=m=>{$("updStatus").textContent=m;};
-  $("upd").hidden=false; $("autoUpdWrap").hidden=false; $("autoInstWrap").hidden=false;
-  say("Version 1."+D.version);
-  $("autoUpd").checked=store.get("ff.d.autoCheck",false)===true;
-  $("autoInst").checked=store.get("ff.d.autoInstall",false)===true;
-  $("autoUpd").onchange=()=>store.set("ff.d.autoCheck",$("autoUpd").checked);
-  $("autoInst").onchange=()=>{store.set("ff.d.autoInstall",$("autoInst").checked);say($("autoInst").checked?"Updates will download and install by themselves.":"You'll be asked before each update.");};
-  let pending=null, busy=false;
-  // timers and alarms are remembered (their end times are saved), so an update only waits while something is ringing:
-  // the app closes, updates and opens again by itself, and every timer carries on where it was
-  const idle=()=>state!=="ringing"&&!(window.TT&&TT.active&&TT.active.some(t=>t.state==="ringing"));
-  async function check(manual,force){
-    if(busy)return;
-        if(manual)say("Checking for updates…");
-    try{
-      const r=await fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{headers:Object.assign({Accept:"application/vnd.github+json"},D.token?{Authorization:"Bearer "+D.token}:{})});
-      if(!r.ok)throw new Error("GitHub answered "+r.status);
-      const rel=await r.json(), latest=parseInt(String(rel.tag_name).split(".").pop(),10);
-      const asset=(rel.assets||[]).find(a=>a.name===(LNX?"aGoldenTimer.AppImage":"aGoldenTimer.exe"));
-      if(!asset||(!force&&!(latest>D.version))){if(manual)say("You're up to date (1."+D.version+").");return;}
-      pending={tag:rel.tag_name,url:asset.url,size:asset.size};
+  const D=window.FF_DESKTOP; if(!D)return;
+  if(D.electron){
+    /* The shared desktop shell (the same one as every aGolden app): the tray switches, Start with Windows, Ask before
+       quitting, one copy at a time and the Danger zone come from it. What's left here: updates and the alarm pop-up. */
+    const N=window.ffNative, say=m=>{$("updStatus").textContent=m;};
+    $("upd").hidden=false; $("autoUpdWrap").hidden=false; $("autoInstWrap").hidden=false;
+    agVer("1."+D.version);
+    $("autoUpd").checked=store.get("ff.d.autoCheck",false)===true;
+    $("autoInst").checked=store.get("ff.d.autoInstall",false)===true;
+    $("autoUpd").onchange=()=>store.set("ff.d.autoCheck",$("autoUpd").checked);
+    $("autoInst").onchange=()=>{store.set("ff.d.autoInstall",$("autoInst").checked);say($("autoInst").checked?"Updates will download and install by themselves.":"You'll be asked before each update.");};
+    let pending=null, busy=false;
+    const idle=()=>state!=="ringing"&&!(window.TT&&TT.active&&TT.active.some(t=>t.state==="ringing"));
+    const why=e=>e==="no-token"?"Update checks aren't set up in this build.":e==="network"?"No connection to GitHub.":e==="not-portable"?"This copy wasn't started from its own file, so it can't update itself.":e==="write"?"The new version couldn't be saved (disk full?).":"GitHub answered "+String(e||"").replace(/^http-/,"")+".";
+    async function check(manual,force){
+      if(busy)return;
+      if(manual)say("Checking for updates…");
+      const r=await N.checkUpdate();
+      if(!r||!r.ok){if(manual)say("Couldn't check for updates. "+why(r&&r.error));return;}
+      if(!r.available&&!force){if(manual)say("You're up to date (1."+D.version+").");return;}
+      pending={tag:"v"+r.latest};
       if(force){install();return;}      // Settings → Force update: the newest release installed again, even when it's this one
-      if(!manual&&$("autoInst").checked){
-        if(idle())install(); else say("Update "+pending.tag.slice(1)+" is ready. It installs as soon as nothing is ringing.");
-      } else {
-        say("Update "+pending.tag.slice(1)+" is available."); $("updBtn").textContent="Install update";
-        if(!manual)askUpdate();
-      }
-    }catch(e){if(manual)say("Couldn't check for updates. "+e.message);}
-  }
-  async function install(){
-    if(!pending||busy)return; busy=true;
-    if(LNX)return installLinux();
-    try{
+      if(!manual&&$("autoInst").checked){ if(idle())install(); else say("Update "+r.latest+" is ready. It installs as soon as nothing is ringing."); }
+      else { say("Update "+r.latest+" is available."); $("updBtn").textContent="Install update"; if(!manual)askUpdate(); }
+    }
+    async function install(){
+      if(!pending||busy)return; busy=true;
       say("Downloading update "+pending.tag.slice(1)+"…");
-      const dir=String(window.NL_PATH||"").replace(/\//g,"\\").replace(/\\$/,"");
-      let exe=String((window.NL_ARGS&&NL_ARGS[0])||"").replace(/\//g,"\\");
-      if(!/\.exe$/i.test(exe)||exe.indexOf("\\")<0)exe=dir+"\\aGoldenTimer.exe";
-      const tmp=dir+"\\aGoldenTimer.update.exe";
-      // curl.exe ships with Windows 10/11 and drops the token when GitHub redirects to the file host
-      const dl=await Neutralino.os.execCommand('curl.exe -sSL --fail '+(D.token?'-H "Authorization: Bearer '+D.token+'" ':'')+'-H "Accept: application/octet-stream" -o "'+tmp+'" "'+pending.url+'"');
-      if(dl.exitCode!==0)throw new Error("download failed (code "+dl.exitCode+")");
-      const st=await Neutralino.filesystem.getStats(tmp);
-      if(!st||st.size<1000000||(pending.size&&st.size!==pending.size))throw new Error("the download looks incomplete");
-      // after the app closes: ONE visible command window ("Updating aGoldenTimer…") puts the new .exe in place (trying
-      // again while Windows lets go of the old one) and opens it. No PowerShell, no script file, nothing hidden.
-      const Q=x=>'"'+x+'"', W="timeout /t 2 /nobreak >nul";
-      const mv="move /y "+Q(tmp)+" "+Q(exe)+" >nul", again=" & if exist "+Q(tmp)+" ("+W+" & "+mv+")";
-      const parts=["chcp 65001 >nul","title Updating aGoldenTimer...","echo Updating aGoldenTimer...",W,mv+again+again+again,"start \"\" /d "+Q(dir)+" "+Q(exe)];
+      const r=await N.installUpdate();
+      if(!r||!r.ok){busy=false;say("Update didn't finish: "+why(r&&r.error)+" Press Check for updates to try again.");return;}
       say("Restarting to finish the update…");
-      await Neutralino.os.execCommand('cmd /c start "Updating aGoldenTimer" cmd /c "'+parts.join(" & ")+'"',{background:true});
-      setTimeout(()=>Neutralino.app.exit(),400);
-    }catch(e){busy=false;say("Update didn't finish: "+e.message+". Tap Check for updates to try again.");}
-  }
-  // Linux: the new AppImage is downloaded next to the one you run, then (once this copy has closed) renamed over it
-  // and started; the copy that's running is never written to
-  async function installLinux(){
-    try{
-      say("Downloading update "+pending.tag.slice(1)+"…");
-      const img=String(await Neutralino.os.getEnv("APPIMAGE")||"");
-      if(!img)throw new Error("only the AppImage can update itself");
-      const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'", tmp=img+".new";
-      const dl=await Neutralino.os.execCommand("curl -sSL --fail "+(D.token?"-H "+q("Authorization: Bearer "+D.token)+" ":"")+"-H 'Accept: application/octet-stream' -o "+q(tmp)+" "+q(pending.url));
-      if(dl.exitCode!==0)throw new Error("download failed (code "+dl.exitCode+")");
-      const st=await Neutralino.filesystem.getStats(tmp);
-      if(!st||st.size<1000000||(pending.size&&st.size!==pending.size))throw new Error("the download looks incomplete");
-      say("Restarting to finish the update…");
-      await Neutralino.os.execCommand("sh -c "+q("sleep 2; chmod +x "+q(tmp)+" && mv -f "+q(tmp)+" "+q(img)+" && nohup "+q(img)+" >/dev/null 2>&1 &"),{background:true});
-      setTimeout(()=>Neutralino.app.exit(),400);
-    }catch(e){busy=false;say("Update didn't finish: "+e.message+". Tap Check for updates to try again.");}
-  }
+    }
+    try{N.onUpdateProgress(p=>{if(busy)say("Downloading update "+pending.tag.slice(1)+"… "+p+"%");});}catch(e){}
   // an update was found by itself: Install now, or Later (asked again the next time the app starts)
   function askUpdate(){
     if(!pending||document.getElementById("updAsk"))return;
@@ -2137,76 +1941,22 @@ initTimers();
     row.append(later,now);card.append(t,d,row);box.append(card);document.body.append(box);
     try{now.focus();}catch(e){}
   }
-  window.ffDesktopUpdate={check,install,force:()=>check(true,true),get pending(){return pending;}};
-
-  /* when any alarm rings: show the window, maximize it, keep it on top; put it back when the ringing stops */
-  $("frontWrap").hidden=false;
-  $("frontOpt").checked=store.get("ff.d.front",false)===true;
-  $("frontOpt").onchange=()=>store.set("ff.d.front",$("frontOpt").checked);
-  let raised=false, full=false, wasMax=false, wasMin=false, pos=null, size=null, busyWin=false;
-  const W=Neutralino.window, pause=ms=>new Promise(r=>setTimeout(r,ms));
-  async function raise(on){
-    if(busyWin)return; busyWin=true;
-    try{
-      if(on&&!raised){
-        raised=true;
-        // remember exactly where the window was, so it can go back after the alarm
-        try{wasMax=await W.isMaximized();}catch(e){wasMax=false;}
-        try{wasMin=W.isMinimized?await W.isMinimized():false;}catch(e){wasMin=false;}
-        try{pos=await W.getPosition();}catch(e){pos=null;}
-        try{size=await W.getSize();}catch(e){size=null;}
-        await Neutralino.window.show();
-        await Neutralino.window.maximize();
-        await Neutralino.window.setAlwaysOnTop(true);
-        if($("flashOpt").checked){try{await W.setFullScreen();full=true;}catch(e){}}
-        try{await Neutralino.window.focus();}catch(e){}
-      }else if(!on&&raised){
-        raised=false;
-        if(full){try{await W.exitFullScreen();}catch(e){}full=false;await pause(150);}
-        await W.setAlwaysOnTop(false);
-        if(!wasMax){
-          await W.unmaximize();
-          await pause(150);
-          if(size&&size.width&&size.height){try{await W.setSize({width:size.width,height:size.height});}catch(e){}}
-          if(pos&&typeof pos.x==="number"){try{await W.move(pos.x,pos.y);}catch(e){}}
-        }
-        if(wasMin){try{await W.minimize();}catch(e){}}
-      }
-    }catch(e){}
-    busyWin=false;
+    window.ffDesktopUpdate={check,install,force:()=>check(true,true),get pending(){return pending;}};
+    /* when any alarm rings: show the window, maximize it, keep it on top; put it back when the ringing stops */
+    $("frontWrap").hidden=false;
+    $("frontOpt").checked=store.get("ff.d.front",false)===true;
+    $("frontOpt").onchange=()=>store.set("ff.d.front",$("frontOpt").checked);
+    let raised=false;
+    window.ffDesktopRaise=on=>{raised=!!on;return N.raise(!!on);};
+    setInterval(()=>{const ringing=!!alarmLoop;
+      if(ringing&&!raised&&($("frontOpt").checked||$("flashOpt").checked))window.ffDesktopRaise(true);
+      else if(!ringing&&raised)window.ffDesktopRaise(false);},300);
+    $("updBtn").onclick=()=>pending?install():check(true);
+    setInterval(()=>{if(pending&&!busy&&$("autoInst").checked&&idle())install();},5000);   // deferred until timers finish
+    if($("autoUpd").checked)setTimeout(()=>check(false),1500);
+    setInterval(()=>{if($("autoUpd").checked&&!pending)check(false);},30*60*1000);
+    return;
   }
-  window.ffDesktopRaise=raise;
-  /* where the window was: kept in aGoldenTimer's own storage (its settings folder), not in a .tmp folder beside the exe
-     (Neutralino's own "saved state" wrote .tmp\window_state.config.json next to the exe, so it's off). Put back when it
-     opens; looked at every 2 s while it's open (not while minimized, hidden or raised for an alarm). */
-  (async()=>{
-    const s0=store.get("ff.d.win",null);
-    try{
-      if(s0&&s0.w>=300&&s0.h>=300&&typeof s0.x==="number"&&s0.x>-200&&s0.y>-50&&s0.x<20000&&s0.y<20000){
-        await W.setSize({width:Math.round(s0.w),height:Math.round(s0.h)}); await W.move(Math.round(s0.x),Math.round(s0.y));
-        if(s0.max) await W.maximize();
-      }
-    }catch(e){}
-    let last=JSON.stringify(s0||{});
-    setInterval(async()=>{
-      if(raised||busyWin||document.hidden)return;
-      try{
-        if(W.isMinimized&&await W.isMinimized())return;
-        const max=await W.isMaximized(), cur=store.get("ff.d.win",{})||{};
-        const next=max?Object.assign({},cur,{max:true}):(()=>null)();
-        let v=next;
-        if(!max){const p=await W.getPosition(),z=await W.getSize(); if(!p||!z||!z.width)return; v={x:p.x,y:p.y,w:z.width,h:z.height,max:false};}
-        const t=JSON.stringify(v); if(t!==last){last=t; store.set("ff.d.win",v);}
-      }catch(e){}
-    },2000);
-  })();
-  setInterval(()=>{const ringing=!!alarmLoop;
-    if(ringing&&!raised&&($("frontOpt").checked||$("flashOpt").checked))raise(true);
-    else if(!ringing&&raised)raise(false);},300);
-  $("updBtn").onclick=()=>pending?install():check(true);
-  setInterval(()=>{if(pending&&!busy&&$("autoInst").checked&&idle())install();},5000);   // deferred until timers finish
-  if($("autoUpd").checked)setTimeout(()=>check(false),1500);
-  setInterval(()=>{if($("autoUpd").checked&&!pending)check(false);},30*60*1000);
 })();
 /* ---------- pull down at the top of the page to check for updates (Android app, or the PC app on a touchscreen) ---------- */
 (function(){
@@ -2302,6 +2052,7 @@ var rndOwner = null;
   if (!done() && !/[?&]editor=/.test(location.search)) { veil(true); setTimeout(function () { veil(false); }, 4000); } else veil(false);
   /* where Settings is (the same search as the Updates card) */
   function settingsRoot() {
+    var own = document.querySelector("[data-ag-secroot]"); if (own) return own;          // an app that names its own Settings area
     var s = document.getElementById("textsize-slot"), e = document.querySelector("[data-ag-settings]");
     if (e) return e;          // an app that says where its Settings is
     if (s && s.closest) { e = s.closest("[id^=pane-],[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings]"); if (e && e !== document.body) return e; }
@@ -2403,6 +2154,7 @@ var rndOwner = null;
     function putBack() { hid.forEach(function (h) { h.style.display = ""; }); hid = []; list.forEach(function (g, i) { g.nodes.forEach(function (c, k) { var m = marks[i][k]; if (m.parentNode) m.parentNode.insertBefore(c, m); }); }); }
     function show(i) {
       at = i; putBack(); body.textContent = ""; body.scrollTop = 0;
+      try { window.dispatchEvent(new CustomEvent("ag-setup-screen", { detail: { at: i } })); } catch (e) {}      // the app fills in what its cards show (lists, folders, hotkeys), as it does when Settings opens
       var dots = o.querySelectorAll(".agsu-dots i"); for (var d = 0; d < dots.length; d++) dots[d].className = d === i ? "on" : "";
       o.querySelector(".agsu-st").textContent = T.step + (i + 1) + T.of + n;
       var back = o.querySelector(".agsu-back"), next = o.querySelector(".agsu-next");
@@ -2531,13 +2283,24 @@ var rndOwner = null;
     if (!at) at = document.getElementById("ag-danger") || document.getElementById("ag-upd");
     if (at && at.parentNode === root) root.insertBefore(c, at); else root.appendChild(c);
   }
-  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+  /* The bottom of Settings, the same in every block (Display, Start setup, the aGoldenHub card, Updates, Danger zone last): one order for all three,
      a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
      (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
   var AGB = window.agBottom || (window.agBottom = (function () {
-    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    var IDS = ["ag-setup-card", "ag-hubcard", "ag-upd", "ag-danger"], OWN = "#ag-setup-card,#ag-hubcard,#ag-upd,#ag-danger,#ag-lang-card";
+    // the app's Display card (text size, theme) comes right above them
+    function display(root) {
+      var H = ".sec,h3.set-h", d = root.querySelector("#textsize-slot,.agts,#ag-theme"); while (d && d.parentNode !== root) d = d.parentNode;
+      if (!d || d.matches(OWN)) return [];
+      if (d.matches(H) || d.querySelector(H)) return [d];                 // a card of its own
+      // a plain list: its title and every line up to the next title
+      var h = d.previousElementSibling; while (h && !h.matches(H)) { if (h.querySelector(H)) { h = null; break; } h = h.previousElementSibling; }
+      if (!h) return [d];
+      var out = [h], e = h.nextElementSibling; while (e && !e.matches(H) && !e.querySelector(H) && !e.matches(OWN)) { out.push(e); e = e.nextElementSibling; }
+      return out;
+    }
     function order(root) {
-      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      var els = display(root).concat(IDS.map(function (id) { return document.getElementById(id); })).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
       for (var i = els.length - 1; i >= 0; i--) {
         var next = i === els.length - 1 ? null : els[i + 1];
         if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
@@ -2636,15 +2399,15 @@ var rndOwner = null;
       h: "Zone de danger", open: "Afficher", shut: "Masquer",
       why: "Pour remettre l'app à zéro ou la désinstaller sans autre programme. Chaque bouton s'appuie 3 fois, puis l'app demande encore une fois.",
       reset: "Réinitialiser l'app", resetW: "Remet tous les réglages comme au premier démarrage et efface ce que l'app garde (connexions, listes, historique). Vos fichiers enregistrés restent.",
-      un: "Désinstaller", unW: "Ferme l'app et la supprime de cet appareil. Vos réglages restent au cas où vous la réinstallez. Vos fichiers enregistrés restent.",
+      un: "Désinstaller", unW: "Ferme l'app et supprime ses réglages, ses programmes d'aide et son démarrage à l'ouverture de session, puis vous dit où est son .exe pour que vous le supprimiez. Vos fichiers enregistrés restent, sauf si vous cochez la case dans la fenêtre qui s'ouvre. Un dossier que vous avez choisi vous-même reste toujours.",
       unAll: "Désinstaller et effacer ses réglages", unAllW: "Comme Désinstaller, et efface aussi son dossier de réglages. Vos fichiers enregistrés restent.",
       unA: "Désinstaller", unAW: "Android demande de confirmer, puis supprime l'app et ce qu'elle garde. Vos fichiers enregistrés (Documents ou le dossier choisi) restent.",
       more: function (n) { return n === 1 ? "Appuyez encore 1 fois" : "Appuyez encore " + n + " fois"; }, fail: "Ça n'a pas marché : " }
     : {
       h: "Danger zone", open: "Show", shut: "Hide",
       why: "Reset the app or uninstall it without anything else installed. Press a button 3 times, then the app asks once more.",
-      reset: "Reset the app", resetW: "Every setting goes back to how it was on the first start, and what the app keeps (sign-ins, lists, history) is deleted. Files you saved stay.",
-      un: "Uninstall", unW: "Closes the app and deletes it from this device. Its settings stay in case you install it again. Files you saved stay.",
+      reset: "Reset the app", resetW: "Every setting goes back to how it was on the first start, and its Settings folder (sign-ins, lists, history) is emptied. Files you saved stay.",
+      un: "Uninstall", unW: "Closes the app and deletes its settings, its helpers and its start-at-sign-in entry, then tells you where its .exe is so you can delete it. Files you saved stay unless you tick the box in the pop-up. A folder you picked yourself always stays.",
       unAll: "Uninstall and delete its settings", unAllW: "Like Uninstall, and its settings folder is deleted too. Files you saved stay.",
       unA: "Uninstall", unAW: "Android asks you to confirm, then removes the app and what it keeps. Files you saved (Documents or the folder you picked) stay.",
       more: function (n) { return "Press " + n + " more time" + (n === 1 ? "" : "s"); }, fail: "That didn't work: " };
@@ -2660,6 +2423,7 @@ var rndOwner = null;
     return null;
   }
   function settingsRoot() {
+    var own = document.querySelector("[data-ag-secroot]"); if (own) return own;          // an app that names its own Settings area
     var u = document.getElementById("ag-upd"); if (u && u.parentNode) return u.parentNode;
     var s = document.getElementById("textsize-slot"), e;
     if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
@@ -2731,13 +2495,24 @@ var rndOwner = null;
       });
     }, function () {});
   }
-  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+  /* The bottom of Settings, the same in every block (Display, Start setup, the aGoldenHub card, Updates, Danger zone last): one order for all three,
      a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
      (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
   var AGB = window.agBottom || (window.agBottom = (function () {
-    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    var IDS = ["ag-setup-card", "ag-hubcard", "ag-upd", "ag-danger"], OWN = "#ag-setup-card,#ag-hubcard,#ag-upd,#ag-danger,#ag-lang-card";
+    // the app's Display card (text size, theme) comes right above them
+    function display(root) {
+      var H = ".sec,h3.set-h", d = root.querySelector("#textsize-slot,.agts,#ag-theme"); while (d && d.parentNode !== root) d = d.parentNode;
+      if (!d || d.matches(OWN)) return [];
+      if (d.matches(H) || d.querySelector(H)) return [d];                 // a card of its own
+      // a plain list: its title and every line up to the next title
+      var h = d.previousElementSibling; while (h && !h.matches(H)) { if (h.querySelector(H)) { h = null; break; } h = h.previousElementSibling; }
+      if (!h) return [d];
+      var out = [h], e = h.nextElementSibling; while (e && !e.matches(H) && !e.querySelector(H) && !e.matches(OWN)) { out.push(e); e = e.nextElementSibling; }
+      return out;
+    }
     function order(root) {
-      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      var els = display(root).concat(IDS.map(function (id) { return document.getElementById(id); })).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
       for (var i = els.length - 1; i >= 0; i--) {
         var next = i === els.length - 1 ? null : els[i + 1];
         if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
@@ -2770,6 +2545,41 @@ var rndOwner = null;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 </script>
+<!-- aGolden pop-ups: the app's own questions and messages, in its own colours, never the browser's grey boxes.
+     agConfirm(text [, yes, no]) -> Promise<true|false>    agAlert(text) -> Promise    agPrompt(text, value) -> Promise<text|null>
+     Same block in every aGolden app. -->
+<script id="ag-pop">
+(function () {
+  if (window.agConfirm) return;
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var css = "#agpop{position:fixed;inset:0;z-index:2147483640;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
+    "#agpop .agp-b{max-width:520px;width:100%;background:var(--panel,var(--card,#1c1f25));color:var(--text,var(--fg,#e8e6df));border:1px solid var(--gold,#e3b341);border-radius:6px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:86vh;display:flex;flex-direction:column}" +
+    "#agpop .agp-t{white-space:pre-wrap;word-wrap:break-word;font-size:14px;line-height:1.5;margin:0 0 12px;overflow:auto}" +
+    "#agpop input{width:100%;box-sizing:border-box;margin:0 0 12px;padding:8px 10px;border-radius:3px;border:1px solid var(--line,#2c3038);background:var(--bg,var(--ink,#14161a));color:inherit;font:inherit}" +
+    "#agpop .agp-r{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#agpop button{width:auto!important;margin:0!important}";
+  function open(text, kind, value, yes, no) {
+    return new Promise(function (done) {
+      if (!document.getElementById("agpop-css")) { var st = document.createElement("style"); st.id = "agpop-css"; st.textContent = css; document.head.appendChild(st); }
+      var o = document.createElement("div"); o.id = "agpop"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+      var b = document.createElement("div"); b.className = "agp-b"; o.appendChild(b);
+      var t = document.createElement("div"); t.className = "agp-t"; t.textContent = String(text == null ? "" : text); b.appendChild(t);
+      var inp = null; if (kind === "prompt") { inp = document.createElement("input"); inp.type = "text"; inp.value = value == null ? "" : String(value); b.appendChild(inp); }
+      var r = document.createElement("div"); r.className = "agp-r"; b.appendChild(r);
+      var end = function (v) { o.remove(); document.removeEventListener("keydown", key, true); done(v); };
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "gold"; ok.textContent = yes || (kind === "alert" ? "OK" : FR ? (kind === "prompt" ? "OK" : "Oui") : (kind === "prompt" ? "OK" : "Yes"));
+      ok.onclick = function () { end(kind === "prompt" ? inp.value : true); };
+      if (kind !== "alert") { var c = document.createElement("button"); c.type = "button"; c.className = "ghost"; c.textContent = no || (FR ? "Annuler" : "Cancel"); c.onclick = function () { end(kind === "prompt" ? null : false); }; r.appendChild(c); }
+      r.appendChild(ok);
+      var key = function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(kind === "prompt" ? null : kind === "alert" ? undefined : false); } else if (e.key === "Enter" && (!inp || document.activeElement === inp)) { e.preventDefault(); ok.click(); } };
+      document.addEventListener("keydown", key, true);
+      document.body.appendChild(o); try { (inp || ok).focus(); if (inp) inp.select(); } catch (e) {}
+    });
+  }
+  window.agConfirm = function (text, yes, no) { return open(text, "confirm", null, yes, no); };
+  window.agAlert = function (text) { return open(text, "alert"); };
+  window.agPrompt = function (text, value) { return open(text, "prompt", value); };
+})();
+</script>
 <!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings, and the switch
      "Install right away when I press Check for updates". Same block in every aGolden app. -->
 <script id="ag-updcard">
@@ -2784,8 +2594,8 @@ var rndOwner = null;
   window.agUpdNow = nowOn;
   var APP = (document.querySelector("script[data-agname]") || { getAttribute: function () { return document.title; } }).getAttribute("data-agname") || document.title || "";
   var FR = /^fr/i.test(document.documentElement.lang || "");
-  var T = FR ? { now: "Installer tout de suite quand j'appuie sur Rechercher les mises à jour", nowWhy: "Activé : une nouvelle version trouvée par votre recherche s'installe aussitôt. Désactivé : l'app dit seulement ce qu'elle a trouvé et attend que vous appuyiez sur Mettre à jour.", h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée).", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
-                 : { now: "Install right away when I press Check for updates", nowWhy: "On: a new version found by a check you start yourself installs at once. Off: the app only says what it found and waits for you to press Update.", h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck).", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
+  var T = FR ? { now: "Installer tout de suite quand j'appuie sur Rechercher les mises à jour", nowWhy: "Activé : une nouvelle version trouvée par votre recherche s'installe aussitôt. Désactivé : l'app dit seulement ce qu'elle a trouvé et attend que vous appuyiez sur Mettre à jour.", h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", cmdH: "Une fenêtre d'invite de commandes va s'afficher quelques secondes", cmd1: "Pour installer la mise à jour, l'app lance l'invite de commandes de Windows : une petite fenêtre noire qui attend que l'app se ferme, met la nouvelle version à la place de l'ancien .exe, rouvre l'app et se ferme toute seule.", cmd2: "Rien d'autre n'y est lancé et rien n'est installé ailleurs. Ne la fermez pas pendant qu'elle travaille.", cmdYes: "Installer la mise à jour", cmdNo: "Pas maintenant", cancel: "Pas installée.", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée). Windows : pendant qu'une mise à jour s'installe, une petite fenêtre noire d'invite de commandes peut s'afficher quelques secondes. C'est l'invite de commandes de Windows, lancée par l'app : elle attend que l'app se ferme, met la nouvelle version à la place de l'ancien .exe, rouvre l'app et se ferme toute seule.", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
+                 : { now: "Install right away when I press Check for updates", nowWhy: "On: a new version found by a check you start yourself installs at once. Off: the app only says what it found and waits for you to press Update.", h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", cmdH: "A command window will show for a few seconds", cmd1: "To install the update, the app starts Windows' own command prompt: a small black window that waits for the app to close, puts the new version in place of the old .exe, opens the app again, and closes by itself.", cmd2: "Nothing else runs in it, and nothing is installed anywhere else. Don't close it while it works.", cmdYes: "Install the update", cmdNo: "Not now", cancel: "Not installed.", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck). Windows: while an update installs, a small black command window can show for a few seconds. It's Windows' own command prompt, started by the app: it waits for the app to close, puts the new version in place of the old .exe, opens the app again, and closes by itself.", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
   function has(n) { try { return typeof window[n] !== "undefined" || eval("typeof " + n + " !== 'undefined'"); } catch (e) { return false; } }
   function g(n) { try { return eval(n); } catch (e) { return undefined; } }       // the app's own top-level names (let/const included)
   function note(r) { return r && typeof r === "object" ? (r.note || r.message || (r.ok === false ? T.fail + (r.error || "") : "")) : typeof r === "string" ? r : ""; }
@@ -2828,15 +2638,44 @@ var rndOwner = null;
   /* "Install right away": installs what a check you started found (the newest version, like Force update without asking
      twice). window.agUpdInstall is what the shared top row calls after its own button finds an update. */
   var installing = false;
-  window.agUpdInstall = async function () { if (installing) return ""; installing = true; try { return await force(); } finally { installing = false; } };
+  window.agUpdInstall = async function () { if (installing) return ""; if (!(await cmdOk())) return T.cancel; installing = true; try { return await force(); } finally { installing = false; } };
+  /* Windows: before an update installs, an in-app pop-up says that a small command window will show for a few seconds
+     and what it does (every time). One answer covers the next half minute, so one update never asks twice. */
+  var okUntil = 0;
+  function cmdOk() {
+    if (!/Windows/i.test(navigator.userAgent) || /Android/i.test(navigator.userAgent) || Date.now() < okUntil) return Promise.resolve(true);
+    return new Promise(function (done) {
+      if (!document.getElementById("agcmd-css")) { var st = document.createElement("style"); st.id = "agcmd-css"; st.textContent = "#agcmd{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}#agcmd .agcmd-b{max-width:520px;width:100%;background:var(--panel,var(--card,#1c1f25));color:var(--text,var(--fg,#e8e6df));border:1px solid var(--gold,#e3b341);border-radius:6px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}#agcmd h3{margin:0 0 8px;color:var(--gold,#e3b341);font-size:16px}#agcmd p{margin:0 0 10px;font-size:13.5px;line-height:1.5;opacity:.9}#agcmd .agcmd-r{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}#agcmd button{width:auto!important;margin:0!important}"; document.head.appendChild(st); }
+      var o = document.createElement("div"); o.id = "agcmd"; o.setAttribute("role", "dialog");
+      o.innerHTML = '<div class="agcmd-b"><h3></h3><p class="agcmd-1"></p><p class="agcmd-2"></p><div class="agcmd-r"><button type="button" class="ghost agcmd-n"></button><button type="button" class="gold agcmd-y"></button></div></div>';
+      o.querySelector("h3").textContent = T.cmdH; o.querySelector(".agcmd-1").textContent = T.cmd1; o.querySelector(".agcmd-2").textContent = T.cmd2;
+      o.querySelector(".agcmd-n").textContent = T.cmdNo; o.querySelector(".agcmd-y").textContent = T.cmdYes;
+      var end = function (yes) { o.remove(); if (yes) okUntil = Date.now() + 30000; done(yes); };
+      o.querySelector(".agcmd-y").onclick = function () { end(true); }; o.querySelector(".agcmd-n").onclick = function () { end(false); };
+      o.addEventListener("keydown", function (e) { if (e.key === "Escape") end(false); });
+      document.body.appendChild(o); try { o.querySelector(".agcmd-y").focus(); } catch (e) {}
+    });
+  }
+  window.agCmdOk = cmdOk;
+  // the top row's own "Update to v…" button (and any other update button of the app's): the pop-up first
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("button"); if (!b || b.closest("#agcmd") || Date.now() < okUntil) return;
+    var t = (b.getAttribute("data-agen") || b.textContent || "").replace(/\s+/g, " ").trim();
+    if (!/^(update to v|mettre à jour vers|update$|mettre à jour$)/i.test(t)) return;
+    if (b.getAttribute("data-k") && b.getAttribute("data-k") !== "hub") return;      // aGoldenHub updating another app: no command window
+    if (!/Windows/i.test(navigator.userAgent) || /Android/i.test(navigator.userAgent)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    cmdOk().then(function (yes) { if (yes) b.click(); });
+  }, true);
   function hookCommon() {        // apps with the shared update code: its check, when you start it, is followed by the install
     if (!has("checkUpdates") || !has("installUpdate") || !has("updUI") || window.checkUpdates && window.checkUpdates.agNow) return;
     var orig = window.checkUpdates; if (typeof orig !== "function") return;
-    var w = async function (manual) { var r = await orig.apply(this, arguments); var U = g("updUI"); if (manual && nowOn() && U && U.availNow && !U.busy) await g("installUpdate")(); return r; };
+    var w = async function (manual) { var r = await orig.apply(this, arguments); var U = g("updUI"); if (manual && nowOn() && U && U.availNow && !U.busy && (await cmdOk())) await g("installUpdate")(); return r; };
     w.agNow = true; try { window.checkUpdates = w; } catch (e) {}
   }
   /* where Settings is: the page around the Text size row, or the usual names */
   function settingsRoot() {
+    var own = document.querySelector("[data-ag-secroot]"); if (own) return own;          // an app that names its own Settings area
     var s = document.getElementById("textsize-slot"), e;
     if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
     var ids = ["tab-set", "tab-settings", "settings", "page-settings", "view-settings", "viewSettings", "set", "setPage", "pane-settings", "sec-settings"];
@@ -2867,19 +2706,30 @@ var rndOwner = null;
     };
     bf.onclick = async function () {
       if (!armed) { armed = setTimeout(function () { armed = 0; bf.textContent = T.force; }, 4000); bf.textContent = T.sure; return; }
-      clearTimeout(armed); armed = 0; bf.textContent = T.force; bf.disabled = true; say(T.busy);
+      clearTimeout(armed); armed = 0; bf.textContent = T.force; if (!(await cmdOk())) { say(T.cancel); return; } bf.disabled = true; say(T.busy);
       try { say(await force()); } catch (e) { say(T.fail + (e && e.message || e)); } bf.disabled = false;
     };
     return c;
   }
   function version() { var v = document.querySelector("#agname .agv"); return v && v.textContent ? (FR ? "Version installée : " : "You have ") + v.textContent : ""; }
-  /* The bottom of Settings, the same in every block (Start setup, Danger zone, Updates last): one order for all three,
+  /* The bottom of Settings, the same in every block (Display, Start setup, the aGoldenHub card, Updates, Danger zone last): one order for all three,
      a card is moved only when it's really out of place, and changes the blocks make themselves never wake them up again
      (no endless re-placing, no flicker). Same code in the three blocks: whichever loads first defines it. */
   var AGB = window.agBottom || (window.agBottom = (function () {
-    var IDS = ["ag-setup-card", "ag-danger", "ag-upd"], OWN = "#ag-setup-card,#ag-danger,#ag-upd,#ag-lang-card";
+    var IDS = ["ag-setup-card", "ag-hubcard", "ag-upd", "ag-danger"], OWN = "#ag-setup-card,#ag-hubcard,#ag-upd,#ag-danger,#ag-lang-card";
+    // the app's Display card (text size, theme) comes right above them
+    function display(root) {
+      var H = ".sec,h3.set-h", d = root.querySelector("#textsize-slot,.agts,#ag-theme"); while (d && d.parentNode !== root) d = d.parentNode;
+      if (!d || d.matches(OWN)) return [];
+      if (d.matches(H) || d.querySelector(H)) return [d];                 // a card of its own
+      // a plain list: its title and every line up to the next title
+      var h = d.previousElementSibling; while (h && !h.matches(H)) { if (h.querySelector(H)) { h = null; break; } h = h.previousElementSibling; }
+      if (!h) return [d];
+      var out = [h], e = h.nextElementSibling; while (e && !e.matches(H) && !e.querySelector(H) && !e.matches(OWN)) { out.push(e); e = e.nextElementSibling; }
+      return out;
+    }
     function order(root) {
-      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
+      var els = display(root).concat(IDS.map(function (id) { return document.getElementById(id); })).filter(function (e) { return e && e.parentNode === root; }), moved = 0;
       for (var i = els.length - 1; i >= 0; i--) {
         var next = i === els.length - 1 ? null : els[i + 1];
         if (next === null) { if (root.lastElementChild !== els[i]) { root.appendChild(els[i]); moved++; } }
@@ -2912,6 +2762,250 @@ var rndOwner = null;
     AGB.order(root);      // always the last thing in Settings
   }
   function go() { hookCommon(); place(); var t = 0; new MutationObserver(function (ms) { if (t || AGB.own(ms)) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+<script id="ag-sections">
+(function () {
+  if (window.__agSections) return; window.__agSections = 1;
+  var KEY = "ag-sec-fold", HEAD = ".sec,h3.set-h,.ag-secroot>.card>h2,.ag-secroot>div:not(.card)>.card>h2,.ag-secroot>.card>h3,.ag-secroot>div:not(.card)>.card>h3,.ag-secroot>.card>h4,.ag-secroot>div:not(.card)>.card>h4,.ag-secroot>.card>b,.ag-secroot>div:not(.card)>.card>b,.ag-secroot>.card>strong,.ag-secroot>div:not(.card)>.card>strong", KIT = "#ag-upd,#ag-hubcard,#ag-setup-card,#ag-lang-card";
+  var css = ".ag-secroot .ag-sech{font-size:15px!important;font-weight:800!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:var(--gold,#e3b341)!important;margin-top:0!important;margin-bottom:10px;cursor:pointer!important;user-select:none;display:flex!important;align-items:center;gap:8px}" +
+    ".ag-secroot .ag-sech::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;opacity:.8;flex:none}" +
+    ".ag-secroot .ag-sech[aria-expanded=false]::after{transform:rotate(-45deg)}" +
+    ".ag-secroot .ag-sech:focus-visible{outline:2px solid var(--gold,#e3b341);outline-offset:3px}" +
+    ".ag-secroot .ag-sech.ag-sec-mid{border-top:2px solid var(--line,#2c3038)!important;padding-top:16px!important;margin-top:20px!important}" +
+    ".ag-secroot>.card,.ag-secroot>section,.ag-secroot>.box,.ag-secroot>.ag-seccard,.ag-secroot>div:not(.card):not(.ag-seccard)>.card{border-color:rgba(227,179,65,.32)!important}" +
+    ".ag-secroot>#ag-upd.ag-seccard,.ag-secroot>#ag-hubcard.ag-seccard,.ag-secroot>#ag-setup-card.ag-seccard,.ag-secroot>#ag-lang-card.ag-seccard{border:1px solid rgba(227,179,65,.32)!important;border-radius:12px!important;padding:16px 18px!important;background:var(--card,var(--panel,#111318))!important;box-sizing:border-box!important}" +
+    ".ag-secroot>.ag-seccard{display:block;box-sizing:border-box;border:1px solid;border-radius:12px;background:var(--card,var(--panel,#111318));padding:16px 18px;margin:14px 0}" +
+    // the whole of Settings sits in one panel titled "Settings", its cards set apart by a gap
+    ".ag-secroot.ag-secpanel{border:1px solid var(--line,#2c3038)!important;border-radius:14px!important;padding:22px 22px 6px!important;background:rgba(127,127,127,.05);box-sizing:border-box}" +
+    ".ag-secroot .ag-sectitle{font-size:26px!important;font-weight:800!important;color:var(--gold,#e3b341)!important;margin:0 0 20px!important;padding:0!important;line-height:1.2;text-transform:none;letter-spacing:0}" +
+    ".ag-secroot>.card,.ag-secroot>.ag-seccard,.ag-secroot>section,.ag-secroot>div:not(.card):not(.ag-seccard)>.card,.ag-secroot>#ag-danger{margin:0 0 24px!important}" +
+    "@media (max-width:560px){.ag-secroot.ag-secpanel{padding:14px 12px 2px!important}.ag-secroot>.card,.ag-secroot>.ag-seccard,.ag-secroot>section,.ag-secroot>div:not(.card):not(.ag-seccard)>.card,.ag-secroot>#ag-danger{margin:0 0 16px!important}}" +
+    "html:not(.ag-sec-off) .ag-sec-folded{display:none!important}.ag-sec-empty{display:none!important}";
+  var folded = {}; try { folded = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(folded)); } catch (e) {} };
+  var keyOf = function (h) { return String(h.getAttribute("data-agen") || h.getAttribute("data-agsec") || h.textContent || "").replace(/\s+/g, " ").trim().toLowerCase(); };
+  function root() { var own = document.querySelector("[data-ag-secroot]"); if (own) return own; var u = document.getElementById("ag-upd"); return u && u.parentNode && u.parentNode !== document.body ? u.parentNode : null; }
+  // a bold word in the middle of a sentence is not a title: a title has no text right before or after it
+  var alone = function (e) { if (e.matches(".sec,h3.set-h") || /^H[234]$/.test(e.tagName)) return true; var a = e.previousSibling, b = e.nextSibling; return !(a && a.nodeType === 3 && a.nodeValue.trim()) && !(b && b.nodeType === 3 && b.nodeValue.trim()) && !e.closest("label,button,a,p"); };
+  var isHead = function (e) { return e && e.nodeType === 1 && e.matches(HEAD) && alone(e); };
+  var emptied = [];
+  var gone = function (c) { return c.classList.contains("ag-sec-empty") || c.tagName === "SCRIPT" || c.tagName === "STYLE"; };
+  function hideEmptied(r) { emptied.forEach(function (p) { if (p && p !== r && p.parentNode && ![].some.call(p.childNodes, function (c) { return c.nodeType === 1 ? !gone(c) : c.nodeType === 3 && c.nodeValue.trim(); })) p.classList.add("ag-sec-empty"); }); }
+  // what a title folds: what follows it up to the next title (or the end of its card)
+  function body(h) {
+    var out = [], e = h.nextElementSibling;
+    while (e && !isHead(e) && !(e.querySelector && [].some.call(e.querySelectorAll(HEAD), alone))) { out.push(e); e = e.nextElementSibling; }
+    return out;
+  }
+  function paint(h) {
+    var f = !!folded[keyOf(h)]; h.setAttribute("aria-expanded", f ? "false" : "true");
+    body(h).forEach(function (b) { b.classList.toggle("ag-sec-folded", f); });
+  }
+  function toggle(h) { var k = keyOf(h); if (folded[k]) delete folded[k]; else folded[k] = 1; save(); paint(h); }
+  var busy = false;
+  function run() {
+    var r = root(); if (!r) return;
+    busy = true;
+    try {
+      document.documentElement.classList.toggle("ag-sec-off", !!window.agSetupOpen);   // the start setup shows every group open
+      r.classList.add("ag-secroot");
+      // the outer panel and its "Settings" title (an app that already draws them keeps its own)
+      if (!r.hasAttribute("data-ag-secp")) {
+        r.setAttribute("data-ag-secp", "");
+        var cs = getComputedStyle(r); if (!(parseFloat(cs.borderTopWidth) > 0) && !r.hasAttribute("data-ag-nosecpanel")) r.classList.add("ag-secpanel");          // data-ag-nosecpanel: a page that is more than Settings
+      }
+      var own = r.hasAttribute("data-ag-nosecpanel") || [].some.call(r.querySelectorAll(":scope>h1,:scope>h2,:scope>*>h1,:scope>*>h2"), function (c) { return !c.classList.contains("ag-sectitle") && !c.closest(".card,.ag-seccard," + KIT) && !c.hidden && c.style.display !== "none"; });
+      var tt = r.querySelector(":scope>.ag-sectitle");
+      if (!own && !tt) { tt = document.createElement("h2"); tt.className = "ag-sectitle"; tt.setAttribute("data-ag-nosetup", ""); tt.textContent = "Settings"; r.insertBefore(tt, r.firstChild); }
+      else if (own && tt) tt.remove();
+      // the tray switches and the folder lines an app shows without a title of their own get a "Window" card
+      var tr = document.getElementById("trayRow");
+      if (tr && r.contains(tr) && !tr.closest("#ag-wincard")) {
+        var th = null, x = tr.previousElementSibling; while (x && !th) { if (isHead(x)) th = x; x = x.previousElementSibling; }
+        var inWin = (th && /^(window|fenêtre)$/i.test(keyOf(th))) || (tr.firstElementChild && tr.firstElementChild.classList.contains("card"));
+        if (!inWin) {
+          var host = tr; while (host.parentNode && host.parentNode !== r) host = host.parentNode;
+          var wc = document.getElementById("ag-wincard"); if (wc) wc.remove();
+          wc = document.createElement("div"); wc.id = "ag-wincard"; wc.className = "card ag-seccard"; wc.innerHTML = '<div class="sec" style="margin-top:0">Window</div>';
+          emptied.push(tr.parentNode);
+          wc.appendChild(tr); ["agFolderRow", "agAppDirRow"].forEach(function (id) { var e = document.getElementById(id); if (e) wc.appendChild(e); });
+          r.insertBefore(wc, host.parentNode === r ? host.nextSibling : null);
+        }
+      }
+      var hs = [].slice.call(r.querySelectorAll(HEAD)).filter(function (h) { return alone(h) && !h.closest("#ag-danger") && !h.closest(".ag-sec-empty"); });
+      // the same group twice (the app's own "Updates" and the Updates card): one group, in the card
+      var first = {};
+      hs.forEach(function (h) { var k = keyOf(h); if (!k) return; if (!first[k] || (h.closest(KIT) && !first[k].closest(KIT))) first[k] = h; });
+      hs.forEach(function (h) {
+        var k = keyOf(h), keep = first[k]; if (!keep || keep === h) return;
+        var into = keep, last = body(keep); last = last.length ? last[last.length - 1] : keep;
+        var mine = body(h), card = h.parentNode;
+        mine.forEach(function (b) { last.parentNode.insertBefore(b, last.nextSibling); last = b; });
+        h.classList.add("ag-sec-empty"); h.setAttribute("data-ag-merged", "");
+        if (card && card !== r && ![].some.call(card.children, function (c) { return !c.classList.contains("ag-sec-empty"); })) card.classList.add("ag-sec-empty");
+        void into;
+      });
+      // a line the app marks as an update setting (data-ag-upd-row) sits in the Updates card, below its buttons
+      var upd = document.getElementById("ag-upd"); if (upd) [].forEach.call(document.querySelectorAll("[data-ag-upd-row]"), function (e) { if (!upd.contains(e)) { emptied.push(e.parentNode); e.style.marginTop = "8px"; upd.appendChild(e); } });
+      // one card per group, like aGoldenHub: a group in a plain list gets a card of its own, and a second group inside
+      // a card moves to a card of its own just below it (same kind of card)
+      var cardClass = ""; [].some.call(r.children, function (c) { if (c.classList.contains("card") && !c.classList.contains("ag-seccard") && !c.matches(KIT + ",#ag-danger")) { cardClass = "card"; return true; } return false; });
+      if (!cardClass) [].forEach.call(r.querySelectorAll(KIT), function (c) { if (c.parentNode === r) c.classList.add("ag-seccard"); });
+      hs.forEach(function (h) {
+        if (h.classList.contains("ag-sec-empty") || h.closest(KIT)) return;
+        var p = h.parentNode, items = [h].concat(body(h)), box;
+        if (p === r) {
+          box = document.createElement("div"); box.className = "ag-seccard" + (cardClass ? " " + cardClass : "");
+          r.insertBefore(box, h); items.forEach(function (e) { box.appendChild(e); });
+        } else if (p.parentNode === r && p.firstElementChild !== h) {
+          box = document.createElement(p.tagName); box.className = p.className; box.classList.add("ag-secsplit");
+          emptied.push(p); r.insertBefore(box, p.nextSibling); items.forEach(function (e) { box.appendChild(e); });
+        }
+      });
+      hideEmptied(r);
+      hs.forEach(function (h) {
+        if (h.classList.contains("ag-sec-empty")) return;
+        if (!h.classList.contains("ag-sech")) {
+          h.classList.add("ag-sech"); h.setAttribute("role", "button"); h.tabIndex = 0;
+          h.addEventListener("click", function (e) { if (e.target.closest("a,button,input,select,label")) return; toggle(h); });
+          h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(h); } });
+        }
+        // a title in the middle of a card or list gets a line above it
+        var p = h.previousElementSibling; while (p && (p.offsetParent === null && !p.classList.contains("ag-sec-folded"))) p = p.previousElementSibling;
+        h.classList.toggle("ag-sec-mid", !!p);
+        paint(h);
+      });
+    } finally { setTimeout(function () { busy = false; }, 0); }
+  }
+  function go() {
+    var st = document.createElement("style"); st.id = "ag-sections-css"; st.textContent = css; document.head.appendChild(st);
+    run();
+    var t = 0; new MutationObserver(function () { if (busy || t) return; t = setTimeout(function () { t = 0; run(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("ag-setup-screen", function () { setTimeout(run, 0); });
+    // a safety net for cards drawn while this block was busy: anything not dressed yet gets its turn
+    var needs = function () { var r = root(); if (!r) return false;
+      if (!r.querySelector(":scope>.card:not(.ag-seccard):not(#ag-upd):not(#ag-hubcard):not(#ag-setup-card):not(#ag-lang-card)") && r.querySelector(":scope>#ag-upd:not(.ag-seccard),:scope>#ag-hubcard:not(.ag-seccard),:scope>#ag-setup-card:not(.ag-seccard)")) return true;
+      return [].some.call(r.querySelectorAll(HEAD), function (h) { return !h.classList.contains("ag-sech") && !h.classList.contains("ag-sec-empty") && !h.closest("#ag-danger,.ag-sec-empty") && alone(h); }); };
+    setInterval(function () { var off = !!window.agSetupOpen; if (document.documentElement.classList.contains("ag-sec-off") !== off || (!busy && needs())) run(); }, 500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+<!-- aGolden hub bar: a slim bar at the bottom of the app that goes through the other aGolden apps (icon, name, one line)
+     with a "Get aGoldenHub" button that opens aGoldenHub's page, and the same in a card in Settings (with the switch that
+     shows or hides the bar). Not in aGoldenHub itself. data-agbar="settings" on this script: only the Settings card. -->
+<script id="ag-hubbar">
+(function () {
+  var HUB = "https://github.com/SirGoldenTaco/agoldenhub-public", HUBICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQwiGw8AAADZqU7nuFp3WSVxVSPovGAQDQn1x2YsIxJGNhppUymQczm1k0p/fwDEmUZiTCXgrUyRbCyjfTjMmDs9MBiHajN/AACmgTyxjUbxwV7kqUT/0WxdRh5XRSJVVQBmTCHTm0HfslngqEP1uUZVAABhSR98Yi+EYimBYCibfkK+izfZoT7Xo0H/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANQubeAAAAQHRSTlP+/wD//5ym//7///3///8C//j/bv8t//8C////Hf/n/wPdKf8iGQPi/56k/zcpJwIgAQAAAAAAAAAAAAAAAAAAuQZNFQAAAbdJREFUeNqllYmSoyAQhrtBHWzUBB2TyTX3nnPs7vu/3DZgEI2ardq/KhHwo7sF/AXB+iMWtbJ/4BufTTqj5sOTYC9ffmjCGZH+eRSPFlyJ5ydUMCuFpmUION5TNNyHigbNUdwxmOEENkAxY1C0Wk1AA1jplmtsqKslDhsK9BdqGEz9KL1VTnvNJBS+UxXd3LQH96fc6SQJweSdTkahL/IMosxvvHKNUIZOOQ/eXAWTGPSdZBrs5EGvKTD5P3C7DG7zF9d8uQB5iQ8eO5RIqKXvHeQGRhEBdGEK1gMfQUIqnAwBwih12F7mmOw3fhHkny0nnI9hauP04M4/YLHb7wr0mYcPc37o0kahyrWryxphnUivhB+Uul6yHkcEDKDUANsw6/vFgscgVgHcX0ase5DW57bscsegjCL+KwhlSF2qHoQRuOE1jWcNQbhNZG1lV4RXtbYl17VRMEoNtL11Kjd+n3acYqfPL3vqDEDF73rwAdpQGHMG8KwXrAx6S/nKJnWVtCZ1J45GLZPq/lWsrJG232Ae5Tv379ZIBfvu70zTHEg6exW/gtm3TZpNKm3aYPbd9+HK5+MvENYcLGtLvkcAAAAASUVORK5CYII=", APPS = [{"n":"aGoldenTimer","en":"Timers and coin flips","fr":"Minuteries et pile ou face","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFQ0iGw8AAAAuJRPot1d3WSVxVSMQDQnXqVBJORv2x2VrVCmJazOvikJYRiPFm0p/fwC7k0bhrk2ifjrzwVyRbCyYeDk+MBdiSyLMmDt7YjDdsFbrvmFYQx5/AACcfkCwhzxOPiDkqURVVQBmTCHTm0HgqEP1uUb/0WtVAABhSR+EYimBYCi+izfZoT7Xo0H/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyXdFoAAAAQHRSTlP+/wD//5ym/v/9////////Av////9u///yLf////MC////HQPdKSIZ/wPinqQ3KScCIAEAAAAAAAAAAAAAAAAAmWro7QAAAjBJREFUeNqFlYeWqjAQhidMNBUikWrXu7u31/d/uDsBZIOiO4cTwuTLFMoPJGT/kqe2CgP0k9/l4oGVv3oSwunzd4XsgaH6cUk+BXCVvL4wAQ9NsKYlCCjeS+R+DxU5m0tyIHDJpthk0ruXBCatElMOswynpFAt1VjiNC04rR1M02NJ4ILdlCe1ljeFskUEjksoJUaXQ5EjOPjRHHPO86MJZQIM5C0IzFLeL90hLRNnBbMgKMJ27mjt0e2oo4zvsCcjsOO2epee+8tzqjWX+RxITWhuqJfOAAzfyXoocgqmmmcBY92BkHGdzoDk5xsBhECaEs9AbDjtvAdTnTPMKBhYC9hN8xByClKF28IIpSk5VBUNmVbCFNu+mwgUDafSoTLAqIaMgakAaskbcQtuCkd1Geo7PJluwtAVmzvQFjkL4DblZOk2gCwv7FxEFlqXRBErQ8NsLqLhEjtQcqXCSCBKbm5AoOdMS6AobVFVBZ0UhG3q7qWgHtYUw45G8dfU1R0Ycu8FVuvBKhT7kLkn44jMcYeYjoZIjuu3EINCSZ/j+EUKzL0cP9AOHJeM985c4xvnvRm3TUAQjfQ+t5lSmc29l8270MSpA1mf6H57KT3d8VMdCdKiE4BYoZQ9OSndyapYpzoBeFUxKARgXWM4R84gKV9JpJ6I3rXEAxySSyOek2L/lqyCkLbf4DFKK/ufQUgT0t2/S4WPQFTLt+TPKPZtuVjO2qJsR7Ef/g8f/D7+AxlNHwdW8+5RAAAAAElFTkSuQmCC"},{"n":"aGoldenFinder","en":"Finds the biggest, sharpest copy of a picture","fr":"Trouve la copie la plus grande et nette d'une image","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQwiGxAAAAAPDAhsVistJBN3WSVxVSTTp0/5yGSYdzn+1W1jTSTstlJ/fwCmhkNINxo9MRmshjyGajNYRSL3wlyOaivJlTzDmkpVVQB8YzGdfkC8lUjirk1dRh5gSR9lTCHYoT3cp0Trq0TssUPrvmD/43Z/AAB/f3+BYSiBYCiegEKgfTu6iDbXnEHbpz3fsVbsrT/hpUP//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADatgj8AAAAQHRSTlP+/gD+//+cpv/////8/wL//P//////biz/A//////o494lIRoa//8CAp2i//84Jx3/HCIBAAAAAAAAAAAAAAAAVrdrfQAAAe5JREFUeNqFlYmaqyAMhUGIgkrFunabfebeWe467/9uk+BKrZ3TftbibyAhHlmA+twF17ShA+tO7utwRfXvjmT08/hqga8I7Ns/Ihkemjsu2KoETxuE2CZ4uptG57Gm0fRPsGG7IOLnyDnOIwSDB+vmFZ3GG8YBumYbXGMN7ibZKe9JlvcDLiTUCIZ0KmSiE9RLO4Dqhf7rRFJMHvYgF1KrjCQHsMwO74dMaSm4W+QUMROzvFlZyP2+sFnig5xAL3FQidZJcfgW5Pz4bPQ+XoJ6AMGJ5Uo/XwSHiBOnjolcTM3y1uULMy7nqihbLOw8a9qZ2YY7DutcCgrig3IbD7IdR1WaNnuYuqwqPUhZpYCB3xVjMtUxJcl0/1cB2JFbgLroF8kpHAe+BlYxLgjog+AZ54OFqwPvwGXnjk2BIPYgwh44FMwHeWYsyG6NPZdmsABjURilWgXtBIqPqmvcCUyrwiKHkjOQxSZ1xZhFNNv+IZHqKlgac3IB1cm0fB1krNiOKhmlS4DwwN45PB/BzXf9cVxG9Cj8bg3pZEoHhs4ALjoUuB5JSzebM4B7e9nKzi2FTOqK6XWKgh9oe4+34jopbh7IzdBIb9k6ildufgU/yZp3wVNkYQ0EG/1HZDD7pg6jiwrrZjT7/v3wzevjCx/qHcfe9G6ZAAAAAElFTkSuQmCC"},{"n":"aGoldenConverter","en":"Converts any file into another type","fr":"Convertit n'importe quel fichier dans un autre format","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFg0iGw8AAAArIhJ3WSVxVSMRDQnWqE/puFd/fwCFaTP4x2NZRiNJOBqZeTtxWSuRbCxhSyPMmDvrvmD3xF6oh0N/AADInEehfTrcslrkqURdRh5VVQBmTCF+ZjTTm0HgqEP1uUb/0WpVAABhSR+EYimBYCi+izeigD+3kknZoT7Xo0H/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADeLQRkAAAAQHRSTlP+/wD/nKb9//8C////+v//bvIt////Av///x3nA93/KSIZ/wPinqQ3//8pJwIgAQAAAAAAAAAAAAAAAAAAAAAADv+YagAAAbxJREFUeNqF1YmSoyAQBuCGVpqAt3GSyeycuzN77/s/3nZjxnhAQlVISj4bgvoLmts/fbXtpIPxx+8mS7Tm1yhBvl7fS1SJhuXHSX8RuNPPj8pAshnVdoyA6z3ODl9KzQ62J33HMFcRtqAqZ6i70sTdRZqy4zU2uHawkdgwzNTa1QgrqbIZ/BwzrkeFS8mLnOA08uTvEVazx+CT7+1QtdPsKYi9t/3bm6ca4nCaqbD9fTWQ98Os5Bpyj1D0vEZ01g+QglDwyhBaQtkj68fZYxXpJ28M1wy984RxCMWehIQPd7QvIA6drwCnBj+8S8CKR8ZyUjCct4UgcC9wnFjgPgXPIwrHPyHnRa8M7zXNHh0kW8QgKMCDdUZmLUPhgVQcyiZTa6RWKBX89jYL8mjJ8dX5nPRy4y4gT66O1h4qRxRqzh6vJWQJ9cFay5AQ5g/sCnIVg4U7Etl64Ua4yAUl0XCw9So6tjBsE9VGRaBapw22myjKQgBcSahzUoQAeC5vQ4mUrxxSN6WE1J0+tea6NA8veidB2n2DNOWRh+8SpJpz929eYgpimb/oP1PYd02WR1vWdFPYn98PN14f/wGn4xM0vmAQlAAAAABJRU5ErkJggg=="},{"n":"aGoldenGIF","en":"Smooth, small GIFs from videos and links","fr":"Des GIF fluides et légers à partir de vidéos et de liens","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFg0iGw8AAAB3WSVxVSMwJhTquVgQDQmsiELywV1/fwDTp09HNxq7lUjDmkr1xGE9MBl7YjCZeDqRbCzesljMmDtyWiykgT1/AABiSSDkqURdRh5VVQBmTCGhfz3Tm0HgqEP1uUZVAABXRSNhSR+EYimBYCiLbja+izfZoT7Xo0H/fwDnpz//02j//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADni5ImAAAAQHRSTlP+/wCcpv///f//Av/7////////bv8t//8C4h3nA93/KSIZA//inqT/NyknAiD/AQAAAAAAAAAAAAAAAAAAAAAAyh4ntwAAAZJJREFUeNqdlel2gyAQhWfQAQ2oTaxma5bue9//8TqIVaMQz+n9EQW/DMMwXkGwfsRVLewPuJuPMgqofHck2Mv9syEMiMzLTtxZcCFOB1QQlMJtxRBwvMNgug81mNzuxIbBGD3YBYoxg6Iyys/1pDIV51hSiOtJKhmMMMh1JEYD0F+dLskODNXx3+DFYRBdA9tsyFPwi6WBbqyISbIn3ww59ghEqOUtS2qDmBUJYOLGOY4j6lQWRZF+r4DyIkFM7Dgt9BjEPM3qJesRKXOgtsN6spm8WLkzJ8xSCxYZ+jbDEXlRVxkHSp1nuQH0gbyqfAVqQZmmqR9UgNrGzeTa7lqvj0fygDKr66WWHLcFk2Z+UvBcWnUgMOhvilo3suknTMPahvW1GZATtE3hbn1n3ff5X48MGiO++ioM/j6JGOAcCOOlJ5gX9MuzGb+ixgDUHKYaAziZedBaygOblJpPcQMbsduq66Tan8XCGmn1BGGUn+zfrJEK9t2v2FAIJBOfxWdn9lUZxV5FZdWZfft9mPl8/AKmlRRdDlSHjQAAAABJRU5ErkJggg=="},{"n":"aGoldenSpecs","en":"A full spec report of your device","fr":"Un rapport complet sur votre appareil","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQwAAAAiGw/ntlYOCwdWRCExJhN3WSVxVSNHNxvVp01tVyv0xWS5k0h/fwBiTCSti0WYdzjHm0eRbCzeslimgTvMmDvovWH91G49MRl9YzF/AACEZzFMPSBZRB7kqUTir07wwF5VVQBmTCHTm0HgqEP1uUZVAABhSR+EYimBYCiegkS+izfZoT7Xo0H/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBYrxbAAAAQHRSTlP+AP///v//nKb9/////wL4////bv//Lf////8C///vHf//A90pIhkD4p6k/zcpJwIgAQAAAAAAAAAAAAAAAAAA/JCBSwAAAjJJREFUeNqFlYl24yAMRbEEcgATr3H2bdrOvv7/z41EUhsnTftOHHJeroUQWFYZ61/2rubypS4/frf5A7W/LqSS4fM3S/BAZL8fs08CzrPnJ9DqoTSUPUOK4z2NbhprdMtjtmVwBmkAEDoOiTdjMOvtOC9YULRWypIiO7La9pxjS8O02qy8rpZAxQ/tV/sxLLUM5jCAyjMYCqKi0ruVUUOekCegpF8KuIzgJoIwJDmA0fSrDYWltUVFdeHVQCagWMbhEju+roPbv5IJqLVWrriRY/8mIhhfeiwqk6gqOjYNJCAoKwGwMOnWGTZY62nE0vtNh0btLdgoUubcbbwv4S5HcmcDGOwZWZyfKRxI6hOQqqoKyBG9IR9llMEusE0TcN1JGJQcQYLIZaLl6KaORNYx2NQUWA2nZtCtiW7rSFcwRLAKJoKW7Sm4lllk1Vqm1voytRN3OjXVdb2QiL5MFuMWbNNdecChVVjZuAZsBLwvD3CMncMDn21eVpSAO7bhPkeOqNMtfCtHxZtWOlykh2KBzrAd75oeswZPmOiE4VL5CSgPqA3OuYY/TRxcsMPjFcHkaHn0sHBc+ho2mJ65KciPK5aaQXK19miTLpBOfVmogHAFkxLksQHosSOg0XWjyO10eRpBHRvAc3onyTniAeIwaSlfuEm90/ReU9yqbXYs9fukPrxkc2mk/Vf1GOV/Dj+lkWbcd//OLD0Cyc5esj9Ds+/bfPam8rYfmv31/fDB6+M/OowfjAb6GfAAAAAASUVORK5CYII="},{"n":"aGoldenCapture","en":"Screenshots and screen recordings","fr":"Captures et enregistrements d'écran","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQ0jGw8AAAArIhJ3WSVxVSPotlXUqlQQDQjGmUX2x2VwWCqFaTN/fwBINxmOczu3kkh8YC2RbCyxjEL/1W3MmDtZRyRiSyL1wl1/AADcsVk9MRhbRR7kqUTgrU1VVQBmTCGWekCshTvTm0Hdt2DgqEP1uUZVAABhSR+EYimBYCi+izfZoT7Xo0H/fwDnpz/lu2H//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADmmAT8AAAAQHRSTlP+/wD/nKb///7/////Avv///9u//8t/+3/Av//7x3/A93//yn/IhkD4p6kNyknAiD/AQAAAAAAAAAAAAAAAAAAQNCxewAAAe5JREFUeNqFlYmWoyAQRQvLQAEGjUtMZ5tep3v2mf//uSlATdoleefEUHrPgyqhhIT1L7mptb9AHPwq0wWVPyMJ/u/rN4diQei+n5IvHlwnL4+CYFEk2oYhYL/Hq9sXq6ub7Sl5YHAlptRnVqwYTBpH9xzJNbzGEjsEWWIg+zgISwbTGDy9Kq9tR8I2hK95NEkHEP8aU9emzimC9FT72OxFt8gB3Jsiy/NsqCf6SBs1AZXJaJwMZfMgoGBD7H8CIV8AOyfEztmDOAKFqjfxqS2UKmwEs3rsyOXIQx5YmJ1hFT4CzLlcI0egYFgYKZWS0lTBkmC8xi5Tu5PKItq93Fm4vMopWEhp6YBkpaxugaikQqcU8kDjLAhX4F4d7oFQSdmSO1xNDfOg5ZS3AltO3C6AfXkkT6r50pdnAm4zBF9izturilHmxqDQO0thY9tK68qGrU52p8cgarmh8aagTOo432cQhp3YD+ZBS0B0OVw8HjnGc6bPz3azsf0xBPTR83kCCqXOPlteaAjZTPp9NJkaMh3kun0FxxhnsZBpaADUvZrLge8bQvdiKDSAF3ejlV21lHduUndJ36QeklNLt0k6viVr30ibD1hG+cnxh2+kCffdPyuHSyC61Vvye2j2TZmuZpWWzdDsu+/Dnc/Hf1OdGXMlscxCAAAAAElFTkSuQmCC"},{"n":"aGoldenNoise","en":"Long brown, pink or white noise files that loop","fr":"De longs fichiers de bruit brun, rose ou blanc en boucle","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFg0iGw8AAAB3WSVxVSNxWSsyJxQPDAiVdjnEm0q6lEisiELPpU98Yi+HajJ/fwBiTCVJOBqngz2RbCxYRSLMmDt/AADdsVjkqUQ9MBhdRh5VVQBmTCGgfjzTm0HgqEP1uUbkuFxVAABhSR+EYimBYCi+izfZoT7Xo0H/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAhse+AAAAQHRSTlP+/wCcpv///v////////8C+Pv/bv8tAv8d/+cD3f8pIhn/A+KepDcpJwIgAQAAAAAAAAAAAAAAAAAAAAAAAAAAPtcSJwAAAbhJREFUeNqF1Yl2qyAQBuABhWGTgEuT7u1d2ru8//t1UI/GCnFOTpKDXwCB/AKn+s9v1im9wfTlT1cVqvucJKSPt19RskLJ+PvCHxM88ZcnhlAsZGEgBNTf01Xz2tVVY7jwO4I1y7ANZTVBPkTMu1ViHGiOnSy5VcqOYMWKbpGsuoL51VkmucDt4smtzEJCYDyyuakAgYEyAEYBExJycGK9TRAJInsX9KtZ7qA4M1RWBKOkdAGlSEN8gyC1ROFiUJbKm8YJFt/lHuL9uRdCe62sopdptDDCZaDqnXCNboyy7QSpTxfsdyjPwgndaE/weYZaaOF20I3QJEhD+1tQJ9isUNyG9gDSzVCrIOjbK7i/GUDpaHlo6ARbb2lxxuXZ7fW44EHH4NtngoZ6YzELaRchOEDfhtD6e6n7cQszkDYhKga+RbR0zFwP6794C6et9C2A9fMxK8F0gqQEbJvx4K4XRrgNhhEQhs1AGQibjCjPsVDVGAB4xHAMgJd4DFOk/KCQOpQppO74JeBtiQ+v/JSCdPgJZUpXHj5SkHLK3X91lCUoY/3K/y5hP3RVna2qG5awn58PB4+PL8KEF78nW4aZAAAAAElFTkSuQmCC"},{"n":"aGoldenMeme","en":"Memes from popular templates or your own pictures","fr":"Des mèmes à partir de modèles connus ou de vos images","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQwjGw8AAAAQDAiGaTJrVit3WSXvuVNxVSORczgvJRP/1W1jTCNGNhp/fwD8y2PYqU6fgEL5xFtaRyKRbCzMmDt+Yi1YQx5/AACkhUTmu2LkqUQ7MBhVVQBmTCGafkHTm0HKn0rgqEP1uUb/4HJVAABhSR+EYimBYCi+izfZoT7Xo0HbsFb/fwDnpz///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACtB0UfAAAAQHRSTlP+/wD+//+c/6b////7/AL//////24t//MC//8d/wPd/yn/Ihn/A+KepDcpJ/8CIAEAAAAAAAAAAAAAAAAAAAAAaO89+QAAAa5JREFUeNqNlQl7gyAMhhMQ0VRaNo9eu+97///fLYDt1ILb9/RBhLckrcknCNa3mNXSDRAm702eUPMWSHCX+2dDmBCZl724dOBS3FyhhKQkVi1DwOddDZZ/jxosVnuxYbDAKTOlsWBQtKaPKyPqd0zLOTYUbkhFRAGlhsHcny/r3SKiXe1JzI8g7Vbb8kTb1Y76JAOIUi228iRLkNuFkjgBM0BzfTbQtUHIImAJUD4M83twK1EQKRuJMAXi+OFhFFxxjkhEfqB+CtkqDvKWMUDkRn+XAgnUh1WIyloFsyeCMrUDa6MA50Pzh0P7ySyIo8KMgeeZdDsXhz/xIoQ+T4Gke7nwKKcgHECETmtrte58bA9CFORffGvtrQrzFAjSdx0/Ez+BGFjpjKu3G9ZExzWb6cqX+Bjk7+uBOEYCBBo3wvTE0Fu6jLVCqesxCGRt2WUTdaW1oZmL33ZdWx2RXYfGzr0ByGAAdXWi+rDnDODmn5byyCY1Y3rQp7iBjdhXcp6U6zuxdEbaPkEa5Z31qzNSwb77VRhKgWSKO/F5NPu2yYuo8qY9mn3/fvjj9fEDKmIeKVriYfgAAAAASUVORK5CYII="},{"n":"aGoldenReaction","en":"Finds the perfect reaction GIF or picture","fr":"Trouve le GIF ou l'image de réaction parfaite","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFg8jHBJvUyItJBQAAAD//3LtuFJIOR3/4lVvVymnhkHEmkhaSCT/9Vb9zWWGaDCVdDU8MBnTpUywiDwMCwr1wVqmei/irElhTCX/AAB/fwBaRB5hSR58Yi7nqD3/0mhVVQCacSy3kUXpqkL//wB+XSadcy2jfTf/fwD///9LPSB/AACYbyqQayqvgjLDkj3ds1jssEL//43//6oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHUgPVAAAAQHRSTlP+/9b/AAr+/hL////+D/////////3/iP//AQL9+f8u/wOv/y4Bvo3/AgL/ApW5g/r/KgkDAAAAAAAAAAAAAAAA+gdz7wAAAetJREFUeNqNlIlyozAQREeMkAISIAuDAV+xs9kkm+z9//+2I3GY2IC3q1wW8NQzQ4kGTnqkXzij7jEHzmvOf5fPwZzKJ86/eJC//dghzAp3Zegdm/Ak17CgNZ6SpoZHXi5zjix5A/ywG3PsohG5PVDpEuGu8CuBz8NVZOKxMnkhgzcIg26t7fGYjnVM99DXD8IBxF9pXOmxMpFGg2MygOZoqOt+Lr+oUstuQKYKCasokugGlrSgP3fvBrQCMbZKrQjAMy1oRzwFKrFi6OTAbuHAtnjwMAYBc1v5d63t2W2YBWWRxoAMwaRFBfMgQ6M0I5BJlXtHMQMyR/n2/OxLIHEMWDfTMsi+ZbrjFkEmbSF0VzqfBDe+R9iLTBgP4uTU2IORMCJrHWGvphxtWxrPhZUe1MZEOA8yrNqpMkHKu+M/An3jvjPw7zwSKqrywrSWA8iot3436zZW1Lm1eOVIB0Ko7CKd03Do61ydcMAXcVHxYgR9B9IqvAHBnetBervZGGOJZrfg52+5UkLYfWR6xz/BVEq41426Qi2E6UAeXKVCnyesHZE6cODfe5HSkj5SnnbrO6TQkkLqlSzvkD+jD/4KdZOclkmQ35P32kVzUm6XonlbJhTibdgfyuB/wr5unK3Twyf5W/SoISv+DwFtIM7J4OulAAAAAElFTkSuQmCC"},{"n":"aGoldenEditor","en":"A video editor with a timeline and an export queue","fr":"Un montage vidéo avec ligne de temps et file d'exports","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFgwAAADmt1B5XCIiGw4yJxIODAj0yWTds1FZSSWPdDbCnUpTQRzEmTmzhi9HOBeJbC48MRjUqUmLaCaqVQC4l0ruwlxnTh1VAACjeyyuhzP/f3///1pwWii6kjn/605pUB55YSz80WpgTylqUCDOoT7gr0XjvGD//2YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADRwKc4AAAAQHRSTlP+AP+l/v/+/////////1P/////igP//90DeP8CC///Ddf////X////CgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3u6p+QAAAYVJREFUeNqVlQl2gyAQQAEZUFGIGkxjszTd73/CjoipC0bznwaUn1EcGQlF9vQhbpi47klX0QKV/qVefKH6DThZgMOnRgXFV3o0QpBFhDBHlMieavNAc6rRdE/o9bDioXm44qU1rIugUaym8xBuG8+oQjEanyKJslYlZPz3aCTyDiul9d2wKFqwhbLk4v9wJhaJ46MQyvLEU8zFQkr53u4xRmwPOoqpKBLJWCxrxupCKWAemYiZiI45lzgIA7GeiSRrFbGbiCwjczFmtwv+DMU4KPasRIQm70i5suD7eQOBB96mAgBfYaVcO0zNQHQnu0GlCPgU9uooIvTgPfroEIgIlsUexn4s8HOK3HggM3WfNkyINDx1BFJYsyGG75w4m7XIRh4rnLgLimV/j3EZtxFb5iK+rvdo3yX7AnJOWzPwwCHzmDzPcBwKwC24FPr2chGEb1hcpGncGuSLYr9gMSHTtR6FCkCopFXPlJRNRer0TNnbWkjXS/PBl+bVYn+i96/Cls/HH7C4F0cNTidOAAAAAElFTkSuQmCC"},{"n":"aGoldenDiagnose","en":"Finds out why your games crash","fr":"Trouve pourquoi vos jeux plantent","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUaFQ0iGw8AAADsulh3WSVxVSQtJBMRDQluVyuFajNGNxqWdzrTp1BVQyH0wV1/fwD/0WmsiELEm0r8y2WOaiu7lEjJlTxVVQA9MRjdsVddRh5gSR9lTCFiSSB4YDGohD3YoT3cp0Trq0TssUN/AAB/f3+BYSiBYCi6iDbXnEHbpz3srT/hpUP//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADs5Wh/AAAAQHRSTlP+/gD/nKb//v///f////8C/////27/LAP//+jj3uP//yUhGhoCAp2iOCcdHCIBAAAAAAAAAAAAAAAAAAAAAAAA1rJMXAAAAcpJREFUeNqNlYd2qzAMhmUEMtiChJmke9zd9v1frzJ2WIHk/udgbPHhIQkBkejrEF3TzjXgOy9NvKHmryfB3d5+GVIbIvP7w5EgTfegNGxKq8dOINhF7w+jdTrXaH38F+3gECVqlZuQKhEwejV6nRtJbTrZY0Nb3EhSI2CsNrkBVfEEVNfAZAQHvwXNyAV46cNVEOCYip6e0kHUm+egAiqx3u/37gqqsSRPjqACcxJ7lmXWZmfJm2x6cjIjcd0e3f1kx7ibtmaazai0rVsFiqCUR0SldacXQ1tnWs2WZsyBCAyidPLCjcRV0uP50garPqgWq8JKi1VwVoW0ANk6IefYEnOFZT+2jGYBYtErhYpTLM3JDwu8ADnvRSCzYgrGD3NeLC2H8WmpIEfkozonot/sCOqsaMknBjGWymcFUFtkeuFw2b6BcPI0+NyU4fTTpDCM/OwjxyGKz4wVXWQPkLhiIbbnz2QKgqY8nSmnIewz0LF6vb8Etz7CAMJ/aLn0puK+AOhbmO4LwIu5DbqS4oqUvr3FH1L23u71dVLfvbpqJoX0HrZReXL3J/rpSvMhek8MbYFkkk9BzsW+a+JkVXHTDcU+/B9u/D6+AWmIGNCRkVXxAAAAAElFTkSuQmCC"},{"n":"aGoldenStorage","en":"What takes room on your drives, and cleaning it up","fr":"Ce qui prend de la place sur vos disques, et le ménage","i":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAAwFBMVEUbFw8iHBEAAAAqIxWYbi0NDArMlT2Ncjv0x2jlqkk6MSL/5XztuFiIaDDPmkOJdEHXpEtIOByZcC5rVSxFOSFVRSZpTiOqVQCkdzDCjDiwikP+1XOzhju4lk82LiB8ZznZmz1WQB6qVVWnfDW+iji1gjX/AAD/qlXkvGSdgkY8MR2Bb0C/ijfBizjamUHeu2b4w13aoEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACPN1IeAAAAQHRSTlP+/gD+yf7/////////+v/////I/////wOxef///////yX/A/98pgED/////4CCI///IwAAAAAAAAAAAAAAAAAAZ56bUAAAAjBJREFUeNqNlQt3qyAMx4MRhQ4c1kerta+77q57737/L3cTrFOr3dn/eIDKzxAgSSEg/Ql+lJ+GIPgbBIdqvQzDZbjklhVyH/KvdXXwCDD9bo94U0f73lpcPT2WIOGmJJSPT6sAVsEpG2CC1HYDNDsFKwg+LAw5EEDrkZ0BCfaDlj4d5RBDLM7qc7tH6I3K44nANQ443OVY3ym12XxmAxLXBIZiwC0Wi112JpCe+57EcAR6boEC8+JZERl/+ymGYMshcfwid4QWHdmC2K1M4I44L0Aitx2IA/BikDg/g1Cos8ov5AT0XLHdFkwmRu1/AMWLUcrQAOIvE09B4V3k+cw4ZzJA2BtTX05oDhS5JuX0hTVsUcwsvfN7hiyKMu5rY+ycj0IUde3J9nkhD4pZEGJjGriEq4BG66SLtiuw1ImOfQBRE2unS5gBvUkimwJpX0XDH31HxXVQiAedOB01TaRdoh/EfFD4sLWJixJS5JwVfZgNQU4W8i2NI6e1i+KUfBXdZkYWJYtawDRF8EN+cQ3KPL6/6HW/f+3GNpdjUGabu1ltfC73ICr1bOMrWWspJXAIylw5ORH77RQv3oMph/1YlAznXCYqHYNmOyk6qfnKZGK+wTVKButpnSoykDWD0heAyo900uVfL7KEifZ2KgIPlm3RLUcTJRHdOB+e/cdl761kL2w0K8s7KN+47HEh9YchZuTvsS2kXHYrmyLHzpSjQEltNSr24Q2Niv1v/j7+A9GNJQxNu0XbAAAAAElFTkSuQmCC"}], SHOW_DEFAULT = false;
+  var KEY = "ag-hubbar", ME = (document.querySelector("script[data-agname]") || { getAttribute: function () { return ""; } }).getAttribute("data-agname") || document.title || "";
+  var ONLY_CARD = (document.getElementById("ag-hubbar") || {}).getAttribute && document.getElementById("ag-hubbar").getAttribute("data-agbar") === "settings";
+  APPS = APPS.filter(function (a) { return ME.toLowerCase().indexOf(a.n.toLowerCase()) !== 0; });      // not the app you're in
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var T = FR ? { get: "Obtenir aGoldenHub", more: "Autres apps aGolden", hide: "Cacher la barre (Paramètres pour la remettre)", h: "aGoldenHub",
+                 why: "aGoldenHub garde toutes vos apps aGolden au même endroit : installer, versions et mises à jour.", sw: "Montrer la barre aGoldenHub en bas de l'app", swWhy: "Elle passe d'une app aGolden à l'autre, avec le bouton pour obtenir aGoldenHub." }
+               : { get: "Get aGoldenHub", more: "More aGolden apps", hide: "Hide the bar (Settings brings it back)", h: "aGoldenHub",
+                 why: "aGoldenHub keeps all your aGolden apps in one place: installing, versions and updates.", sw: "Show the aGoldenHub bar at the bottom of the app", swWhy: "It goes through the other aGolden apps, with the button to get aGoldenHub." };
+  // the bar: shown until you hide it (your own copies), or hidden until you turn it on (public copies: every option starts off)
+  function shown() { if (ONLY_CARD) return false; try { var v = localStorage.getItem(KEY); return v === null ? SHOW_DEFAULT : v !== "0"; } catch (e) { return SHOW_DEFAULT; } }
+  function setShown(on) { try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} draw(); }
+  /* opens the hub's download page in the browser: Neutralino's own call, else a plain link (Windows apps send new
+     windows to the browser; the phone apps send links that leave the app to the browser) */
+  function openHub() {
+    try { if (window.Neutralino && Neutralino.os && Neutralino.os.open) { Neutralino.os.open(HUB); return; } } catch (e) {}
+    var a = document.createElement("a"); a.href = HUB; a.target = "_blank"; a.rel = "noopener"; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  var css = "#ag-hb{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px 0 12px;padding-bottom:env(safe-area-inset-bottom);" +
+    "background:var(--panel,var(--card,#1c1f25));border-top:1px solid var(--line,#2c3038);color:var(--text,var(--fg,#e8e6df));font-size:13px;line-height:1.2;box-shadow:0 -4px 14px rgba(0,0,0,.25)}" +
+    "#ag-hb .agh-more{flex:0 0 auto;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--gold,#e3b341);white-space:nowrap}" +
+    ".agh-roll{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;transition:opacity .35s}" +
+    ".agh-roll.out{opacity:0}.agh-roll img{width:24px;height:24px;flex:0 0 auto;border-radius:4px}" +
+    ".agh-roll b{flex:0 0 auto;font-weight:700;white-space:nowrap}.agh-roll span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim,#9a9aa0)}" +
+    ".agh-get{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;margin:0!important;padding:6px 10px!important;border-radius:3px!important;border:1px solid var(--gold,#e3b341)!important;background:rgba(227,179,65,.14)!important;color:var(--gold,#e3b341)!important;font:inherit!important;font-weight:700!important;cursor:pointer;white-space:nowrap;width:auto!important;min-height:0!important}" +
+    ".agh-get img{width:18px;height:18px}.agh-get:hover{background:rgba(227,179,65,.26)!important}" +
+    "#ag-hb .agh-x{flex:0 0 auto;margin:0!important;padding:4px 6px!important;border:0!important;background:transparent!important;color:var(--dim,#9a9aa0)!important;font-size:15px!important;cursor:pointer;width:auto!important;min-height:0!important}" +
+    "html.ag-hb-on body{padding-bottom:44px!important;padding-bottom:calc(44px + env(safe-area-inset-bottom))!important;box-sizing:border-box}" +
+    "@media (max-width:520px){#ag-hb .agh-more{display:none}.agh-roll span{display:none}}" +
+    "@media (max-width:360px){.agh-get .agh-t{display:none}}" +
+    "@media (prefers-reduced-motion:reduce){.agh-roll{transition:none}}" +
+    "#ag-hubcard .agh-sw{display:flex;align-items:center;gap:12px;padding:2px 0 10px;cursor:pointer}#ag-hubcard .agh-st{flex:1 1 auto;min-width:0;font-size:15px}#ag-hubcard .agh-st small{display:block;opacity:.7;font-size:12.5px;margin-top:2px}" +
+    "#ag-hubcard .agh-tg{position:relative;display:block;width:46px;height:26px;flex:0 0 auto}#ag-hubcard .agh-tg input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}" +
+    "#ag-hubcard .agh-tg i{position:absolute;inset:0;border-radius:999px;background:var(--line,#2c3038);transition:background .15s;pointer-events:none}#ag-hubcard .agh-tg i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--dim,#9aa1ad);transition:transform .15s,background .15s}" +
+    "#ag-hubcard .agh-tg input:checked+i{background:rgba(227,179,65,.35)}#ag-hubcard .agh-tg input:checked+i::after{transform:translateX(20px);background:var(--gold,#e3b341)}" +
+    "#ag-hubcard .agh-box{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:6px 0 10px;border-left:2px solid var(--gold,#e3b341);background:rgba(227,179,65,.06)}";
+  var rolls = [], at = Math.floor(Math.random() * APPS.length), timer = 0;
+  function rollEl() { var r = document.createElement("div"); r.className = "agh-roll"; r.innerHTML = "<img alt=''><b></b><span></span>"; rolls.push(r); fill(r); return r; }
+  function fill(r) { var a = APPS[at % APPS.length]; if (!a) return; r.querySelector("img").src = a.i; r.querySelector("b").textContent = a.n; r.querySelector("span").textContent = FR ? a.fr : a.en; r.title = a.n + " · " + (FR ? a.fr : a.en); }
+  function next() {
+    rolls = rolls.filter(function (r) { return r.isConnected; }); if (!rolls.length || document.hidden) return;
+    rolls.forEach(function (r) { r.classList.add("out"); });
+    setTimeout(function () { at = (at + 1) % APPS.length; rolls.forEach(function (r) { fill(r); r.classList.remove("out"); }); }, 350);
+  }
+  function getBtn() { var b = document.createElement("button"); b.type = "button"; b.className = "agh-get"; b.innerHTML = "<img alt=''><span class='agh-t'></span>"; b.querySelector("img").src = HUBICON; b.querySelector(".agh-t").textContent = T.get; b.title = T.get + " (" + HUB.replace(/^https:\/\//, "") + ")"; b.onclick = openHub; return b; }
+  function bar() {
+    var b = document.createElement("div"); b.id = "ag-hb";
+    var more = document.createElement("span"); more.className = "agh-more"; more.textContent = T.more;
+    var x = document.createElement("button"); x.type = "button"; x.className = "agh-x"; x.textContent = "✕"; x.title = T.hide; x.setAttribute("aria-label", T.hide); x.onclick = function () { setShown(false); };
+    b.append(more, rollEl(), getBtn(), x); return b;
+  }
+  function card() {
+    var c = document.createElement("div"); c.className = "card"; c.id = "ag-hubcard";
+    var h = document.createElement("div"); h.className = "sec"; h.style.marginTop = "0"; h.textContent = T.h;
+    var why = document.createElement("div"); why.style.cssText = "font-size:13px;opacity:.85;margin-bottom:4px"; why.textContent = T.why;
+    var box = document.createElement("div"); box.className = "agh-box"; box.append(rollEl());
+    var g = getBtn(); g.style.marginBottom = "10px";
+    var sw = document.createElement("label"); sw.className = "agh-sw";
+    sw.innerHTML = "<span class='agh-st'></span><span class='agh-tg'><input type='checkbox' id='ag-hubbar-on'><i></i></span>";
+    sw.querySelector(".agh-st").textContent = T.sw; var sm = document.createElement("small"); sm.textContent = T.swWhy; sw.querySelector(".agh-st").appendChild(sm);
+    var inp = sw.querySelector("input"); inp.checked = shown(); inp.onchange = function () { setShown(inp.checked); };
+    if (ONLY_CARD) sw.style.display = "none";
+    c.append(h, why, box, g, sw); return c;
+  }
+  /* where Settings is (the same search as the Updates card); the card goes right above Updates and Danger zone */
+  function settingsRoot() {
+    var own = document.querySelector("[data-ag-secroot]"); if (own) return own;          // an app that names its own Settings area
+    var u = document.getElementById("ag-upd"); if (u && u.parentNode && u.parentNode !== document.body) return u.parentNode;
+    var d = document.getElementById("ag-danger"); if (d && d.parentNode && d.parentNode !== document.body) return d.parentNode;
+    return null;
+  }
+  /* the app's own bars fixed to the bottom (a phone tab bar…) move up above this bar, so none of their buttons hide under it */
+  function lift(on) {
+    var all = document.body.querySelectorAll("*"), i, e, cs;
+    for (i = 0; i < all.length; i++) {
+      e = all[i]; if (e.id === "ag-hb" || e.closest("#ag-hb")) continue;
+      if (e.hasAttribute("data-aghb-lift")) { if (!on) { e.style.removeProperty("bottom"); e.removeAttribute("data-aghb-lift"); } continue; }
+      if (!on) continue;
+      cs = getComputedStyle(e); if (cs.position !== "fixed" || cs.display === "none") continue;
+      var bt = parseFloat(cs.bottom); if (!(bt >= 0 && bt <= 8) || e.getBoundingClientRect().height > innerHeight * 0.6) continue;
+      e.setAttribute("data-aghb-lift", ""); e.style.setProperty("bottom", (bt + 44) + "px", "important");
+    }
+  }
+  var busy = false;
+  function draw() {
+    busy = true;
+    try {
+      var on = shown(), b = document.getElementById("ag-hb");
+      document.documentElement.classList.toggle("ag-hb-on", on);
+      if (on && !b) document.body.appendChild(bar()); else if (!on && b) b.remove();
+      lift(on);
+      var root = settingsRoot(), c = document.getElementById("ag-hubcard");
+      // while the start setup shows the card on one of its screens, it stays there (the setup puts it back after)
+      if (root && !window.agSetupOpen) {
+        if (!c) c = card();
+        // near the bottom of Settings: below Display and Start setup, right above Updates (Check for updates) and Danger zone
+        var first = document.getElementById("ag-upd") || document.getElementById("ag-danger"); if (first && first.parentNode !== root) first = null;
+        if (c.parentNode !== root || (first ? c.nextElementSibling !== first : root.lastElementChild !== c)) root.insertBefore(c, first);
+        var i = c.querySelector("#ag-hubbar-on"); if (i && i.checked !== on) i.checked = on;
+      }
+    } finally { setTimeout(function () { busy = false; }, 0); }
+  }
+  function go() {
+    if (!APPS.length) return;
+    var st = document.createElement("style"); st.id = "ag-hubbar-css"; st.textContent = css; document.head.appendChild(st);
+    draw(); timer = setInterval(next, 6000);
+    var t = 0; new MutationObserver(function () { if (busy || t) return; t = setTimeout(function () { t = 0; var c = document.getElementById("ag-hubcard"), r = settingsRoot(); if ((r && (!c || c.parentNode !== r)) || (shown() && !document.getElementById("ag-hb"))) draw(); else if (shown()) { busy = true; lift(true); setTimeout(function () { busy = false; }, 0); } }, 300); }).observe(document.body, { childList: true, subtree: true });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 </script>
@@ -3171,9 +3265,9 @@ var rndOwner = null;
 })();
 </script><style id="ff-themes">
 /* aGoldenTimer keeps its card-table green; Light and AMOLED are its own versions of it */
-html.ff.ff[data-agtheme=light]{--felt:#eef3ef;--felt-2:#f8fbf9;--rail:#d3e0d9;--ink:#14251e;--muted:#4c6357;--gold:#8a6200;--gold-dk:#6b4c00;--line:rgba(20,37,30,.16);color-scheme:light}
-html.ff.ff[data-agtheme=amoled]{--felt:#000;--felt-2:#000;--rail:#0f1f19}
-html.ff[data-agtheme=dark]{--felt:#0f2a22;--felt-2:#143529}
+html.ff.ff[data-agtheme=light]{--felt:#f3f4f6;--felt-2:#ffffff;--rail:#d3d8df;--ink:#1b1f25;--muted:#5b6370;--gold:#8c6400;--gold-dk:#6b4c00;--line:rgba(27,31,37,.16);color-scheme:light}
+html.ff.ff[data-agtheme=amoled]{--felt:#000;--felt-2:#0c0d10;--rail:#24282f}
+html.ff[data-agtheme=dark]{--felt:#14161a;--felt-2:#1c1f25}
 html.ff[data-agtheme=light] body{color:var(--ink)}
 html.ff[data-agtheme=light] .panel{background:rgba(255,255,255,.7)}
 html.ff[data-agtheme=light] .dial,html.ff[data-agtheme=light] .tcard{background:rgba(255,255,255,.85)}
@@ -3193,6 +3287,7 @@ h2{color:var(--gold,#e3b341)}
 /* on/off rows written as <label class="toggle"><input type=checkbox> text <span class="dim">detail</span></label> look like the rows above: text on the left, switch on the right */
 label.toggle{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;gap:0 12px!important;margin:0!important;padding:10px 0!important;border-bottom:1px solid var(--line,#2c3038);font-size:15px;color:var(--text,#eceef2);cursor:pointer}
 label.toggle:last-child{border-bottom:0}
+label.toggle[hidden]{display:none!important}      /* a line the app hides (not for this device) stays hidden */
 label.toggle>input[type=checkbox]{grid-column:2!important;grid-row:1/span 4!important;-webkit-appearance:none!important;appearance:none!important;width:46px!important;height:26px!important;border-radius:999px;background:#2c3038;position:relative;margin:0!important;cursor:pointer;transition:background .15s;flex:0 0 auto;accent-color:auto}
 label.toggle>input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#9aa1ad;transition:transform .15s,background .15s}
 label.toggle>input[type=checkbox]:checked{background:rgba(227,179,65,.35)}

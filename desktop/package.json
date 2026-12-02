@@ -1,2 +1,72 @@
-{ "name": "agoldentimer-desktop", "private": true, "type": "module",
-  "dependencies": { "resedit": "^2.0.0", "pe-library": "^1.0.0" } }
+{
+  "name": "agoldentimer",
+  "productName": "aGoldenTimer",
+  "version": "1.0.0",
+  "description": "aGoldenTimer: coin flip, dice, random timer and timers with a log",
+  "author": "SirGoldenTaco",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "afterPack": "./ag-afterpack.js",
+    "appId": "ca.sirgoldentaco.agoldentimer.public",
+    "productName": "aGoldenTimer",
+    "files": [
+      "self.js",
+      "single.js",
+      "home.js",
+      "agdialog.js",
+      "main.js",
+      "preload.js",
+      "oldhome.js",
+      "tray.js",
+      "danger.js",
+      "i18n-main.js",
+      "icon.png",
+      "update-config.json",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "aGoldenTimer.exe",
+      "unpackDirName": "aGoldenTimer"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "Utility",
+      "artifactName": "aGoldenTimer.AppImage",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "desktopName": "aGoldenTimer.desktop"
+}
