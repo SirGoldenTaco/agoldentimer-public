@@ -2,6 +2,16 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.5
+
+- **The app uses the window's whole width** and adapts when you resize it, on every tab. Settings shows its cards in two or three columns on a wide window and in one on a narrow one.
+- **Pop-ups are easier to read:** a line under the app's name, a bigger title and bigger buttons; files and folders are shown in their own boxes; a short text no longer gets a scroll bar.
+- **Fixed: an empty tick box in pop-ups** that have no tick box.
+- **The Quit question has a tick box: Don't ask again.** Ticking it and pressing Quit turns **Ask before quitting** off; Settings turns it back on. No other pop-up has it.
+- **Fixed: Settings could show a group meant for another device** (a phone-only group on the PC).
+
+No new internet connections, and every setting stays off.
+
 ## 1.4
 
 - **Changed: the Windows and Linux app now runs in the same shell as the other aGolden apps.** Everything it keeps is in one folder, `C:\Users\<you>\aGolden\aGoldenTimer` (Linux `~/aGolden/aGoldenTimer`). The first time it opens, your timers, log and settings are copied over from the earlier version (Windows: `%APPDATA%\aGoldenTimer.exe`; Linux: `~/.local/share/aGoldenTimer`); that old folder is left exactly as it is and can be deleted once the new version shows your timers. The download is bigger than before.

@@ -91,6 +91,8 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 .panel{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+/* Settings in two or three columns on a wide window, like every aGolden app: columns need a block box, not a flex one */
+@media (min-width:1100px){#setPanel.ag-secroot:not([hidden]){display:block}}
 .panel h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:22px;letter-spacing:.4px;text-wrap:balance}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
 
@@ -2862,6 +2864,8 @@ var rndOwner = null;
         } else if (p.parentNode === r && p.firstElementChild !== h) {
           box = document.createElement(p.tagName); box.className = p.className; box.classList.add("ag-secsplit");
           emptied.push(p); r.insertBefore(box, p.nextSibling); items.forEach(function (e) { box.appendChild(e); });
+          // a card the app keeps hidden (a phone-only card on the PC, say) keeps its split-off groups hidden with it
+          (function (from, to) { var sync = function () { to.hidden = from.hidden; }; sync(); try { new MutationObserver(sync).observe(from, { attributes: true, attributeFilter: ["hidden"] }); } catch (e) {} })(p, box);
         }
       });
       hideEmptied(r);
@@ -2893,6 +2897,16 @@ var rndOwner = null;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 </script>
+<style id="ag-wide">
+html body{max-width:none!important}
+body>main,body>.wrap,body>.app,body>#app,body>.page,body>.container,main>.wrap{max-width:none!important}
+@media (min-width:1100px){
+  .ag-secroot:not([data-ag-nosecpanel]){column-count:2;column-gap:18px}
+  .ag-secroot:not([data-ag-nosecpanel])>*{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
+  .ag-secroot:not([data-ag-nosecpanel])>.ag-sectitle{column-span:all}
+}
+@media (min-width:1900px){.ag-secroot:not([data-ag-nosecpanel]){column-count:3}}
+</style>
 <!-- aGolden hub bar: a slim bar at the bottom of the app that goes through the other aGolden apps (icon, name, one line)
      with a "Get aGoldenHub" button that opens aGoldenHub's page, and the same in a card in Settings (with the switch that
      shows or hides the bar). Not in aGoldenHub itself. data-agbar="settings" on this script: only the Settings card. -->
