@@ -85,6 +85,8 @@ settings from there, and leaves the old folder exactly as it is:
 Once the new version shows your timers and log, that old folder is no longer used and can be deleted. The download is
 bigger than before (the app now runs in the same shell as the other aGolden apps).
 
+**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenTimer\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
+
 ## What it touches on your PC
 
 ### Windows
