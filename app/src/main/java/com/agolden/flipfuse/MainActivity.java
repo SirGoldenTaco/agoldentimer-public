@@ -490,7 +490,7 @@ public class MainActivity extends Activity {
     /* ------------------------------------------------------------ update check */
 
     private boolean updatesEnabled() {
-        return true;   // public releases need no token
+        return true;
     }
 
     private long currentVersionCode() {
@@ -525,7 +525,7 @@ public class MainActivity extends Activity {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(
                         "https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
-                if (!BuildConfig.UPDATE_TOKEN.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + BuildConfig.UPDATE_TOKEN);
+                
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
                 c.setConnectTimeout(15000);
@@ -642,7 +642,7 @@ public class MainActivity extends Activity {
                 // Ask GitHub for the file; it answers with a redirect to the real download.
                 HttpURLConnection c = (HttpURLConnection) new URL(assetUrl).openConnection();
                 c.setInstanceFollowRedirects(false);
-                if (!BuildConfig.UPDATE_TOKEN.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + BuildConfig.UPDATE_TOKEN);
+                
                 c.setRequestProperty("Accept", "application/octet-stream");
                 c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
                 c.setConnectTimeout(20000);

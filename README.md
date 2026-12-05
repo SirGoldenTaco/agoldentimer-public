@@ -85,14 +85,13 @@ settings from there, and leaves the old folder exactly as it is:
 Once the new version shows your timers and log, that old folder is no longer used and can be deleted. The download is
 bigger than before (the app now runs in the same shell as the other aGolden apps).
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenTimer\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Only its own data, and the sound files you pick for alarms. |
+| **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
 | **Writes** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (timers, alarms, log, settings) and `Files` beside it (what you save). While an update you chose installs: the new `.exe` next to the old one, swapped in place by Windows' own command prompt (see [Pop-ups and command windows](#pop-ups-and-command-windows)). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
@@ -119,7 +118,7 @@ bigger than before (the app now runs in the same shell as the other aGolden apps
 
 Everything else happens only when you use the feature:
 
-- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press **Install now**.
+- **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press **Install now**. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 - **Fonts:** none. Alfa Slab One, Barlow and JetBrains Mono are built into the app (SIL Open Font License, see [FONTS-LICENSE.md](FONTS-LICENSE.md)).
 
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to

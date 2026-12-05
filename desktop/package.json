@@ -31,7 +31,6 @@
       "danger.js",
       "i18n-main.js",
       "icon.png",
-      "update-config.json",
       "web/**/*"
     ],
     "directories": {

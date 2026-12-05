@@ -24,14 +24,12 @@ const { spawn } = require("child_process");
 const { pathToFileURL } = require("url");
 
 const APP = "aGoldenTimer";
-const RELEASES = "https://api.github.com/repos/SirGoldenTaco/agoldentimer-public/releases/latest";
+const RELEASES = "https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest";
 const EXE_NAME = process.platform === "linux" ? "aGoldenTimer.AppImage" : "aGoldenTimer.exe";          // the file to download from a release
 // The page keeps its timers, log and settings in the browser storage of this address (the same one the version before
 // used, so what was copied over is found). Nothing listens on it: the app answers these requests itself, from its own files.
 const HOST = require("./oldhome").host(), HOME_URL = "http://" + HOST + "/";
 
-let token = "";
-try { token = JSON.parse(fs.readFileSync(path.join(__dirname, "update-config.json"), "utf8")).token || ""; } catch {}
 let exeAssetUrl = null;
 let win = null;
 
@@ -98,27 +96,23 @@ function newer(a, b) {
 }
 const ghHeaders = (accept) => ({
   Accept: accept,
-  ...(token ? { Authorization: "Bearer " + token } : {}),
-  "User-Agent": "aGoldenTimer-Windows",
+    "User-Agent": "aGoldenTimer-Windows",
   "X-GitHub-Api-Version": "2022-11-28",
 });
 
 ipcMain.handle("update-check", async () => {
-  const current = app.getVersion();
-  
+  const current = app.getVersion(), page = RELEASES;
+  // the newest version from where the release page's address points (not counted against GitHub's hourly limit)
   try {
-    const res = await fetch(RELEASES, { headers: ghHeaders("application/vnd.github+json") });
-    if (!res.ok) return { ok: false, error: "http-" + res.status, current };
-    const rel = await res.json();
-    const latest = String(rel.tag_name || "").replace(/^v/, "");
-    const asset = (rel.assets || []).find((a) => a.name === EXE_NAME);
-    exeAssetUrl = asset ? asset.url : null;
-    return { ok: true, current, latest, available: !!asset && newer(latest, current) };
-  } catch {
-    return { ok: false, error: "network", current };
-  }
+    const res = await fetch(page, { redirect: "manual", headers: { "User-Agent": APP } });
+    if (res.status === 429) return { ok: false, error: "rate-limit", reset: Math.floor(Date.now() / 1000) + (Number(res.headers.get("retry-after")) || 3600), current };
+    const loc = res.headers.get("location") || "", v = /\/releases\/tag\/v?([^/?#]+)$/.exec(loc);
+    if (!v) return { ok: false, error: res.status === 404 || /\/releases\/?$/.test(loc) ? "http-404" : "http-" + res.status, current };
+    const latest = v[1];
+    exeAssetUrl = page.replace(/\/releases\/latest$/, "/releases/download/v" + latest + "/" + EXE_NAME);          // the plain download link (not counted either)
+    return { ok: true, current, latest, available: newer(latest, current) };
+  } catch { return { ok: false, error: "network", current }; }
 });
-
 ipcMain.handle("update-install", async (e) => {
   // The portable exe's real location; not set when running unpackaged.
   const target = require("./self").file();          // the exe (Windows) or the AppImage (Linux) you run
@@ -126,7 +120,7 @@ ipcMain.handle("update-install", async (e) => {
   if (!exeAssetUrl) return { ok: false, error: "no-asset" };
   try {
     // GitHub redirects the asset to its file host, which must be fetched without the token.
-    let res = await fetch(exeAssetUrl, { headers: ghHeaders("application/octet-stream"), redirect: "manual" });
+    let res = await fetch(exeAssetUrl, { headers: { "User-Agent": APP }, redirect: "manual" });          // the plain download link: no key, not counted
     if (res.status >= 300 && res.status < 400) {
       res = await fetch(res.headers.get("location"));
     }
