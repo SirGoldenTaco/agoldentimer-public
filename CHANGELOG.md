@@ -2,6 +2,12 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.9
+
+- **Clean-up:** leftover lines meant for the developer's private copy were removed (9 calls to a sync step that doesn't exist in this public copy). They did nothing in this app and nothing was ever sent; nothing changes in how it works.
+
+No new internet connections, and every setting stays off.
+
 ## 1.8
 
 - **Languages:** the app now shows itself in 15 languages. It opens in your device's language when it has it, in English otherwise; Settings → Language changes it. Translated with a local AI model and checked; nothing is translated online.
