@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenTimer
@@ -19,7 +19,7 @@
 
 ## 特別感謝
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人工智慧，測試與構想
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人工智慧，測試與構想
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人工智慧，測試與構想
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人工智慧，測試與構想
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人工智慧，測試與構想

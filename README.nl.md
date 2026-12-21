@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenTimer
@@ -18,7 +18,7 @@ De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het E
 
 ## Speciale dank
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): menselijk brein, testen & ideeën
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): menselijk brein, testen & ideeën
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): menselijk brein, testen & ideeën
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): menselijk brein, testen & ideeën
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): menselijk brein, testen & ideeën

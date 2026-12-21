@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > Цю сторінку перекладено автоматично, вона може містити помилки. Основною є сторінка англійською: [README.md](README.md).
 
 # aGoldenTimer
@@ -19,7 +19,7 @@
 
 ## Особлива подяка
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): людський мозок, тестування та ідеї
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): людський мозок, тестування та ідеї
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): людський мозок, тестування та ідеї
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): людський мозок, тестування та ідеї
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): людський мозок, тестування та ідеї

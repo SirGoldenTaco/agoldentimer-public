@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenTimer
@@ -20,7 +20,7 @@ qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cad
 
 ## Agradecimentos especiais
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): cérebro humano, testes e ideias
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): cérebro humano, testes e ideias
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): cérebro humano, testes e ideias
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): cérebro humano, testes e ideias
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): cérebro humano, testes e ideias

@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
 
 # aGoldenTimer
@@ -18,7 +18,7 @@ Windows、Linux、Androidで利用できるタイマー、アラーム、ラン�
 
 ## スペシャルサンクス
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人間の脳、テストとアイデア
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人間の脳、テストとアイデア
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人間の脳、テストとアイデア
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人間の脳、テストとアイデア
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人間の脳、テストとアイデア

@@ -1,4 +1,4 @@
-<!-- source-sha256: 79ae1c043eba983b9857cd87f9ee4b29e338df66091367e6360342478c11bf40 -->
+<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
 > Эта страница переведена автоматически и может содержать ошибки. Основной считается страница на английском: [README.md](README.md).
 
 # aGoldenTimer
@@ -18,7 +18,7 @@
 
 ## Специальные благодарности
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): человеческий мозг, тестирование и идеи
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): человеческий мозг, тестирование и идеи
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): человеческий мозг, тестирование и идеи
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): человеческий мозг, тестирование и идеи
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): человеческий мозг, тестирование и идеи
