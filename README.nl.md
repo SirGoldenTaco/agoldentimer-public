@@ -1,4 +1,4 @@
-<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
+<!-- source-sha256: b7163be405a053b578472ce8ee429bb509ec3044e7892198678d4519cfcf9766 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenTimer
@@ -69,6 +69,8 @@ Op Windows en Linux, wanneer een andere aGolden-app op deze computer zijn keuzes
 3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan *"Windows heeft je pc beschermd"* tonen: klik op **Meer info → Alsnog uitvoeren**. Om zeker te zijn dat het bestand echt is gebouwd uit deze code, zie [Zelf controleren](#checking-it-yourself).
 
 ### Linux (64-bit)
+> **Het Linux-bestand is voorlopig weggehaald.** Dat van versie 1.10 is op 22 december 2026 weggehaald, omdat een van de ongeveer 70 virusscanners het heeft gemeld. Het lijkt vals alarm, maar het blijft weg tot de oorzaak gevonden en opgelost is. De stappen hieronder werken weer zodra het terug is. [Details](https://github.com/SirGoldenTaco/agoldentimer-public/releases/tag/v1.10).
+
 1. Download **`aGoldenTimer.AppImage`** van de [laatste release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest).
 2. Maak het uitvoerbaar: rechtermuisknop → Eigenschappen → *Bestand als programma uitvoeren*, of `chmod +x aGoldenTimer.AppImage`.
 3. Open het. Niets te installeren, geen beheerdersrechten nodig. Als het niet opent, start het dan vanuit een terminal om de reden te zien; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).

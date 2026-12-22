@@ -1,4 +1,4 @@
-<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
+<!-- source-sha256: b7163be405a053b578472ce8ee429bb509ec3044e7892198678d4519cfcf9766 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenTimer
@@ -69,6 +69,8 @@ Na systemach Windows i Linux, gdy inna aplikacja aGolden na tym komputerze zapis
 3. Plik nie jest podpisany cyfrowo (to kosztuje co roku), więc Windows może wyświetlić komunikat *"Windows chroni Twój komputer"*: kliknij **Więcej informacji → Uruchom mimo to**. Aby mieć pewność, że plik został naprawdę skompilowany z tego kodu, zobacz [Sprawdzenie samodzielnie](#checking-it-yourself).
 
 ### Linux (64-bit)
+> **Plik dla systemu Linux jest na razie wycofany.** Plik wersji 1.10 wycofano 22 grudnia 2026 r., ponieważ oznaczył go jeden z około 70 skanerów antywirusowych. Wygląda to na fałszywy alarm, ale plik pozostanie wycofany, dopóki przyczyna nie zostanie znaleziona i usunięta. Poniższe kroki znów zadziałają, gdy plik wróci. [Szczegóły](https://github.com/SirGoldenTaco/agoldentimer-public/releases/tag/v1.10).
+
 1. Pobierz **`aGoldenTimer.AppImage`** z [najnowszej wersji](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest).
 2. Uprawnij do uruchamiania: kliknij prawym przyciskiem myszy → Właściwości → *Zezwól na wykonywanie pliku jako programu*, lub `chmod +x aGoldenTimer.AppImage`.
 3. Otwórz go. Nie wymaga instalacji ani uprawnień administratora. Jeśli się nie otworzy, uruchom go z terminala, aby sprawdzić przyczynę; niektóre systemy wymagają FUSE 2 dla AppImages (Ubuntu 24.04 lub nowsze: `sudo apt install libfuse2t64`).

@@ -1,4 +1,4 @@
-<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
+<!-- source-sha256: b7163be405a053b578472ce8ee429bb509ec3044e7892198678d4519cfcf9766 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenTimer
@@ -69,6 +69,8 @@ Windows ve Linux'ta, bu bilgisayardaki başka bir aGolden uygulaması tercihleri
 3. Dosya kod imzalı değildir (bu her yıl para maliyeti gerektirir), bu nedenle Windows *"Windows bilgisayarınızı korudu"* mesajı gösterebilir: **Daha fazla bilgi → Yine de çalıştır** seçeneğine tıklayın. Dosyanın gerçekten bu koddan derlendiğinden emin olmak için [Kendi başınıza kontrol etme](#checking-it-yourself) bölümüne bakın.
 
 ### Linux (64-bit)
+> **Linux dosyası şimdilik kaldırıldı.** 1.10 sürümünün dosyası, yaklaşık 70 virüs tarayıcısından biri işaretlediği için 22 Aralık 2026'da kaldırıldı. Yanlış alarm gibi görünüyor, ancak nedeni bulunup düzeltilene kadar geri konmayacak. Dosya geri geldiğinde aşağıdaki adımlar yeniden çalışacak. [Ayrıntılar](https://github.com/SirGoldenTaco/agoldentimer-public/releases/tag/v1.10).
+
 1. [En son sürüm](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) adresinden **`aGoldenTimer.AppImage`** dosyasını indirin.
 2. Çalıştırılabilir hale getirin: sağ tıklayın → Özellikler → *Dosyayı program olarak çalıştırmaya izin ver* veya `chmod +x aGoldenTimer.AppImage` komutunu kullanın.
 3. Dosyayı açın. Kurulum gerektirmez, yönetici yetkisi istemez. Açılmazsa, nedenini görmek için terminalden başlatın; bazı sistemlerde AppImage dosyaları için FUSE 2 gereklidir (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).

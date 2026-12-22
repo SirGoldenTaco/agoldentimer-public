@@ -1,4 +1,4 @@
-<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
+<!-- source-sha256: b7163be405a053b578472ce8ee429bb509ec3044e7892198678d4519cfcf9766 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenTimer
@@ -69,6 +69,8 @@
 3. 该文件未进行代码签名（每年需付费），因此 Windows 可能会提示 *"Windows 已保护你的电脑"*：请点击 **更多信息 → 仍要运行**。若要确认该文件确实由本代码构建，请参阅[自行检查](#checking-it-yourself)。
 
 ### Linux（64 位）
+> **Linux 文件暂时下架。** 版本 1.10 的文件已于 2026 年 12 月 22 日下架，因为约 70 个病毒扫描程序中有 1 个将其标记。这看起来是误报，但在找到并修复原因之前不会重新上架。文件恢复后，以下步骤即可再次使用。[详情](https://github.com/SirGoldenTaco/agoldentimer-public/releases/tag/v1.10)。
+
 1. 从[最新发行版](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest)下载 **`aGoldenTimer.AppImage`**。
 2. 使其可执行：右键 → 属性 → *允许作为程序执行*，或运行 `chmod +x aGoldenTimer.AppImage`。
 3. 打开它。无需安装，无需管理员权限。如果无法打开，请从终端启动以查看原因；某些系统需要 FUSE 2 才能运行 AppImage（Ubuntu 24.04 或更高版本：`sudo apt install libfuse2t64`）。

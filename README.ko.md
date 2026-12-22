@@ -1,4 +1,4 @@
-<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
+<!-- source-sha256: b7163be405a053b578472ce8ee429bb509ec3044e7892198678d4519cfcf9766 -->
 > 이 페이지는 기계 번역되었으며 오류가 있을 수 있습니다. 영어 페이지가 기준입니다: [README.md](README.md)
 
 # aGoldenTimer
@@ -69,6 +69,8 @@ Windows와 Linux에서 이 컴퓨터의 다른 aGolden 앱이 선택 사항을 �
 3. 파일은 코드 서명이 되어 있지 않습니다(매년 비용이 발생하므로), 따라서 Windows에서 *"Windows가 PC를 보호했습니다"*라고 표시할 수 있습니다: **자세한 정보 → 그래도 실행**을 클릭하세요. 이 파일이 실제로 이 코드에서 빌드되었는지 확인하려면 [직접 확인하기](#checking-it-yourself)를 참조하세요.
 
 ### Linux (64-bit)
+> **Linux 파일은 현재 내려져 있습니다.** 버전 1.10의 파일은 약 70개의 바이러스 검사기 중 1개가 감지하여 2026년 12월 22일에 내렸습니다. 오탐으로 보이지만 원인을 찾아 수정할 때까지 올리지 않습니다. 파일이 다시 올라오면 아래 단계를 다시 사용할 수 있습니다. [자세히](https://github.com/SirGoldenTaco/agoldentimer-public/releases/tag/v1.10).
+
 1. [latest release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest)에서 **`aGoldenTimer.AppImage`**를 다운로드합니다.
 2. 실행 가능하도록 설정합니다: 마우스 오른쪽 버튼 클릭 → 속성 → *프로그램으로 실행 허용*, 또는 `chmod +x aGoldenTimer.AppImage`를 실행합니다.
 3. 파일을 엽니다. 설치할 것이 없으며 관리자 권한이 필요하지 않습니다. 열리지 않으면 터미널에서 실행하여 원인을 확인하세요. 일부 시스템에서는 AppImage에 FUSE 2가 필요합니다(Ubuntu 24.04 이상: `sudo apt install libfuse2t64`).
