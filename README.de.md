@@ -1,21 +1,21 @@
-<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
+<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
 
 # aGoldenTimer
 
-Timer, Alarme, ein Zufallstimer, Münzwürfe und Würfel – für Windows, Linux und Android. Alles bleibt auf Ihrem Gerät.
+Timer, eine Stoppuhr, Wecker, ein zufälliger Timer, Münzwürfe, Würfel und Listen zum Auswählen, für Windows, Linux und Android. Alles bleibt auf Ihrem Gerät.
 
-Kostenlos und Open Source. Die Downloads werden aus dem Code in diesem Repository von GitHub erstellt, und Sie können das selbst überprüfen (siehe [Selbst überprüfen](#checking-it-yourself)).
+Kostenlos und Open Source. Die Downloads werden von GitHub aus dem Code in diesem Repository erstellt, und Sie können das selbst überprüfen (siehe [Selbst überprüfen](#checking-it-yourself)).
 
-## Languages
+## Sprachen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 Sprachen: Englisch, Französisch, Spanisch, Deutsch, Portugiesisch (Brasilien), Italienisch, Niederländisch, Polnisch, Russisch,
-Ukrainisch, Türkisch, Japanisch, Koreanisch, Vereinfachtes Chinesisch und Traditionelles Chinesisch. Alle außer Englisch wurden mit einem lokalen KI-Modell übersetzt und dann
-überprüft: Einige Zeilen können auf Englisch bleiben oder etwas steif klingen. Korrekturen sind willkommen (öffnen Sie ein Issue).
+15 Sprachen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 und 繁體中文. Alle außer Englisch wurden mit einem lokalen KI-Modell übersetzt und anschließend
+geprüft: Einige Zeilen können auf Englisch bleiben oder etwas steif klingen. Korrekturen sind willkommen (Issue eröffnen).
 
-Die App öffnet sich in der Sprache Ihres Geräts, falls vorhanden, andernfalls auf Englisch. **Einstellungen → Sprache** ändert diese jederzeit: ein einklappbares Menü mit einem Suchfeld, in dem jede Sprache in ihrem eigenen Namen angezeigt wird. Jeder Text befindet sich direkt in der App (`app/src/main/assets/lang/`): Nichts wird online übersetzt und nichts heruntergeladen.
+Die App öffnet sich in der Sprache Ihres Geräts, sofern diese verfügbar ist, andernfalls auf Englisch. **Einstellungen → Sprache** ändert dies jederzeit: ein einklappbares Menü mit einer Suchbox, in der jede Sprache in ihrem eigenen Namen geschrieben steht. Jeder Text befindet sich in der App selbst (`app/src/main/assets/lang/`): nichts wird online übersetzt und nichts wird heruntergeladen.
 
 ## Besonderer Dank
 
@@ -27,130 +27,142 @@ Die App öffnet sich in der Sprache Ihres Geräts, falls vorhanden, andernfalls 
 ## Vorschau
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Coin, dice and random timer"></a><br><b>Coin, dice and random timer</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Timers and log"></a><br><b>Timer und Protokoll</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Einstellungen (jede Option)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>Auf Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Münze, Würfel und zufälliger Timer"></a><br><b>Münze, Würfel und zufälliger Timer</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Timer und Protokoll"></a><br><b>Timer und Protokoll</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Einstellungen (jede Option)"></a><br><b>Einstellungen (jede Option)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="Auf Android (AMOLED)"></a><br><b>Auf Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>Die Screenshots zeigen die eigene Benutzeroberfläche der App, die mit diesem Code erstellt wurde (die kleine *Web* / *Android*-Beschriftung neben dem Namen zeigt den Vorschaumodus an, in dem sie aufgenommen wurden).</sub>
+<sub>Die Screenshots zeigen die eigene Benutzeroberfläche der App, erstellt aus diesem Code (das kleine *Web* / *Android*-Label neben dem Namen gibt den Vorschau-Modus an, in dem sie aufgenommen wurden).</sub>
 
 ## Erster Start
 
-Wenn Sie die App zum ersten Mal öffnen (und einmal nach einem Update), führt eine kurze **Ersteinrichtung** Sie Schritt für Schritt durch jede Einstellung. Nichts ändert sich, es sei denn, Sie ändern es selbst; **Ersteinrichtung überspringen** lässt alles unverändert, und Einstellungen → Ersteinrichtung → **Ersteinrichtung erneut ausführen** zeigt sie erneut an. **Vor dem Beenden fragen** (Einstellungen, deaktiviert) bewirkt, dass das X und Beenden zuerst nachfragen.
+Beim ersten Öffnen (und einmal nach einem Update) führt ein kurzes **Start setup** durch alle Einstellungen: ein Pfad aus Schritten, zwischen denen du springen kannst, wobei die Einstellungen jedes Schritts als große Karten mit deinen Änderungen sowie **Undo**, Zurück und Weiter immer im Blickfeld sind. Es ändert sich nichts, solange du nichts änderst; **Start setup überspringen** lässt alles so, wie es ist, und Einstellungen → Start setup → **Start setup erneut ausführen** zeigt es erneut an. **Vor Beenden fragen** (Einstellungen, aus) sorgt dafür, dass das X und Beenden zuerst fragen.
 
-## Was es kann
+Auf Windows und Linux bietet das Start setup an, wenn eine andere aGolden-App auf diesem Computer ihre Einstellungen gespeichert hat, **Einstellungen aus einer anderen aGolden-App übernehmen** (aus): Es übernimmt das Theme, die Sprache, die aGoldenHub-Leiste und die Fensterschalter dieser App. Es werden nur die kleinen `look.json`-Dateien dieser Apps gelesen, und nichts verlässt den Computer.
 
-- **Münzwurf und Würfel:** d3 bis d20: Kopf oder Zahl bestimmen, *Beste von 3*, ein integrierter Münzklang oder ein eigener, Statistiken sowie die letzten 10 Würfe und Münzwürfe.
-- **Zufälliger Timer:** löst in einem Zeitraum zwischen einer kürzesten und einer längsten Zeit aus (schnelle Bereiche: 5–20 s, 30 s–3 min, 1–10 min, 10–30 min). Optional: Zeit geheim halten, automatisch wiederholen, starten, wenn Sie einen Münzwurf oder Wurf gewinnen.
-- **Timer:** mehrere gleichzeitig, Voreinstellungen (Pausen, Mittagessen, zufällig, benutzerdefiniert), Kategorien und Notizen; *Als Voreinstellung speichern* für Ihre eigenen.
-- **Alarme:** nach Zeit und Wochentag; sie klingeln auch, wenn die App geschlossen ist.
-- **Timer-Protokoll:** alles, was Sie zeitgemessen haben, gruppiert nach Tag, mit Suche, Kategorien, einem Archiv, *Als CSV kopieren* und einem Diagramm *Zeit nach Kategorie*.
-- **Wenn die Zeit abgelaufen ist:** Bildschirm aufblitzen, oben einblenden, nur vibrieren, eigene Alarmtöne (in Reihenfolge oder zufällig), Alarm-Lautstärke.
-- **Während ein Timer läuft:** Bildschirm aktiv halten, Tray-Optionen (Windows und Linux); App neu öffnen, wenn sie geschlossen ist, eine schwebende Blase und ein Startbildschirm-Widget (Android-only: auf einem PC werden diese Schalter nicht angezeigt).
-- **Tastatur:** **Leertaste** für Münzwurf oder Wurf, **Eingabetaste** zum Starten / Stoppen des Timers.
-- **Updates:** *Nach Updates suchen* (Windows) oder herunterziehen (Android). Wenn eines gefunden wird: **Jetzt installieren** oder **Später**; nichts wird ohne einen Klick heruntergeladen. *Beim Öffnen der App nach Updates suchen* und *Updates automatisch installieren* sind optional (deaktiviert): bei beiden aktiviert wird ein beim Öffnen der App gefundenes Update ohne Bestätigung installiert. *Sofort installieren, wenn ich nach Updates suche* (Einstellungen → Updates, deaktiviert) installiert eine Version, die von einem von Ihnen gestarteten Check gefunden wurde.
-- **Mit Windows starten** (Linux: *Beim Anmelden starten*, optional, deaktiviert): wird beim Anmelden ausgeblendet geöffnet.
-- **Ihr Aussehen:** Helle, dunkle und AMOLED-Themes, Textgröße.
-- **Der Münzklang:** "Coin Flip" von EricsSoundschmiede auf [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/), CC0 (Public Domain); siehe [SOUND-LICENSE.txt](SOUND-LICENSE.txt). In die App integriert.
+## Was sie macht
 
-**Alles beginnt ausgeschaltet.** Jeder Schalter in den Einstellungen ist beim ersten Öffnen deaktiviert, und die App geht erst dann online, wenn Sie auf etwas klicken. Das Theme folgt der Licht-/Dunkel-Einstellung Ihres Geräts, bis Sie eines auswählen.
+- **Münzwurf, Würfel und Listen:** d3 bis d20, mehrere Würfel gleichzeitig und eine Zahl zum Addieren oder Abziehen; Kopf oder Zahl rufen, *Best of 3, 5 or 7*, eigene Wörter für die beiden Seiten der Münze (Einstellungen → Münze), ein integrierter Münzton oder ein eigener. **Liste**: eigene Listen, um eine auszuwählen, mit *Nicht dieselbe Auswahl zweimal treffen* (bis die Liste aufgebraucht ist) und *Alle zurücklegen*. Statistiken (mit deinen gewonnenen Rufen und Auswahl) und die letzten 10 Würfe und Würfel.
+- **Zufälliger Timer:** geht irgendwo zwischen einer kürzesten und einer längsten Zeit ab (schnelle Bereiche: 5–20 s, 30 s–3 min, 1–10 min, 10–30 min). Optional: Zeit geheim halten, automatisch wiederholen, starten, wenn du einen Wurf oder Wurf gewinnst.
+- **Timer:** mehrere gleichzeitig, Voreinstellungen (Pausen, Mittagessen, zufällig, benutzerdefiniert), Kategorien und Notizen; *Als Voreinstellung speichern* für deine eigenen, jeweils mit eigenem Alarmton, wenn du möchtest. Arten: eine Länge, eine zufällige Länge in einem Bereich, **Bis zu einer Zeit** (klingelt zu einer Tageszeit), **Stoppuhr** (zählt hoch; *Lap* notiert die bisherige Zeit, und die Laps gehen in die Notiz des Protokolls) und **Sequenz** (Schritte je eine pro Zeile, Minuten dann ein Name, so oft hintereinander, wie du möchtest). **Wenn es endet:** nur klingeln, klingeln und es erneut starten, oder klingeln und dann eine deiner Voreinstellungen starten.
+- **⛶ Vollbild:** ein laufender Timer oder der zufällige Timer nimmt den ganzen Bildschirm ein (Esc verlässt).
+- **Alarme:** nach Zeit und Wochentag; sie klingeln auch, wenn die App geschlossen ist (Android). Der nächste Alarm wird unter Alarme angezeigt.
+- **Timer-Protokoll:** alles, was du gemessen hast, nach Tag gruppiert, mit Suche, Kategorien, einem Archiv, *Als CSV kopieren*, einem *Zeit nach Kategorie*-Diagramm, *Zeit pro Tag* (7 Tage, 30 Tage oder Monatsansicht) und einem **täglichen Ziel** in Minuten für jede Kategorie (leer: keines).
+- **Wenn die Zeit abgelaufen ist:** große Flip-Karten bei 00:00, die rot leuchten, mit **5 Min. wiederholen** und **Erneut starten** (Space oder Esc schließt, S wiederholt). Bildschirm blinken, oben anzeigen, nur vibrieren, eigene Alarmtöne (in Reihenfolge oder zufällig), Alarmlautstärke.
+- **Während ein Timer läuft:** Bildschirm wach halten. Windows und Linux: Tray-Optionen, **▣ Kleines Fenster** (ein Timer in einem kleinen Fenster, das über deinen anderen Fenstern bleibt, auch ein Spiel in einem randlosen Fenster) und *Nächsten Timer auf dem Taskbar-Symbol, im Fenstertitel und im Tray anzeigen* (aus). Android: App wieder öffnen, wenn sie geschlossen ist, eine schwebende Blase (ein Tippen öffnet die App, gedrückt halten stoppt den angezeigten Timer) und ein Home-Screen-Widget (auf einem PC werden diese Schalter nicht angezeigt).
+- **Tastatur:** **Space** wirft oder würfelt, **Enter** startet / stoppt den Timer. Windows und Linux: **Tastenkürzel** (Einstellungen), die überall funktionieren, auch während ein Spiel im Vordergrund ist: *Werfen, würfeln oder auswählen*, *Meine letzte Voreinstellung starten* und *Alles pausieren oder fortsetzen*. Keines ist eingestellt, bis du eines einstellst. Sie werden dem eigenen Hotkey-Dienst des Systems übergeben: Die App wird nur informiert, wenn genau diese Kombination gedrückt wird, und keine andere Taste wird überwacht.
+- **Updates:** *Nach Updates suchen* (Windows und Linux) oder nach unten ziehen (Android); ein Bildschirm zeigt jeden Schritt, mit dem, was gerade passiert, oben. Wenn eines gefunden wird: **Jetzt installieren** oder **Später**; nichts wird ohne Klick heruntergeladen. Ein Update wartet, während ein Countdown läuft oder ein Alarm klingelt (Installation startet die App neu), und ein abgebrochener Download, der kein Programm ist oder nicht auf eine volle Festplatte passt, wird abgelehnt und sagt warum. *Beim Öffnen der App nach Updates suchen* und *Updates automatisch installieren* sind optional (aus): mit beiden aktiv, wird ein Update, das beim Öffnen der App gefunden wird, ohne Druck installiert. *Sofort installieren, wenn ich Nach Updates suche drücke* (Einstellungen → Updates, aus) installiert eine Version, die eine von dir gestartete Prüfung findet.
+- **Mit Windows starten** (Linux: *Beim Anmelden starten*, optional, aus): öffnet sich versteckt, wenn du dich anmeldest.
+- **Dein Look:** wie die anderen aGolden-Apps. Light, Dark und AMOLED-Themen, Textgröße (die echte Zoomstufe des Fensters: mit großem Text legt die App sich wie ein kleineres Fenster aus, und die oberste Zeile bleibt eine Zeile). Auf einem Computer sitzt jeder Tab in Spalten, die so hoch sind wie das Fenster; auf einem Telefon oder Tablet sind die Tabs eine Leiste unten mit Icons, und jeder Tab wird in voller Größe angezeigt und gescrollt. Wische links oder rechts, um auf einem Touchscreen zwischen Tabs zu wechseln. Im Tray oder minimiert ruht die reine Zeichenarbeit (Timer und Alarme laufen mit voller Geschwindigkeit weiter).
+- **Einstellungen:** in einem breiten Fenster ist jede Gruppe eine Karte, in 2 oder 3 Spalten, mit einer Suche oben (sie findet auch ähnliche Treffer), und Updates und die Gefahrenzone unten quer. **Wo die App ist** (Windows und Linux) zeigt die .exe (AppImage) mit **Anzeigen** und **Verschieben…** (Mit Windows starten und deine Kürzel folgen ihr).
+- **Einstellungen → KI/Internet:** zuerst in Einstellungen. **Internet** ist standardmäßig aus: während es aus ist, geht nichts in der App online, außer Update-Prüfungen (die haben ihre eigenen Schalter), und WebDAV-Kopien der Sicherung warten. Die **Wer antwortet ✨**-Optionen darunter sind in jeder aGolden-App gleich und starten bei **Aus**; diese App hat keinen ✨-Button, fragt also nie eine KI etwas.
+- **Sicherung (Windows und Linux, optional, aus):** das Speichern-Symbol neben Einstellungen. Eine Kopie der App-Einstellungen, mit deinen Timern, Voreinstellungen und dem Protokoll (deine Schlüssel nur in einer mit Passwort gesperrten Kopie), geht an die Orte, die du wählst: **ein Ordner** (OneDrive-, Google Drive- oder Dropbox-Ordner funktionieren auch), **ein USB-Stick** (kopiert, wenn er eingesteckt ist) oder **WebDAV / Nextcloud** (nur wenn Internet an ist), jede Änderung, einmal am Tag oder nur, wenn du drückst. **Mit Passwort sperren** verschlüsselt die Kopie (AES-256-GCM, Schlüssel aus deinem Passwort mit scrypt); **Vergleichen** zeigt, was eine Kopie ändern würde, und **Zurückbringen** stellt sie wieder her (nur die eigenen Einstellungen der App, nach einer Kopie des aktuellen Zustands).
+- **Protokolle (Windows und Linux):** die App führt eine kurze Liste ihrer eigenen Fehler nur auf diesem Computer (`Settings\logs\errors.txt`, höchstens 512 KB, eine ältere Datei aufbewahrt; Zurücksetzen leert sie). Nichts wird gesendet. **Meine Protokolle exportieren** speichert eine Kopie, aus der zuerst persönliche Details entfernt wurden (dein Benutzername, der Name dieses Computers, dein Home-Ordner, E-Mail- und Internetadressen, Schlüssel) und zeigt sie an, bevor du sie speicherst.
+- **Der Münzton:** "Coin Flip" von EricsSoundschmiede auf [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/), CC0 (Public Domain); siehe [SOUND-LICENSE.txt](SOUND-LICENSE.txt). In die App integriert.
 
-## Herunterladen und ausführen
+**Alles startet aus.** Jeder Schalter in Einstellungen ist beim ersten Öffnen aus, und die App geht nicht online, bis du etwas drückst. **Internet** (Einstellungen → AI/Internet) startet aus, **Wer antwortet ✨** startet auf **Aus**, **Backup** ist aus, keine Tastenkürzel ist gesetzt, und die Protokolle werden nur auf diesem Computer gespeichert. Das Thema folgt der Hell-/Dunkel-Einstellung deines Geräts, bis du eines wählst.
+
+## Herunterladen und starten
 
 ### Windows 10 / 11 (64-bit)
-1. Laden Sie **`aGoldenTimer.exe`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) herunter.
-2. Führen Sie sie aus. Es muss nichts installiert werden.
-3. Die Datei ist nicht code-signiert (das kostet jedes Jahr Geld), daher kann Windows möglicherweise *"Windows hat Ihren PC geschützt"* anzeigen: Klicken Sie auf **Weitere Informationen → Trotzdem ausführen**. Um sicherzustellen, dass die Datei tatsächlich aus diesem Code erstellt wurde, sehen Sie [die Überprüfung selbst](#checking-it-yourself).
+1. Lade **`aGoldenTimer.exe`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) herunter.
+2. Führe es aus. Es muss nichts installiert werden.
+3. Die Datei ist nicht code-signiert (das kostet jedes Jahr Geld), daher kann Windows die Meldung anzeigen: *„Windows hat deinen PC geschützt“*: Klicke auf **Weitere Informationen → Trotzdem ausführen**. Um sicherzustellen, dass die Datei wirklich aus diesem Code erstellt wurde, siehe [Selbst prüfen](#checking-it-yourself).
 
-### Linux (64-bit)
-1. Lade **`aGoldenTimer.AppImage`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) herunter.
-2. Mache es ausführbar: Rechtsklick → Eigenschaften → *Datei als Programm ausführbar erlauben*, oder `chmod +x aGoldenTimer.AppImage`.
-3. Öffne es. Es muss nichts installiert werden, keine Administratorrechte erforderlich. Wenn es sich nicht öffnet, starte es über ein Terminal, um die Ursache zu sehen; einige Systeme benötigen FUSE 2 für AppImages (Ubuntu 24.04 oder neuer: `sudo apt install libfuse2t64`).
+### Linux (64-Bit)
+1. Laden Sie **`aGoldenTimer.AppImage`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) herunter.
+2. Machen Sie es ausführbar: Rechtsklick → Eigenschaften → *Datei als Programm ausführen erlauben*, oder `chmod +x aGoldenTimer.AppImage`.
+3. Öffnen Sie es. Keine Installation erforderlich, keine Administratorrechte. Wenn es sich nicht öffnet, starten Sie es aus einem Terminal, um den Grund zu sehen; einige Systeme benötigen FUSE 2 für AppImages (Ubuntu 24.04 oder neuer: `sudo apt install libfuse2t64`).
 
-### Android 7 oder neuer
-1. Lade **`aGoldenTimer.apk`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) auf dein Handy herunter.
-2. Öffne sie und erlaube deinem Browser, Apps zu installieren, wenn Android dich dazu auffordert.
-3. Installiere. Updates erfolgen nur von diesem Repository.
+### Android 7 or newer
+1. Lade **`aGoldenTimer.apk`** von der [latest release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) auf dein Telefon herunter.
+2. Öffne es und erlaube deinem Browser, Apps zu installieren, wenn Android danach fragt.
+3. Installiere. Updates kommen nur aus diesem Repo.
 
-Oder installiere es über [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), das alle aGolden Apps installiert und aktualisiert.
+Oder installiere es von [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), das jede aGolden-App installiert und aktualisiert.
 
-Die .exe und die AppImage laufen von jedem Ordner aus, in den du sie legst, und du kannst sie jederzeit verschieben: Die App speichert ihre Daten in
-einem eigenen Ordner (siehe [Wo es die Daten speichert](#where-it-keeps-things)), niemals neben der ausführbaren Datei.
+Die .exe und die AppImage laufen aus jedem Ordner, in den du sie legst, und du kannst sie beliebig verschieben: Was die App speichert, befindet sich in
+ihrem eigenen Ordner (siehe [Where it keeps things](#where-it-keeps-things)), nie daneben.
 
-## Wo es Dinge speichert
+## Wo sie ihre Daten ablegt
 
-- **Windows:** alles, was die App speichert, befindet sich in einem Ordner Ihres Windows-Kontos, `C:\Users\<you>\aGolden\aGoldenTimer`:
-  `Settings` (Ihre Timer, Alarme, Protokoll und Einstellungen), `Files` (was Sie speichern) und, falls die App ein Hilfsprogramm benötigt, `bin` (vor jedem Start anhand seines
-  SHA-256-Werts überprüft; nichts wird aus einem temporären Ordner ausgeführt). Nur Ihr Konto kann darauf zugreifen, sodass jedes Konto
-  auf einem gemeinsam genutzten PC seine eigenen Daten hat.
-- **Linux:** das Gleiche, in `~/aGolden/aGoldenTimer`.
-- **Android:** Timer und Einstellungen bleiben innerhalb der App; gespeicherte Dateien werden nach `Documents/aGoldenApps/aGoldenTimer` verschoben.
-- **Die .exe (oder AppImage) kann in jedem Ordner liegen** und Sie können sie jederzeit verschieben: nichts hängt davon ab, wo sie sich befindet. Sie bewegt sich niemals
-  von selbst.
+- **Windows:** Alles, was die App speichert, befindet sich in einem Ordner Ihres eigenen Windows-Kontos: `C:\Users\<you>\aGolden\aGoldenTimer`:
+  `Settings` (Ihre Timer, Alarme, Protokoll und Einstellungen, Schlüssel und Passwörter, falls Sie welche hinzufügen, verschlüsselt, sowie `logs` mit seinen eigenen Fehlern), `Files` (was Sie speichern), `Backups` (nur, wenn Sie Backup verwenden) und, falls die App ein Hilfsprogramm benötigt, `bin` (wird vor jedem Start anhand seines
+  SHA-256-Werts geprüft; nichts wird aus einem temporären Ordner ausgeführt). Nur Ihr Konto kann ihn öffnen, daher hat jedes Konto
+  auf einem geteilten PC sein eigenes.
+- **Linux:** dasselbe, unter `~/aGolden/aGoldenTimer`.
+- **Android:** Timer und Einstellungen bleiben innerhalb der App; Dateien, die Sie speichern, werden nach `Documents/aGoldenApps/aGoldenTimer` abgelegt.
+- **Die .exe (oder AppImage) kann in jedem beliebigen Ordner liegen** und Sie können sie beliebig verschieben: nichts hängt davon ab, wo sie sich befindet. Sie verschiebt sich nie von selbst. Einstellungen → **Where the app is** → **Move…** erledigt das für Sie: Es kopiert die Datei in einen von Ihnen gewählten Ordner,
+  zeigt *Start with Windows* und Ihre Verknüpfungen (Desktop, Startmenü, Taskleiste) auf die neue Datei, startet von dort und
+  löscht die alte Datei. Ihre Timer, Ihr Protokoll und Ihre Einstellungen bleiben, wo sie sind.
+- **Schlüssel und Passwörter (die WebDAV- und Backup-Passwörter sowie ein KI-Schlüssel, falls Sie einen hinzufügen) werden verschlüsselt gespeichert:** auf Windows mit dem eigenen Schutz von Windows für Ihr Konto (DPAPI), auf Linux im
+  System-Schlüsselbund (ohne Schlüsselbund: nur, während die App läuft, sodass Sie ihn beim nächsten Mal erneut eingeben).
 
 ### Umstieg von einer früheren Version (1.3 oder älter) auf einem Computer
 
-Die ältere Version speicherte ihre Daten an einem anderen Ort. Beim ersten Öffnen dieser Version werden Ihre Timer, das Protokoll und die
-Einstellungen von dort kopiert, und der alte Ordner bleibt genau wie er:
+Die frühere Version speicherte ihre Daten an einem anderen Ort. Beim ersten Öffnen dieser Version kopiert sie Ihre Timer, das Protokoll und die Einstellungen von dort und lässt den alten Ordner unverändert:
 
-- **Windows:** `%APPDATA%\aGoldenTimer.exe` (tippen Sie dies in die Adressleiste des Datei-Explorers ein).
+- **Windows:** `%APPDATA%\aGoldenTimer.exe` (diesen Pfad in die Adressleiste des Datei-Explorers eingeben).
 - **Linux:** `~/.local/share/aGoldenTimer`.
 
-Sobald die neue Version Ihre Timer und das Protokoll anzeigt, wird dieser alte Ordner nicht mehr verwendet und kann gelöscht werden. Der Download ist
-größer als zuvor (die App läuft jetzt im selben Shell wie die anderen aGolden Apps).
+Sobald die neue Version Ihre Timer und das Protokoll anzeigt, wird der alte Ordner nicht mehr verwendet und kann gelöscht werden. Der Download ist größer als zuvor (die App läuft nun in derselben Shell wie die anderen aGolden-Apps).
 
-## Was es auf Ihrem PC berührt
+## Was sie auf deinem PC anfasst
 
 ### Windows
 | | |
 |---|---|
-| **Liest** | Nur seine eigenen Daten und die Sounddateien, die Sie für Alarme auswählen. |
-| **Hinweise von aGoldenHub** | Während die App ausgeführt wird, sucht sie etwa zweimal pro Sekunde nach zwei kleinen Notizdateien in ihrem eigenen `Settings`-Ordner: `quit.txt`, die von [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) vor der Aktualisierung, Deinstallation oder Schließung der App hinterlegt wird, oder von einer zweiten Kopie dieser App, wenn Sie dort **Erzwingen Sie das Schließen** wählen (die geöffnete Kopie schließt sich dann auf normalem Weg), und `raise.txt`, die von aGoldenHub hinterlegt wird, wenn Sie die App dort anklicken, während sie bereits geöffnet ist (sie wird dann in den Vordergrund gebracht). Die App löscht die Notiz und liest nichts daraus; sie löscht auch eine verbleibende Notiz beim Start. Nichts geht online. |
-| **Schreibt** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (Timer, Alarme, Protokoll, Einstellungen) und `Files` daneben (was Sie speichern). Während eine von Ihnen gewählte Aktualisierung installiert: die neue `.exe` neben der alten, die von der Windows-eigenen Eingabeaufforderung an ihrer Stelle ausgetauscht wird (siehe [Pop-ups und Befehlsfenster](#pop-ups-and-command-windows)). |
-| **Änderungen an Windows** | Nur wenn Sie *Mit Windows starten* aktivieren: ein Eintrag in der Startliste Ihres Benutzers (Task-Manager → Autostart-Apps), der entfernt wird, wenn Sie ihn deaktivieren. |
-| **Administratorrechte** | Werden niemals angefordert. |
+| **Reads** | Nur eigene Daten und die Sounddateien, die Sie für Alarme auswählen. Beim Öffnen der Starteinstellung: die `Settings\look.json` der anderen aGolden-Apps (deren Theme, Sprache, aGoldenHub-Leiste und Fensterschalter), um **Einstellungen aus einer anderen aGolden-App übernehmen** anzubieten; nichts anderes von ihnen. |
+| **Notes from aGoldenHub** | Während die App läuft, sucht sie etwa zweimal pro Sekunde nach zwei kleinen Notizdateien in ihrem eigenen `Settings`-Ordner: `quit.txt`, hinterlassen von [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), bevor es die App aktualisiert, deinstalliert oder schließt, oder von einer zweiten Kopie dieser App, wenn Sie deren **Force close** wählen (die offene Kopie beendet sich dann auf normalem Weg), und `raise.txt`, hinterlassen von aGoldenHub, wenn Sie die App dort anklicken, während sie bereits offen ist (sie kommt in den Vordergrund). Die App löscht die Notiz und liest nichts daraus; sie löscht auch eine verbliebene Notiz beim Start. Nichts wird online gesendet. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (Timer, Alarme, Log, Einstellungen, `look.json` mit dem Theme, der Sprache und den Fensterschaltern dieser App, `logs` mit ihren eigenen Fehlern) und `Files` daneben (was Sie speichern). Bei aktiviertem Backup: `Backups` daneben und die von Ihnen gewählten Orte. Während eine von Ihnen gewählte Aktualisierung installiert wird: die neue `.exe` neben der alten, ausgetauscht durch die eigene Eingabeaufforderung von Windows (siehe [Pop-ups and command windows](#pop-ups-and-command-windows)). Bei **Move…**: die .exe im von Ihnen gewählten Ordner (die alte wird dann gelöscht). |
+| **Changes to Windows** | Nur wenn Sie *Start with Windows* aktivieren: ein Eintrag in der Autostartliste Ihres Benutzers (Taskleiste → Startprogramme), entfernt, wenn Sie es deaktivieren. **Move…** zeigt diesen Eintrag und Ihre eigenen Verknüpfungen zur App (Desktop, Startmenü, Taskleiste) auf die verschobene Datei. Von Ihnen festgelegte Tastenkürzel werden während des App-Laufs über den eigenen Hotkey-Dienst von Windows registriert und beim Beenden freigegeben. |
+| **Administrator rights** | Nie angefordert. |
 
 ### Linux
 | | |
 |---|---|
-| **Liest** | Nur seine eigenen Daten und die von Ihnen für Alarme ausgewählten Sounddateien. |
-| **Schreibt** | `~/aGolden/aGoldenTimer/Settings` (Timer, Alarme, Protokoll, Einstellungen) und `Dateien` daneben. Während eines von Ihnen gewählten Updates: die neue `.AppImage` neben der alten, die dann ausgetauscht wird. |
-| **Änderungen an Ihrem System** | Nur wenn Sie *Beim Anmelden starten* aktivieren: eine Datei in `~/.config/autostart`, die beim Deaktivieren entfernt wird. |
-| **Administratorrechte** | Werden niemals angefordert. |
+| **Liest** | Nur eigene Daten und die Sounddateien, die Sie für Alarme auswählen. Beim Öffnen der Starteinstellung: die `Settings/look.json` der anderen aGolden-Apps, um **Einstellungen aus einer anderen aGolden-App übernehmen** anzubieten; nichts anderes von ihnen. |
+| **Schreibt** | `~/aGolden/aGoldenTimer/Settings` (Timer, Alarme, Protokoll, Einstellungen, `look.json`, `logs`) und `Files` daneben. Bei aktivierter Sicherung: `Backups` daneben und die von Ihnen gewählten Orte. Während die von Ihnen gewählte Aktualisierung installiert wird: das neue `.AppImage` neben dem alten, an Ort und Stelle ausgetauscht. Mit **Verschieben…**: das AppImage im von Ihnen gewählten Ordner (das alte wird dann gelöscht). |
+| **Änderungen an Ihrem System** | Nur, wenn Sie *Beim Anmelden starten* aktivieren: eine Datei in `~/.config/autostart`, die entfernt wird, wenn Sie es deaktivieren (**Verschieben…** verweist auf die verschobene Datei). Von Ihnen festgelegte Tastenkürzel werden während der App-Ausführung über den eigenen Hotkey-Dienst des Desktops registriert. |
+| **Administratorrechte** | Nie angefordert. |
 
 ### Android
 | | |
 |---|---|
-| **Liest** | Nur seine eigenen Daten und die von Ihnen ausgewählten Audiodateien. |
-| **Schreibt** | In seinen eigenen privaten Speicher; Dateien, die Sie in `Documents/aGoldenApps/aGoldenTimer` speichern. |
-| **Berechtigungen** | Internet; ein Vordergrunddienst und Benachrichtigungen (laufende Timer und Alarme); genaue Alarme; das Vollbild-Alarmfenster; Anzeige über anderen Apps (schwebende Blase, *Über anderen Apps anzeigen*); Vibration; beim Start ausführen (Ihre Alarme nach einem Neustart wiederherstellen); eigene Updates installieren (Android fragt). |
-| **Root (optional)** | Nur, wenn Sie es zulassen: öffnet die App nach einem Neustart des Telefons oder wenn sie während eines laufenden Timers geschlossen wurde (`am start`). |
+| **Liest** | Nur eigene Daten und die von Ihnen gewählten Sounddateien. |
+| **Schreibt** | In den eigenen privaten Speicher; Dateien, die Sie in `Documents/aGoldenApps/aGoldenTimer` speichern. |
+| **Berechtigungen** | Internet; ein Vordergrunddienst und Benachrichtigungen (laufende Timer und Wecker); exakte Wecker; der Vollbild-Wecker; Anzeige über anderen Apps (schwebende Blase, *Im Vordergrund anzeigen*); Vibration; Start bei Systemstart (bringt Ihre Wecker nach einem Neustart zurück); Installation eigener Updates (Android fragt ab). |
+| **Root (optional)** | Nur wenn Sie es erlauben: öffnet die App nach einem Neustart des Telefons erneut oder wenn sie geschlossen wurde, während ein Timer läuft (`am start`). |
 
-## Was es über das Internet sendet
+## Was über das Internet gesendet wird
 
-**Von selbst:** nichts. Es prüft nur auf Aktualisierungen, wenn Sie *Nach Aktualisierungen suchen* (Windows und Linux) oder herunterziehen (Android) drücken, oder jedes Mal, wenn es geöffnet wird, wenn Sie *Beim Öffnen der App nach Aktualisierungen suchen* aktivieren. Eine Aktualisierung wird nur heruntergeladen, wenn Sie **Jetzt installieren** drücken, oder von selbst, wenn Sie *Aktualisierungen automatisch installieren* (für die Prüfung beim Öffnen) oder *Sofort installieren, wenn ich Nach Aktualisierungen suchen drücke* (für eine von Ihnen gestartete Prüfung) aktivieren.
+**Von selbst:** nichts. Es prüft nur nach Updates, wenn du auf *Nach Updates suchen* drückst (Windows und Linux) oder nach unten ziehst (Android), oder jedes Mal beim Öffnen, wenn du *Beim Öffnen der App nach Updates suchen* aktivierst. Ein Update wird nur heruntergeladen, wenn du auf **Jetzt installieren** drückst, oder von selbst, wenn du *Updates automatisch installieren* (für die Prüfung beim Öffnen) oder *Sofort installieren, wenn ich auf Nach Updates suche drücke* (für eine von dir gestartete Prüfung) aktivierst.
 
-Alles andere geschieht nur, wenn Sie die Funktion verwenden:
+Alles andere passiert nur, wenn du die Funktion nutzt:
 
-- **Aktualisierungsprüfungen:** `github.com`: wohin die Adresse „neueste Version“ dieses Repositories zeigt (also die neueste Version) und der direkte Download-Link der Datei, wenn Sie **Jetzt installieren** drücken. GitHub zählt keines von beidem gegen sein stündliches Limit; wenn es jemals „zu viele“ anzeigt, teilt die App Ihnen die Zeit mit, zu der Sie es erneut versuchen können.
-- **Schriften:** keine. Alfa Slab One, Barlow und JetBrains Mono sind in die App integriert (SIL Open Font License, siehe [FONTS-LICENSE.md](FONTS-LICENSE.md)).
+- **Update-Prüfungen:** Windows und Linux: `github.com`: die Adresse, auf die die „Neueste Version“ dieses Repositories zeigt (das ist die neueste Version), und der direkte Downloadlink der Datei, wenn du auf **Jetzt installieren** drückst. GitHub zählt weder das eine noch das andere gegen sein stündliches Limit; falls es jemals „zu viele“ meldet, teilt dir die App die Zeit mit, zu der du es erneut versuchen kannst. Android: die neueste Version dieses Repositories auf `api.github.com` und der Downloadlink der Datei auf `github.com`, wenn du auf **Jetzt installieren** drückst.
+- **Schriftarten:** keine. Alfa Slab One, Barlow und JetBrains Mono sind in die App eingebaut (SIL Open Font License, siehe [FONTS-LICENSE.md](FONTS-LICENSE.md)).
+- **WebDAV / Nextcloud** (Windows und Linux), nur wenn du Backup mit einem WebDAV-Ort aktiviert und Internet eingeschaltet ist: die Sicherungskopie, an die Adresse, die du eingegeben hast (sie muss mit `https://` beginnen).
+- **Ein KI-Dienst** (Einstellungen → KI/Internet, startet auf Aus). Diese App hat keinen ✨-Button und fragt nie eine KI etwas ab. Wenn du dort trotzdem einen auswählst, fragt die Karte sie nur nach ihrer Liste von Modellen (OpenRouter, Anderer Dienst, Auf diesem PC) und sendet, wenn du auf *Verbindung testen* drückst, einen kurzen Test mit deinem Schlüssel. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Anderer Dienst:** die Adresse, die du eingegeben hast; **Auf diesem PC (Ollama):** `127.0.0.1:11434`, was deinen Computer nie verlässt.
 
-- **Die aGoldenHub-Karte und -Leiste** (Einstellungen → aGoldenHub): Die Karte zeigt eine der anderen öffentlichen aGolden-Apps mit einem Link zu [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Zeige die aGoldenHub-Leiste am unteren Rand der App** (standardmäßig deaktiviert) fügt eine Leiste hinzu, die durch sie verläuft. Beides sind einfache Links: nichts wird geladen oder gesendet, bis Sie auf einen klicken.
+- **Die aGoldenHub-Karte und -Leiste** (Einstellungen → aGoldenHub): Die Karte zeigt eine der anderen öffentlichen aGolden-Apps, mit einem Link zu
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **aGoldenHub-Leiste am unteren Rand der App anzeigen** (anfangs aus) fügt eine Leiste hinzu, die durch sie hindurchgeht. Beide sind
+  normale Links: Es wird nichts geladen oder gesendet, bis du auf einen klickst.
 
-Dies ist die vollständige Liste der Adressen im Code. Es gibt kein Konto, keine Werbung, keine Analyse und keinen Log-Server.
+Das ist die vollständige Liste der Adressen im Code. Es gibt kein Konto, keine Werbung, keine Analysen und keinen Log-Server. Wenn **Internet** aus ist (Einstellungen → KI/Internet, anfangs aus), können nur die Update-Prüfungen online gehen, und nur wie oben beschrieben.
 
 ## Pop-ups und Befehlsfenster
 
-Jede Frage und Nachricht erscheint in einem eigenen Pop-up-Fenster im Look der App. Ein Befehlsfenster wird nur in zwei Fällen angezeigt, und ein Pop-up innerhalb der App informiert Sie vorher darüber, was passiert: während einer Aktualisierung (**Update auf v…**, **Erzwinge Update** oder **Jetzt aktualisieren, wenn ich auf „Nach Updates suchen“ drücke“**: die eigene Eingabeaufforderung von Windows wartet, bis die App geschlossen ist, ersetzt die alte .exe-Datei durch die neue, öffnet die App erneut und schließt sich selbst) und für **App zurücksetzen** / **Deinstallieren** im Gefahrenbereich (es führt den Vorgang aus, sobald die App geschlossen wurde).
+Jede Frage und jede Meldung ist ein eigenes Pop-up der App mit eigenem Erscheinungsbild. Ein Befehlsfenster wird nur in zwei Fällen angezeigt, und ein Pop-up in der App kündigt dies vorher an und erklärt, was es tut: Während eine Installation läuft (**Auf v… aktualisieren**, **Aktualisierung erzwingen** oder **Sofort installieren, wenn ich auf „Nach Updates suchen“ drücke**: Die eigene Eingabeaufforderung von Windows wartet darauf, dass die App geschlossen wird, ersetzt die alte .exe durch die neue Version, öffnet die App erneut und schließt sich selbst) und für **App zurücksetzen** / **Deinstallieren** im Gefahrenbereich (es führt den Vorgang zu Ende, sobald die App geschlossen wurde).
 
-**Erzwungenes Schließen** (angeboten, wenn Sie eine zweite Kopie öffnen, während bereits eine geöffnet ist): Wenn die geöffnete Kopie als Administrator ausgeführt wird und Windows das Schließen verweigert, wird dies in einem Pop-up-Fenster angezeigt und Sie werden zuerst gefragt. Nur nach Bestätigung mit **Ja** startet die App einmalig Windows PowerShell ohne Fenster, um Windows nach Administratorrechten zu fragen (Windows zeigt eine eigene Abfrage an) und schließt diese Kopie; nichts anderes wird ausgeführt. **Nein** lässt alles unverändert.
+**Erzwungenes Beenden** (wird angeboten, wenn eine zweite Kopie geöffnet wird, während bereits eine geöffnet ist): Wenn die geöffnete Kopie als Administrator ausgeführt wird und Windows das Beenden verweigert, erscheint ein Popup, das dies mitteilt und zunächst fragt. Erst nach **Ja** startet die App Windows PowerShell einmalig, ohne Fenster, um Windows um Administratorrechte zu bitten (Windows zeigt seine eigene Abfrage) und diese Kopie zu beenden; es wird nichts anderes ausgeführt. **Nein** lässt alles so, wie es ist.
 
-Die Frage **Beenden…?** (angezeigt, wenn **Vor dem Beenden fragen** aktiviert ist) enthält ein Kontrollkästchen **Nicht erneut fragen**: Wenn Sie dieses aktivieren und auf **Beenden** drücken, wird **Vor dem Beenden fragen** deaktiviert, und die Einstellungen können es wieder aktivieren. Kein anderes Pop-up-Fenster verfügt über ein solches Kontrollkästchen; der Gefahrenbereich und alles, was Dateien verschiebt oder löscht, fragt jedes Mal.
+Die **Beenden …?**-Frage (wird angezeigt, wenn **Vor dem Beenden fragen** aktiviert ist) enthält ein **Nicht mehr fragen**-Kästchen: Wenn dieses angekreuzt und **Beenden** gedrückt wird, wird **Vor dem Beenden fragen** deaktiviert, und Einstellungen aktiviert es wieder. Kein anderes Pop-up enthält ein solches Kästchen; die Gefahrenzone und alles, was Dateien verschiebt oder löscht, fragt jedes Mal.
 
 ## Selbst nachprüfen
 
-- **The code:** alles, was die App ausführt, befindet sich in diesem Repository (`desktop/` für Windows und Linux, `app/` für Android).
-- **Built by GitHub:** jede Version wird von GitHub Actions aus diesem Code ([`.github/workflows/build.yml`](.github/workflows/build.yml)) auf den eigenen Maschinen von GitHub erstellt; nichts wird manuell hochgeladen. Jede Version nennt den Commit und verlinkt zum genauen Build.
-- **Signed attestations:** GitHub signiert einen Nachweis, welche Build-Datei erstellt wurde. Mit der [GitHub CLI](https://cli.github.com):
+- **Der Code:** Alles, was die App ausführt, befindet sich in diesem Repository (`desktop/` für Windows und Linux, `app/` für Android).
+- **Erstellt von GitHub:** Jede Version wird von GitHub Actions aus diesem Code erstellt ([`.github/workflows/build.yml`](.github/workflows/build.yml)), auf den eigenen Maschinen von GitHub; nichts wird manuell hochgeladen. Jede Version benennt den Commit und verlinkt den exakten Build.
+- **Signierte Attestationen:** GitHub signiert einen Nachweis darüber, welcher Build jede Datei erstellt hat. Mit der [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenTimer.exe -R SirGoldenTaco/agoldentimer-public
@@ -158,10 +170,10 @@ Die Frage **Beenden…?** (angezeigt, wenn **Vor dem Beenden fragen** aktiviert 
   gh attestation verify aGoldenTimer.AppImage -R SirGoldenTaco/agoldentimer-public
   ```
 
-- **SHA-256 und VirusTotal:** Jede Version listet den SHA-256-Hash jeder Datei auf und verlinkt zum VirusTotal-Scan (ca. 70 Antiviren-Engines).
+- **SHA-256 und VirusTotal:** Jede Version listet die SHA-256-Prüfsumme jeder Datei und verlinkt deren VirusTotal-Scan (ca. 70 Antivirus-Engines).
 - **Kein Log-Server:** Die App hat keine Adresse, an die Logs oder Berichte gesendet werden.
-- **Der Android-Signierungsschlüssel** gehört ausschließlich den öffentlichen aGolden Editionen; sein Zertifikat nennt keine Person (`CN=aGolden public edition`).
-- **Selbst erstellen:** Forken Sie das Repository und führen Sie den *Build apps*-Workflow aus, oder auf Ihrem PC:
+- **Der Android-Signierungsschlüssel** gehört ausschließlich zu den öffentlichen Editionen von aGolden; sein Zertifikat nennt keine Person (`CN=aGolden public edition`).
+- **Selbst bauen:** Fork das Repository und führe den *Build apps*-Workflow aus, oder auf deinem PC:
 
   Windows (Node.js 22):
 
@@ -172,7 +184,7 @@ Die Frage **Beenden…?** (angezeigt, wenn **Vor dem Beenden fragen** aktiviert 
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -181,51 +193,45 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Entfernen
 
-> ⚠️ **Setze die App zurück** und **Deinstallieren** lassen sich nicht rückgängig machen: Sie löschen Ihre Timer, Alarme, deren Protokoll und deren Einstellungen. **Von Ihnen gespeicherte Dateien bleiben** erhalten, es sei denn, Sie aktivieren das Kontrollkästchen unten.
+> ⚠️ **App zurücksetzen** und **Deinstallieren** sind nicht rückgängig zu machen: Sie löschen Ihre Timer, Alarme, deren Protokoll und deren Einstellungen, einschließlich der Schlüssel und des Fehlerprotokolls. **Von Ihnen gespeicherte Dateien bleiben erhalten**, es sei denn, Sie aktivieren das Kästchen unten. Auch die Kopien von Backup (`Backups` und die von Ihnen gewählten Speicherorte) bleiben erhalten: Löschen Sie diese selbst, wenn Sie sie entfernen möchten.
 
-**In der App:** Einstellungen → **Gefahrenzone** (dunkelrot, zusammengeklappt, bis Sie sie öffnen). Drücken Sie dreimal auf eine Schaltfläche, dann fragt die App noch einmal nach und zeigt genau, was gelöscht und was erhalten bleibt; nichts passiert, bis Sie Ja sagen.
+**Über die App:** Einstellungen → **Gefahrenzone** (dunkelrot, eingeklappt, bis Sie sie öffnen). Drücken Sie eine Schaltfläche 3-mal, dann fragt die App ein letztes Mal nach und zeigt genau an, was gelöscht und was behalten wird; es passiert nichts, es sei denn, Sie bestätigen mit Ja.
 
-- **Setze die App zurück** leert ihren `Settings`-Ordner und öffnet ihn erneut.
-- **Deinstallieren** entfernt ihre `Settings`- und `bin`-Ordner, ihre Verknüpfungen und beim Start mit Windows (Linux: bei der Anmeldung), dann wird Ihnen
-  angezeigt, wo sich die .exe befindet (sie wird ebenfalls gelöscht, wenn sie sich im Ordner der App befindet; andernfalls löschen Sie sie selbst).
-  **Von Ihnen gespeicherte Dateien bleiben** erhalten, es sei denn, Sie aktivieren **Auch meine gespeicherten Dateien löschen (N Dateien, X MB)** (standardmäßig deaktiviert). Ein Ordner, den Sie selbst ausgewählt haben, bleibt immer erhalten. Der Ordner der App wird nur gelöscht, wenn sich nichts mehr darin befindet.
+- **App zurücksetzen** leert den `Settings`-Ordner und öffnet ihn erneut.
+- **Deinstallieren** entfernt `Settings` und `bin`, die Verknüpfungen und den Autostart mit Windows (Linux: bei der Anmeldung). Anschließend teilt die App Ihnen mit, wo sich die .exe befindet (sie wird nur gelöscht, wenn sie sich im App-Ordner befindet; andernfalls löschen Sie sie selbst). **Von Ihnen gespeicherte Dateien bleiben erhalten**, es sei denn, Sie aktivieren **Auch meine gespeicherten Dateien löschen (N Dateien, X MB)** (standardmäßig deaktiviert). Ein von Ihnen selbst gewählter Ordner bleibt immer erhalten, ebenso wie `Backups`, wenn er Kopien enthält (das Pop-up listet dies unter *Diese bleiben erhalten* auf). Der App-Ordner wird nur gelöscht, wenn nichts mehr darin enthalten ist.
 
 **Manuell:**
 
-**Windows:** Schließen Sie sie (auch aus dem Infobereich) und löschen Sie `aGoldenTimer.exe` dort, wo Sie sie abgelegt haben, dann `C:\Users\<you>\aGolden\aGoldenTimer`
-(ihr `Files`-Ordner enthält, was Sie gespeichert haben: behalten Sie ihn, wenn Sie ihn möchten). Wenn Sie *Start mit Windows* aktiviert haben, deaktivieren Sie es zuerst. Der Ordner der früheren Version `%APPDATA%\aGoldenTimer.exe` kann ebenfalls gelöscht werden, falls er noch vorhanden ist.
+**Windows:** Schließen Sie die App (auch aus dem Systembereich) und löschen Sie `aGoldenTimer.exe` an dem Ort, an dem Sie sie abgelegt haben, dann `C:\Users\<you>\aGolden\aGoldenTimer` (der `Files`-Ordner enthält Ihre gespeicherten Dateien und `Backups` die Kopien von Backup: Bewahren Sie diese auf, wenn Sie sie behalten möchten). Wenn Sie *Mit Windows starten* aktiviert haben, deaktivieren Sie dies zuerst. Der Ordner `%APPDATA%\aGoldenTimer.exe` der früheren Version kann ebenfalls gelöscht werden, falls er noch vorhanden ist.
 
-**Linux:** Schließen Sie sie (auch aus dem Infobereich) und löschen Sie `aGoldenTimer.AppImage`, dann `~/aGolden/aGoldenTimer` (und der Ordner der früheren Version `~/.local/share/aGoldenTimer`, falls er noch vorhanden ist). Wenn Sie *Start bei der Anmeldung* aktiviert haben,
-deaktivieren Sie es zuerst (oder löschen Sie seine Datei in `~/.config/autostart`).
+**Linux:** Schließen Sie die App (auch aus dem Systembereich) und löschen Sie `aGoldenTimer.AppImage`, dann `~/aGolden/aGoldenTimer` (und den Ordner `~/.local/share/aGoldenTimer` der früheren Version, falls er noch vorhanden ist). Wenn Sie *Beim Anmelden starten* aktiviert haben, deaktivieren Sie dies zuerst (oder löschen Sie die entsprechende Datei in `~/.config/autostart`).
 
-**Android:** Einstellungen → Gefahrenzone → **Deinstallieren** (mit demselben Kontrollkästchen: wenn aktiviert, werden Ihre gespeicherten Dateien in
-`Documents/aGoldenApps/aGoldenTimer` sofort gelöscht, auch wenn Sie dann die Deinstallation durch Android abbrechen), oder deinstallieren Sie sie
-wie jede andere App (langes Drücken auf das Symbol → Deinstallieren): ihre Einstellungen und Schlüssel gehen dabei verloren; Dateien, die Sie in
-`Documents/aGoldenApps/aGoldenTimer` gespeichert haben, bleiben erhalten.
+**Android:** Einstellungen → Gefahrenzone → **Deinstallieren** (mit demselben Kästchen: Wenn aktiviert, werden Ihre gespeicherten Dateien in `Documents/aGoldenApps/aGoldenTimer` sofort gelöscht, auch wenn Sie die eigene Deinstallation von Android anschließend abbrechen), oder deinstallieren Sie die App wie jede andere (lange auf das Symbol drücken → Deinstallieren): Ihre Einstellungen und Schlüssel werden damit entfernt; Dateien, die Sie in `Documents/aGoldenApps/aGoldenTimer` gespeichert haben, bleiben erhalten.
 
-## Notes
+## Hinweise
 
 - Windows 10 / 11 (64-Bit), Linux (64-Bit) und Android 7 oder neuer.
-- Alarme klingeln, wenn die App auf Android geschlossen ist; unter Windows und Linux muss die App ausgeführt werden (im Infobereich genügt).
-- Ein Hobbyprojekt, wie es ist, ohne Garantie.
-- Einen Fehler gefunden? [Open an issue](../../issues/new/choose) (halten Sie persönliche Daten davon fern). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md).
+- Alarme klingeln auf Android, wenn die App geschlossen ist; auf Windows und Linux muss die App laufen (im Tray reicht es aus).
+- Backup, Logs, **Wo die App ist**, das kleine Fenster, der Taskleisten-Timer und die Tastenkürzel sind nur auf Windows und Linux verfügbar.
+- Ein Hobbyprojekt, bereitgestellt wie es ist, ohne Gewähr.
+- Einen Fehler gefunden? [Ein Issue eröffnen](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md).
 
 ## Was sich geändert hat
 
-Sieh dir [CHANGELOG.md](CHANGELOG.md) an. Jede Version listet auch die geänderten Dateien seit der vorherigen Version auf, mit einem Link zum zeilenweisen Vergleich.
+Siehe [CHANGELOG.md](CHANGELOG.md). Jede Version führt außerdem die seit der vorherigen Version geänderten Dateien auf, mit einem Link zum zeilenweisen Vergleich.
 
-## Licence
+## Lizenz
 
 [MIT](LICENSE).
 
-## About
+## Über die App
 
-Timer, Alarme, ein zufälliger Timer, Münzwürfe und Würfel, für Windows, Linux und Android. Alles bleibt auf deinem Gerät. Kein Konto, keine Nachverfolgung. ⏰🛡️
+Timer, eine Stoppuhr, Wecker, ein Zufallstimer, Münzwürfe, Würfel und Listen zum Auswählen, für Windows, Linux und Android. Alles bleibt auf Ihrem Gerät. Kein Konto, keine Verfolgung.

@@ -157,9 +157,13 @@ public class BubbleService extends Service {
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         if (!moved) {
-                            // tap = stop the timer shown; press and hold = open the app
-                            if (e.getEventTime() - e.getDownTime() >= ViewConfiguration.getLongPressTimeout()) openApp();
-                            else stopShownTimer();
+                            // (12-17) a tap opens the app: a stray tap must not stop a countdown. Press and hold = stop
+                            // the timer shown (the deliberate action); a ringing timer is also silenced by a plain tap
+                            boolean hold = e.getAction() == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() >= ViewConfiguration.getLongPressTimeout();
+                            if (hold || (e.getAction() == MotionEvent.ACTION_UP && ringingNow())) {
+                                if (hold) v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                                stopShownTimer();
+                            } else if (e.getAction() == MotionEvent.ACTION_UP) openApp();
                             return true;
                         }
                         boolean close = nearClose();
@@ -206,7 +210,7 @@ public class BubbleService extends Service {
                 : new Notification.Builder(this);
         Notification n = b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle("Floating timer is on")
-                .setContentText("Tap the bubble to stop the timer. Press and hold it to open aGoldenTimer.")
+                .setContentText("Tap the bubble to open aGoldenTimer. Press and hold it to stop the timer.")
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .build();
@@ -330,6 +334,11 @@ public class BubbleService extends Service {
 
     private void safeUpdate(View v, WindowManager.LayoutParams p) {
         try { wm.updateViewLayout(v, p); } catch (Exception ignored) { }
+    }
+
+    private static boolean ringingNow() {
+        String st = MainActivity.timerState;
+        return "ringing".equals(st) || ("running".equals(st) && MainActivity.timerEnd - System.currentTimeMillis() <= 0);
     }
 
     private void stopShownTimer() {

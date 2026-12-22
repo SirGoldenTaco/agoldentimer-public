@@ -1,20 +1,21 @@
-<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
+<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenTimer
 
-Timers, alarmen, een willekeurige timer, muntworpen en dobbelstenen, op Windows, Linux en Android. Alles blijft op je apparaat.
+Timers, een stopwatch, alarmen, een willekeurige timer, muntwerpen, dobbelstenen en lijsten om uit te kiezen, op Windows, Linux en Android. Alles blijft op je apparaat.
 
-Gratis en open source. De downloads worden gebouwd van de code in deze repository door GitHub, en je kunt dat zelf controleren (zie [Controleer het zelf](#checking-it-yourself)).
+Gratis en open source. De downloads worden gebouwd vanuit de code in deze repository door GitHub, en je kunt dat zelf controleren (zie [Zelf controleren](#checking-it-yourself)).
 
-## Languages
+## Talen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 talen: Engels, Frans, Spaans, Duits, Portugees (Brazilië), Italiaans, Nederlands, Pools, Russisch,
-Oekraïens, Turks, Japans, Koreaans, Vereenvoudigd Chinees en Traditioneel Chinees. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en daarna gecontroleerd: enkele regels kunnen in het Engels blijven staan of wat stijf klinken. Correcties zijn welkom (open een issue).
+15 talen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens
+gecontroleerd: enkele regels kunnen in het Engels blijven of wat stug klinken. Correcties zijn welkom (open een issue).
 
-De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat u kunt inklappen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`app/src/main/assets/lang/`): er wordt niets online vertaald en niets gedownload.
+De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt inklappen, met een zoekvak, waarbij elke taal in de eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`app/src/main/assets/lang/`): er wordt niets online vertaald en er wordt niets gedownload.
 
 ## Speciale dank
 
@@ -26,131 +27,143 @@ De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het E
 ## Voorbeeld
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Coin, dice and random timer"></a><br><b>Coin, dice and random timer</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Timers and log"></a><br><b>Timers en logboek</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Instellingen (elke optie)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>Op Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Munt, dobbelstenen en willekeurige timer"></a><br><b>Munt, dobbelstenen en willekeurige timer</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Timers en log"></a><br><b>Timers en log</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Instellingen (elke optie)"></a><br><b>Instellingen (elke optie)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="Op Android (AMOLED)"></a><br><b>Op Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>De screenshots zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android* label naast de naam geeft de preview-modus aan waarin ze zijn gemaakt).</sub>
+<sub>De schermafbeeldingen zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android*-label naast de naam is de voorschouwmodus waarin ze zijn gemaakt).</sub>
 
 ## Eerste start
 
-De eerste keer dat je het opent (en één keer na een update), doorloopt een korte **Start setup** elke instelling, één scherm per keer. Er verandert niets tenzij je het verandert; **Sla de start setup over** laat alles zoals het is, en Instellingen → Start setup → **Voer de start setup opnieuw uit** toont het opnieuw. **Vraag voor het afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst om bevestiging vragen.
+De eerste keer dat je het opent (en een keer na een update), gaat een korte **Start setup** door alle instellingen: een pad van stappen waar je doorheen kunt springen, met de instellingen van elke stap als grote kaarten met wat je hebt gewijzigd en **Ongedaan maken**, Terug en Volgende altijd zichtbaar. Er verandert niets tenzij jij het wijzigt; **Start setup overslaan** laat alles zoals het is, en Instellingen → Start setup → **Start setup opnieuw uitvoeren** toont het opnieuw. **Vragen bij afsluiten** (Instellingen, uit) zorgt ervoor dat het kruisje en Afsluiten eerst vragen.
+
+Op Windows en Linux, wanneer een andere aGolden-app op deze computer zijn keuzes heeft opgeslagen, biedt de start setup **Instellingen overnemen van een andere aGolden-app** (uit) aan: deze neemt het thema, de taal, de aGoldenHub-balk en de vensterschakelaars van die app over. Er worden alleen de kleine `look.json`-bestanden van die apps gelezen, en er verlaat niets de computer.
 
 ## Wat het doet
 
-- **Coin flip and dice:** d3 to d20: roep kop of munt op, *Best of 3*, een ingebouwd muntgeluid of je eigen, statistieken en de laatste 10 flips en worpen.
-- **Random timer:** gaat af ergens tussen een kortste en een langste tijd (snelle bereiken: 5–20 s, 30 s–3 min, 1–10 min, 10–30 min). Optioneel: houd de tijd geheim, herhaal automatisch, start het wanneer je een flip of worp wint.
-- **Timers:** meerdere tegelijk, presets (pauzes, lunch, willekeurig, aangepast), categorieën en notities; *Opslaan als preset* voor je eigen.
-- **Alarmen:** op tijd en weekdag; ze gaan af, zelfs als de app gesloten is.
-- **Timer log:** alles wat je getimed, gegroepeerd per dag, met zoeken, categorieën, een archief, *Kopieer als CSV* en een *tijd per categorie* grafiek.
-- **When time's up:** laat het scherm knipperen, pop-up bovenop, trillen-only, je eigen alarmgeluiden (in volgorde of willekeurig), alarmvolume.
-- **While a timer runs:** houd het scherm aan, tray-opties (Windows en Linux); open de app opnieuw als deze gesloten is, een zwevende bubble en een startschermwidget (Android only: op een pc worden die schakelaars niet weergegeven).
-- **Keyboard:** **Space** flipt of rolt, **Enter** start / stopt de timer.
-- **Updates:** *Controleer op updates* (Windows) of omlaag trekken (Android). Wanneer er een gevonden wordt: **Nu installeren** of **Later**; er wordt niets gedownload zonder een klik. *Controleer op updates wanneer de app opent* en *Installeer updates automatisch* zijn optioneel (uit): met beide aan wordt een update die gevonden wordt wanneer de app opent geïnstalleerd zonder een druk op de knop. *Installeer direct wanneer ik op Controleer op updates druk* (Instellingen → Updates, uit) installeert een versie die een controle die je gestart hebt vindt.
-- **Start with Windows** (Linux: *Start wanneer ik inlog*, optioneel, uit): opent verborgen wanneer je inlogt.
-- **Your look:** Licht, Donker en AMOLED thema's, tekstgrootte.
-- **The coin sound:** "Coin Flip" by EricsSoundschmiede on [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/), CC0 (public domain); zie [SOUND-LICENSE.txt](SOUND-LICENSE.txt). Ingebouwd in de app.
+- **Muntworp, dobbelen en lijsten:** d3 tot d20, meerdere dobbelstenen tegelijk en een getal om op te tellen of af te trekken; roep kop of munt, *Best of 3, 5 or 7*, je eigen woorden voor de twee kanten van de munt (Instellingen → Munt), een ingebouwde muntsound of je eigen. **Lijst**: je eigen lijsten om er eentje uit te kiezen, met *Kies dezelfde keuze niet twee keer* (tot de lijst op is) en *Zet alles terug*. Statistieken (met je gewonnen roepen en je keuzes) en de laatste 10 worpen en rollen.
+- **Willekeurige timer:** gaat af ergens tussen een kortste en een langste tijd (snelle bereiken: 5–20 s, 30 s–3 min, 1–10 min, 10–30 min). Optioneel: houd de tijd geheim, herhaal automatisch, start hem als je een worp of rol wint.
+- **Timers:** meerdere tegelijk, presets (pauzes, lunch, willekeurig, aangepast), categorieën en notities; *Opslaan als preset* voor je eigen, elk met zijn eigen alarmsound als je wilt. Soorten: een duur, een willekeurige duur binnen een bereik, **Tot een tijd** (ringt op een tijdstip van de dag), **Stopwatch** (telt op; *Lap* noteert de tijd tot nu toe, en de lappen gaan in de notitie van het logboek) en **Volgorde** (stappen, één per regel, minuten dan een naam, zo vaak op rij als je wilt). **Wanneer het eindigt:** alleen ringen, ringen en opnieuw starten, of ringen en dan een van je presets starten.
+- **⛶ Volledig scherm:** een lopende timer of de willekeurige timer neemt het hele scherm in (Esc verlaat).
+- **Alarmen:** op tijd en dag van de week; ze ringen zelfs wanneer de app gesloten is (Android). Het volgende alarm wordt onder Alarmen getoond.
+- **Timer logboek:** alles wat je getimed hebt, gegroepeerd per dag, met zoekfunctie, categorieën, een archief, *Kopiëren als CSV*, een *tijd per categorie*-grafiek, *Tijd per dag* (7 dagen, 30 dagen of maandweergave) en een **dagdoel** in minuten voor elke categorie (leeg: geen).
+- **Als de tijd om is:** grote flipkaarten op 00:00 die rood gloeien, met **Nog 5 min uitstellen** en **Opnieuw starten** (Space of Esc sluit, S stelt uit). Flits het scherm, toon bovenaan, alleen vibreren, je eigen alarmsounds (in volgorde of willekeurig), alarmvolume.
+- **Tijdens het lopen van een timer:** houd het scherm wakker. Windows en Linux: systeemvakopties, **▣ Klein venster** (één timer in een klein venster dat boven je andere vensters blijft, ook een spel in een venster zonder rand) en *Toon de dichtstbijzijnde timer op het taakbalkpictogram, in de venstertitel en in het systeemvak* (uit). Android: heropen de app als deze gesloten is, een zwevende bubble (een tik opent de app, ingedrukt houden stopt de timer die deze toont) en een widgetscherm op het startscherm (op een PC worden die schakelaars niet getoond).
+- **Toetsenbord:** **Space** worpt of rolt, **Enter** start / stopt de timer. Windows en Linux: **Sneltoetsen** (Instellingen) die overal werken, zelfs terwijl een spel voorop staat: *Werp, rol of kies*, *Start mijn laatste preset* en *Pauzeer of hervat alles*. Er is niets ingesteld totdat je er een instelt. Ze worden doorgegeven aan de eigen hotkey-service van het systeem: de app wordt alleen geïnformeerd wanneer precies die combinatie wordt ingedrukt, en geen andere toets wordt bewaakt.
+- **Updates:** *Controleer op updates* (Windows en Linux) of omlaag vegen (Android); een scherm toont elke stap, met wat er nu gebeurt bovenaan. Wanneer er een wordt gevonden: **Nu installeren** of **Later**; er wordt niets gedownload zonder een klik. Een update wacht terwijl een aftelling loopt of een alarm ringt (installeren herstart de app), en een download die wordt afgebroken, geen programma is, of niet past op een vol disk wordt geweigerd en zegt waarom. *Controleer op updates bij het openen van de app* en *Updates automatisch installeren* zijn optioneel (uit): met beide aan, wordt een update die wordt gevonden wanneer de app opent geïnstalleerd zonder een druk. *Direct installeren wanneer ik op Controleer op updates druk* (Instellingen → Updates, uit) installeert een versie die een controle die je start vindt.
+- **Starten met Windows** (Linux: *Start wanneer ik inlog*, optioneel, uit): opent verborgen wanneer je inlogt.
+- **Je uiterlijk:** hetzelfde als de andere aGolden apps. Lichte, Donkere en AMOLED-thema's, tekstgrootte (de echte zoom van het venster: met grote tekst legt de app zichzelf uit als een kleiner venster, en de bovenste rij blijft één rij). Op een computer zit elke tab in kolommen zo hoog als het venster; op een telefoon of tablet zijn de tabs een balk langs de onderkant met pictogrammen, en wordt elke tab in volledige grootte getoond en gescrollt. Veeg naar links of rechts om van tab te wisselen op een touchscherm. In het systeemvak of geminimaliseerd rust het alleen-tekenen werk (timers en alarmen houden vol tempo).
+- **Instellingen:** in een breed venster is elke groep een kaart, in 2 of 3 kolommen, met één zoekbalk bovenaan (vindt ook nabije matches), en Updates en het Gevaarzone-gedeelte over de onderkant. **Waar de app staat** (Windows en Linux) toont de .exe (AppImage) met **Toon** en **Verplaatsen…** (Starten met Windows en je sneltoetsen volgen het).
+- **Instellingen → AI/Internet:** eerst in Instellingen. **Internet** staat uit: terwijl het uit is, gaat niets in de app online behalve updatecontroles (die hebben hun eigen schakelaars), en WebDAV-kopieën van Backup wachten. De **Wie antwoordt ✨**-opties eronder zijn hetzelfde in elke aGolden app en starten op **Uit**; deze app heeft geen ✨-knop, dus het vraagt nooit iets aan een AI.
+- **Backup (Windows en Linux, optioneel, uit):** het bewaarpictogram naast Instellingen. Een kopie van de instellingen van de app, met je timers, presets en logboek (je sleutels alleen in een met een wachtwoord vergrendelde kopie), gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan is), elke wijziging, een keer per dag of alleen wanneer je drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel uit je wachtwoord met scrypt); **Vergelijken** toont wat een kopie zou wijzigen en **Terughalen** herstelt het (alleen de eigen instellingen van de app, na een kopie van hoe het nu is).
+- **Logboeken (Windows en Linux):** de app houdt een korte lijst van zijn eigen fouten bij op deze computer alleen (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand bewaard; Reset leegt het). Er wordt niets verzonden. **Mijn logboeken exporteren** bewaart een kopie met eerst persoonlijke details eruit gehaald (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je hem bewaart.
+- **De muntsound:** "Coin Flip" door EricsSoundschmiede op [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/), CC0 (publiek domein); zie [SOUND-LICENSE.txt](SOUND-LICENSE.txt). Ingebouwd in de app.
 
-**Everything starts off.** Elke schakelaar in Instellingen staat de eerste keer dat je het opent uit, en de app gaat niet online totdat je op iets drukt. Het thema volgt de licht / donker instelling van je apparaat totdat je er een kiest.
+**Alles begint uitgeschakeld.** Elke schakelaar in Instellingen staat de eerste keer dat je de app opent op uit, en de app gaat niet online totdat je iets indrukt. **Internet** (Instellingen → AI/Internet) begint uitgeschakeld, **Wie antwoordt ✨** begint op **Uit**, **Backup** staat uit, er is geen sneltoets ingesteld en logboeken worden alleen op deze computer bewaard. Het thema volgt de lichte/donkere instelling van je apparaat totdat je er zelf een kiest.
 
-## Downloaden en uitvoeren
+## Downloaden en starten
 
 ### Windows 10 / 11 (64-bit)
 1. Download **`aGoldenTimer.exe`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest).
 2. Voer het uit. Er hoeft niets geïnstalleerd te worden.
-3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan zeggen *"Windows heeft je PC beschermd"*: klik **Meer informatie → Desondanks uitvoeren**. Om er zeker van te zijn dat het bestand echt van deze code is gebouwd, bekijk [Het zelf controleren](#checking-it-yourself).
+3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan *"Windows heeft je pc beschermd"* tonen: klik op **Meer info → Alsnog uitvoeren**. Om zeker te zijn dat het bestand echt is gebouwd uit deze code, zie [Zelf controleren](#checking-it-yourself).
 
 ### Linux (64-bit)
-1. Download **`aGoldenTimer.AppImage`** van de [nieuwste versie](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest).
-2. Maak het uitvoerbaar: rechtsklik → Eigenschappen → *Sta toe dat het bestand als programma wordt uitgevoerd*, of `chmod +x aGoldenTimer.AppImage`.
-3. Open het. Er hoeft niets te worden geïnstalleerd, geen beheerdersrechten nodig. Als het niet opent, start het dan vanaf een terminal om te zien waarom; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
+1. Download **`aGoldenTimer.AppImage`** van de [laatste release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest).
+2. Maak het uitvoerbaar: rechtermuisknop → Eigenschappen → *Bestand als programma uitvoeren*, of `chmod +x aGoldenTimer.AppImage`.
+3. Open het. Niets te installeren, geen beheerdersrechten nodig. Als het niet opent, start het dan vanuit een terminal om de reden te zien; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
 
-### Android 7 of nieuwer
-1. Download **`aGoldenTimer.apk`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) op je telefoon.
-2. Open het en sta je browser toe apps te installeren wanneer Android dit vraagt.
-3. Installeer. Updates komen enkel van deze repo.
+### Android 7 or newer
+1. Download **`aGoldenTimer.apk`** from de [nieuwste release](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) op je telefoon.
+2. Open het en geef je browser toestemming om apps te installeren wanneer Android dit vraagt.
+3. Installeer. Updates komen uitsluitend vanuit deze repo.
 
-Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), dat elke aGolden app installeert en bijwerkt.
+Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), die elke aGolden-app installeert en bijwerkt.
 
-De .exe en de AppImage draaien vanaf elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
-zijn eigen map (zie [Where it keeps things](#where-it-keeps-things)), nooit ernaast.
+De .exe en de AppImage draaien vanuit elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
+zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit ernaast.
 
-## Waar het dingen bewaart
+## Waar het zijn gegevens bewaart
 
 - **Windows:** alles wat de app bewaart, staat in één map van je eigen Windows-account, `C:\Users\<you>\aGolden\aGoldenTimer`:
-  `Settings` (je timers, alarmen, logboek en instellingen), `Files` (wat je opslaat) en, als de app een helperprogramma nodig heeft, `bin` (gecontroleerd aan de hand van de
+  `Settings` (je timers, alarmen, log en instellingen, sleutels en wachtwoorden als je er welke toevoegt, versleuteld, en `logs` met de eigen fouten), `Files` (wat je opslaat), `Backups` (alleen als je Backup gebruikt) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd op de
   SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
-  op een gedeelde pc heeft zijn eigen.
+  op een gedeelde PC heeft het zijne.
 - **Linux:** hetzelfde, in `~/aGolden/aGoldenTimer`.
-- **Android:** timers en instellingen blijven binnen de app; bestanden die je opslaat, gaan naar `Documents/aGoldenApps/aGoldenTimer`.
-- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: er hangt niets af van waar hij staat. Hij verplaatst zich nooit
-  vanzelf.
+- **Android:** timers en instellingen blijven binnen de app; bestanden die je opslaat gaan naar `Documents/aGoldenApps/aGoldenTimer`.
+- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: niets hangt af van waar hij staat. Hij verplaatst
+  zich nooit zelf. Instellingen → **Waar de app staat** → **Verplaatsen…** doet het voor je: hij kopieert het bestand naar een map die je kiest,
+  wijst *Start met Windows* en je snelkoppelingen (Bureaublad, Startmenu, taakbalk) naar het nieuwe bestand, start vanaf daar en
+  verwijdert het oude bestand. Je timers, log en instellingen blijven waar ze zijn.
+- **Sleutels en wachtwoorden (de WebDAV- en Backup-wachtwoorden, en een AI-sleutel als je er een toevoegt) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de
+  systeemkeyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in).
 
 ### Overstappen van een eerdere versie (1.3 of ouder) op een computer
 
-De eerdere versie bewaarde haar gegevens ergens anders. De eerste keer dat deze versie opent, kopieert ze je timers, je logboek en
-je instellingen daarvandaan en laat ze de oude map precies zoals die is:
+De eerdere versie bewaarde zijn gegevens op een andere locatie. De eerste keer dat deze versie wordt geopend, kopieert deze je timers, logboek en instellingen van daar, en laat de oude map ongewijzigd:
 
-- **Windows:** `%APPDATA%\aGoldenTimer.exe` (type that in the File Explorer address bar).
+- **Windows:** `%APPDATA%\aGoldenTimer.exe` (typ dit in de adresbalk van Verkenner).
 - **Linux:** `~/.local/share/aGoldenTimer`.
 
-Zodra de nieuwe versie je timers en logboek toont, wordt die oude map niet meer gebruikt en kan ze worden verwijderd. De download is groter dan voorheen (de app draait nu in dezelfde shell als de andere aGolden-apps).
+Zodra de nieuwe versie je timers en logboek toont, wordt die oude map niet meer gebruikt en kan deze worden verwijderd. De download is groter dan voorheen (de app draait nu in dezelfde shell als de andere aGolden-apps).
 
-## Waar het op uw PC mee in aanraking komt
+## Wat het op je pc aanraakt
 
 ### Windows
 | | |
 |---|---|
-| **Leest** | Alleen zijn eigen gegevens, en de geluidsbestanden die je kiest voor alarmen. |
-| **Notities van aGoldenHub** | Terwijl de app draait, zoekt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings` map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, deïnstalleert of sluit, of door een tweede kopie van deze app wanneer je daar **Geforceerd sluiten** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je daar op de app klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest er niets uit; hij verwijdert ook een overgebleven notitie bij het opstarten. Er gaat niets online. |
-| **Schrijft** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (timers, alarmen, logboek, instellingen) en `Files` ernaast (wat je opslaat). Tijdens een update die je kiest: de nieuwe `.exe` naast de oude, verwisseld door de eigen opdrachtprompt van Windows (zie [Pop-ups en opdrachtvensters](#pop-ups-and-command-windows)). |
-| **Wijzigingen aan Windows** | Alleen als je *Starten met Windows* inschakelt: één vermelding in de opstartlijst van je gebruiker (Taakbeheer → Opstartapps), verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Leest** | Alleen zijn eigen gegevens en de geluidsbestanden die u kiest voor alarmen. Wanneer de startopzet opent: de `Settings\look.json` van de andere aGolden-apps (hun thema, taal, aGoldenHub-balk en vensterschakelaars), om **Instellingen overnemen uit een andere aGolden-app** aan te bieden; niets anders van hun kant. |
+| **Notities van aGoldenHub** | Terwijl de app draait, kijkt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer u **Force close** kiest (de open kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer u de app daar klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest niets uit; hij verwijdert ook een achtergebleven notitie bij het opstarten. Niets gaat online. |
+| **Schrijft** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (timers, alarmen, logboek, instellingen, `look.json` met het thema, de taal en de vensterschakelaars van deze app, `logs` met zijn eigen fouten) en `Files` ernaast (wat u opslaat). Met Backup aan: `Backups` ernaast, en de locaties die u hebt gekozen. Tijdens een door u gekozen update: de nieuwe `.exe` naast de oude, ter plaatse verwisseld door het eigen opdrachtregelvenster van Windows (zie [Pop-ups en opdrachtvensters](#pop-ups-and-command-windows)). Met **Move…**: de .exe in de map die u hebt gekozen (de oude wordt dan verwijderd). |
+| **Wijzigingen aan Windows** | Alleen als u *Start met Windows* inschakelt: één item in de opstartlijst van uw gebruiker (Taakbeheer → Opstartprogramma's), verwijderd wanneer u het uitschakelt. **Move…** wijst dat item en uw eigen snelkoppelingen naar de app (Bureaublad, Startmenu, taakbalk) naar het verplaatste bestand. Toetsenbordafkortingen die u instelt, worden geregistreerd bij de eigen sneltoetsenservice van Windows terwijl de app draait, en losgelaten wanneer hij afsluit. |
+| **Beheerdersrechten** | Nooit gevraagd. |
 
 ### Linux
 | | |
 |---|---|
-| **Leest** | Alleen zijn eigen gegevens en de geluidsbestanden die je kiest voor alarmen. |
-| **Schrijft** | `~/aGolden/aGoldenTimer/Settings` (timers, alarmen, logboek, instellingen) en `Bestanden` ernaast. Tijdens een update die je kiest installeert: de nieuwe `.AppImage` naast de oude, die ter plaatse wordt verwisseld. |
-| **Wijzigingen aan je systeem** | Alleen als je *Start bij inloggen* inschakelt: één bestand in `~/.config/autostart`, verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Leest** | Alleen zijn eigen gegevens en de geluidsbestanden die u kiest voor alarmen. Wanneer de startopmaak wordt geopend: de `Instellingen/look.json` van de andere aGolden-apps, om **Instellingen overnemen uit een andere aGolden-app** aan te bieden; niets anders van hen. |
+| **Schrijft** | `~/aGolden/aGoldenTimer/Instellingen` (timers, alarmen, logboek, instellingen, `look.json`, `logs`) en `Bestanden` ernaast. Met Back-up aan: `Backups` ernaast, en de locaties die u hebt gekozen. Tijdens het installeren van een door u gekozen update: het nieuwe `.AppImage` naast het oude, ter plekke verwisseld. Met **Verplaatsen…**: het AppImage in de map die u hebt gekozen (het oude wordt dan verwijderd). |
+| **Wijzigingen aan uw systeem** | Alleen als u *Start wanneer ik inlog* inschakelt: één bestand in `~/.config/autostart`, verwijderd wanneer u het uitschakelt (**Verplaatsen…** wijst het naar het verplaatste bestand). Sneltoetsen die u instelt, worden geregistreerd bij de eigen sneltoetsenservice van het bureaublad terwijl de app draait. |
+| **Beheerdersrechten** | Worden nooit gevraagd. |
 
 ### Android
 | | |
 |---|---|
-| **Leest** | Alleen zijn eigen gegevens en de geluidsbestanden die je kiest. |
-| **Schrijft** | Zijn eigen privéopslag; bestanden die je opslaat in `Documents/aGoldenApps/aGoldenTimer`. |
-| **Rechten** | Internet; een voorgrondservice en notificaties (lopende timers en alarmen); exacte alarmen; het volledige scherm alarm; weergave over andere apps (zwevend bubbeltje, *Toon bovenop*); trillen; opstarten (breng je alarmen terug na een herstart); zijn eigen updates installeren (Android vraagt). |
-| **Root (optioneel)** | Alleen als je het toestaat: opent de app opnieuw na het opnieuw opstarten van de telefoon, of als deze werd gesloten terwijl een timer loopt (`am start`). |
+| **Leest** | Alleen zijn eigen gegevens en de geluidsbestanden die u kiest. |
+| **Schrijft** | Naar zijn eigen privé-opslag; bestanden die u opslaat in `Documents/aGoldenApps/aGoldenTimer`. |
+| **Machtigingen** | Internet; een voorgrondservice en meldingen (lopende timers en alarmen); exacte alarmen; het volledig scherm alarm; weergeven boven andere apps (zwevende bubble, *Pop up on top*); trillen; starten bij opstarten (brengt uw alarmen terug na een herstart); installeren van eigen updates (Android vraagt hierom). |
+| **Root (optioneel)** | Alleen als u het toestaat: heropent de app na een herstart van de telefoon, of als deze werd gesloten terwijl een timer liep (`am start`). |
 
-## Wat het via het internet verstuurt
+## Wat het via internet verstuurt
 
-**Op zichzelf:** niets. Het controleert alleen op updates wanneer je op *Controleer op updates* (Windows en Linux) of naar beneden trekt (Android) drukt, of elke keer dat het opent als je *Controleer op updates bij het openen van de app* inschakelt. Een update wordt alleen gedownload wanneer je op **Nu installeren** drukt, of automatisch als je *Updates automatisch installeren* inschakelt (voor de controle bij het openen) of *Direct installeren wanneer ik op Controleer op updates druk* (voor een controle die je start).
+**Op zichzelf:** niets. Het controleert alleen op updates wanneer je op *Controleer op updates* drukt (Windows en Linux) of omlaag trekt (Android), of elke keer dat het opent als je *Controleer op updates bij het openen van de app* aanzet. Een update wordt alleen gedownload wanneer je op **Nu installeren** drukt, of op zichzelf als je *Updates automatisch installeren* aanzet (voor de controle bij het openen) of *Direct installeren wanneer ik op Controleer op updates druk* (voor een controle die je start).
 
-Alles anders gebeurt alleen wanneer je de functie gebruikt:
+Alles andere gebeurt alleen wanneer je de functie gebruikt:
 
-- **Updatecontroles:** `github.com`: waar het adres van de "nieuwste release" van deze repo naar verwijst (dat is de nieuwste versie), en de directe downloadlink van het bestand wanneer je op **Nu installeren** drukt. GitHub telt geen van beide mee voor de uurgrens; als het ooit "te veel" zegt, laat de app je weten wanneer je het opnieuw kunt proberen.
+- **Updatecontroles:** Windows en Linux: `github.com`: waar het adres van de "nieuwste release" van deze repo naartoe wijst (dat is de nieuwste versie), en de gewone downloadlink van het bestand wanneer je op **Nu installeren** drukt. GitHub telt geen van beide mee voor het uurlimiet; als het ooit "te veel" zegt, vertelt de app je het tijdstip om het opnieuw te proberen. Android: de nieuwste release van deze repo op `api.github.com`, en de downloadlink van het bestand op `github.com` wanneer je op **Nu installeren** drukt.
 - **Lettertypen:** geen. Alfa Slab One, Barlow en JetBrains Mono zijn ingebouwd in de app (SIL Open Font License, zie [FONTS-LICENSE.md](FONTS-LICENSE.md)).
+- **WebDAV / Nextcloud** (Windows en Linux), alleen als je Backup met een WebDAV-locatie en Internet aan hebt gezet: de back-upkopie, naar het adres dat je hebt ingetypt (het moet beginnen met `https://`).
+- **Een AI-dienst** (Instellingen → AI/Internet, start op Uit). Deze app heeft geen ✨-knop en vraagt nooit iets aan een AI. Als je er toch een kiest, vraagt de kaart alleen om de lijst met modellen (OpenRouter, Andere dienst, Op deze PC) en, wanneer je op *Test de verbinding* drukt, stuurt het een korte test met je sleutel. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Andere dienst:** het adres dat je hebt ingetypt; **Op deze PC (Ollama):** `127.0.0.1:11434`, wat nooit je computer verlaat.
 
-- **De aGoldenHub kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere publieke aGolden apps, met een link naar
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub balk onderaan de app** (standaard uitgeschakeld) voegt een balk toe die erdoorheen gaat. Beide zijn
-  gewone links: er wordt niets geladen of verzonden totdat je op een klikt.
+- **De aGoldenHub-kaart en -balk** (Instellingen → aGoldenHub): de kaart toont een van de andere openbare aGolden-apps, met een link naar
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub-balk onderaan de app** (standaard uit) voegt een balk toe die door ze heen gaat. Beide zijn
+  gewone links: er wordt niets geladen of verzonden totdat je erop klikt.
 
-Dit is de volledige lijst van adressen in de code. Er is geen account, geen advertenties, geen analyses en geen logserver.
+Dit is de volledige lijst met adressen in de code. Er is geen account, geen advertenties, geen analytics en geen logserver. Met **Internet** uit (Instellingen → AI/Internet, standaard uit), kunnen alleen de updatecontroles online gaan, en alleen zoals hierboven beschreven.
 
-## Pop-ups en opdrachtvensters
+## Pop-ups en commando-vensters
 
-Elke vraag en bericht is een eigen pop-up van de app, met een eigen uitstraling. Een opdrachtvenster verschijnt slechts in twee gevallen, en een pop-up in de app kondigt dit eerst aan, met wat het doet: tijdens de installatie van een update (**Update naar v…**, **Geforceerde update**, of **Direct installeren wanneer ik op Controleer op updates druk**: de eigen opdrachtprompt van Windows wacht tot de app sluit, plaatst de nieuwe versie in plaats van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset de app** / **Verwijderen** in de Gevaarzone (het voltooit de taak zodra de app is gesloten).
+Elke vraag en melding is een eigen pop-up van de app, met een eigen uiterlijk. Een commando-venster wordt alleen in twee gevallen getoond, en een in-app pop-up zegt dit eerst, met wat het doet: terwijl een update wordt geïnstalleerd (**Update to v…**, **Force update**, of **Install right away when I press Check for updates**: het eigen commando-venster van Windows wacht tot de app is gesloten, plaatst de nieuwe versie ter vervanging van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset the app** / **Uninstall** in de Danger zone (het voltooit het werk nadat de app is gesloten).
 
-**Geforceerd sluiten** (aangeboden wanneer je een tweede exemplaar opent terwijl er al één openstaat): als het openstaande exemplaar als administrator wordt uitgevoerd en Windows weigert het te sluiten, geeft een pop-up dit aan en vraagt het eerst. Pas na **Ja** start de app één keer Windows PowerShell zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
+**Force close** (aangeboden wanneer je een tweede kopie opent terwijl er al een open is): als de open kopie als beheerder draait en Windows het sluiten weigert, zegt een pop-up dit en vraagt het eerst. Pas na **Ja** start de app Windows PowerShell één keer, zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en die kopie te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
 
-De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is ingeschakeld) heeft een vakje **Niet nogmaals vragen**: het aanvinken en drukken op **Sluiten** schakelt **Vraag voor het sluiten** uit, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert vragen elke keer.
+De vraag **Quit …?** (getoond wanneer **Ask before quitting** is ingeschakeld) heeft een **Don't ask again**-vakje: als je dit aanvinkt en **Quit** indrukt, wordt **Ask before quitting** uitgeschakeld, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Danger zone en alles dat bestanden verplaatst of verwijdert, vraagt elke keer.
 
 ## Zelf controleren
 
-- **The code:** alles waar de app op draait staat in deze repo (`desktop/` voor Windows en Linux, `app/` voor Android).
-- **Built by GitHub:** elke release wordt gemaakt door GitHub Actions van deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op GitHub's eigen machines; er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
-- **Signed attestations:** GitHub ondertekent een overzicht van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
+- **De code:** alles wat de app uitvoert, staat in deze repo (`desktop/` voor Windows en Linux, `app/` voor Android).
+- **Gemaakt door GitHub:** elke release wordt door GitHub Actions gemaakt uit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub; er wordt niets handmatig geüpload. Elke release noemt de commit en bevat een link naar de exacte build.
+- **Ondertekende attestaties:** GitHub ondertekent een record van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenTimer.exe -R SirGoldenTaco/agoldentimer-public
@@ -158,10 +171,10 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   gh attestation verify aGoldenTimer.AppImage -R SirGoldenTaco/agoldentimer-public
   ```
 
-- **SHA-256 en VirusTotal:** bij elke release staat de SHA-256 van elk bestand vermeld en een link naar de VirusTotal scan (ongeveer 70 antivirus engines).
-- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden gestuurd.
-- **De Android signing key** behoort uitsluitend tot de aGolden publieke edities; de certificaatnaam vermeldt geen persoon (`CN=aGolden public edition`).
-- **Zelf bouwen:** fork de repo en voer de *Build apps* workflow uit, of op je PC:
+- **SHA-256 and VirusTotal:** elke release bevat de SHA-256 van elk bestand en een link naar de VirusTotal-scan (ongeveer 70 antivirusengines).
+- **Geen logserver:** de app heeft geen adres om logs of rapporten naar te sturen.
+- **De Android-signeringsleutel** is uitsluitend voor de aGolden publieke edities; het certificaat noemt geen persoon (`CN=aGolden public edition`).
+- **Zelf bouwen:** fork de repo en voer de *Build apps*-workflow uit, of op je PC:
 
   Windows (Node.js 22):
 
@@ -172,7 +185,7 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -181,50 +194,54 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Verwijderen
 
-> ⚠️ **Reset the app** en **Verwijderen** kunnen niet ongedaan gemaakt worden: ze verwijderen je timers, alarmen, hun logboek en de instellingen. **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je de onderstaande vakje aanvinkt.
+> ⚠️ **Reset the app** en **Uninstall** zijn onomkeerbaar: ze verwijderen je timers, alarmen, hun logboek en instellingen, inclusief sleutels en foutlogboek. **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je het vakje hieronder aanvinkt, net als de kopieën van Backup (`Backups` en de locaties die je hebt gekozen): verwijder deze zelf als je ze weg wilt.
 
-**Vanuit de app:** Instellingen → **Gevaarlijke zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, dan vraagt de app het nog een keer en laat precies zien wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
+**Via de app:** Instellingen → **Danger zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, waarna de app
+nog één keer vraagt en precies toont wat er gaat en wat blijft; er gebeurt niets tenzij je Ja zegt.
 
-- **Reset the app** leegt de `Settings` map en opent deze opnieuw.
-- **Uninstall** verwijdert de `Settings` en `bin` mappen, de snelkoppelingen en bij het opstarten van Windows (Linux: bij inloggen), en vertelt je
-  waar de .exe zich bevindt (deze wordt ook verwijderd, maar alleen als hij zich in de map van de app bevindt; anders moet je hem zelf verwijderen).
-  **Files you saved stay**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die je zelf hebt gekozen blijft altijd behouden. De map van de app verdwijnt alleen als er niets meer in zit.
+- **Reset the app** leegt de `Settings`-map en opent deze opnieuw.
+- **Uninstall** verwijdert de `Settings`- en `bin`-map, de snelkoppelingen en het opstarten met Windows (Linux: bij inloggen), en geeft daarna aan
+  waar de .exe staat (deze wordt alleen verwijderd als deze zich in de map van de app bevindt; anders verwijder je deze zelf).
+  **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die
+  je zelf hebt gekozen blijft altijd behouden, net als `Backups` als deze kopieën bevat (het pop-upvenster vermeldt dit onder *Deze blijven*). De map van de app wordt alleen verwijderd als er niets meer in overblijft.
 
 **Handmatig:**
 
-**Windows:** Sluit het (ook van het systeemvak) en verwijder `aGoldenTimer.exe` waar je het ook hebt geplaatst, en vervolgens `C:\Users\<you>\aGolden\aGoldenTimer`
-(de `Files` map bevat wat je hebt opgeslagen: bewaar deze als je hem wilt behouden). Als je *Start with Windows* hebt ingeschakeld, schakel het dan eerst uit. De map `%APPDATA%\aGoldenTimer.exe` van de eerdere versie kan ook verwijderd worden, als deze nog bestaat.
+**Windows:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenTimer.exe` waar je deze ook hebt geplaatst, daarna `C:\Users\<you>\aGolden\aGoldenTimer`
+(de `Files`-map bevat wat je hebt opgeslagen en `Backups` de kopieën van Backup: bewaar deze als je ze wilt). Als je *Start with Windows* hebt ingeschakeld, schakel dit dan eerst uit. De map `%APPDATA%\aGoldenTimer.exe` van de eerdere versie kan ook weg, als deze nog aanwezig is.
 
-**Linux:** Sluit het (ook van het systeemvak) en verwijder `aGoldenTimer.AppImage`, en vervolgens `~/aGolden/aGoldenTimer` (en de map `~/.local/share/aGoldenTimer` van de eerdere versie, als deze nog bestaat). Als je *Start when I sign in* hebt ingeschakeld,
-schakel het dan eerst uit (of verwijder het bestand in `~/.config/autostart`).
+**Linux:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenTimer.AppImage`, daarna `~/aGolden/aGoldenTimer` (en `~/.local/share/aGoldenTimer` van de eerdere versie, als deze nog aanwezig is). Als je *Start when I sign in* hebt ingeschakeld,
+schakel dit dan eerst uit (of verwijder het bestand in `~/.config/autostart`).
 
-**Android:** Instellingen → Gevaarlijke zone → **Uninstall** (met hetzelfde vakje: wanneer aangevinkt, worden je opgeslagen bestanden in
-`Documents/aGoldenApps/aGoldenTimer` direct verwijderd, zelfs als je vervolgens de eigen verwijdering van Android annuleert), of verwijder het zoals elke app (houd het pictogram ingedrukt → Verwijderen): de instellingen en sleutels verdwijnen ermee; bestanden die je hebt opgeslagen in
+**Android:** Instellingen → Danger zone → **Uninstall** (met hetzelfde vakje: als dit is aangevinkt, worden je opgeslagen bestanden in
+`Documents/aGoldenApps/aGoldenTimer` direct verwijderd, zelfs als je de eigen uninstall van Android daarna annuleert), of verwijder de app
+zoals elke andere app (lang op het pictogram drukken → Uninstall): de instellingen en sleutels gaan er mee weg; bestanden die je hebt opgeslagen in
 `Documents/aGoldenApps/aGoldenTimer` blijven behouden.
 
-## Notes
+## Notities
 
 - Windows 10 / 11 (64-bit), Linux (64-bit) en Android 7 of nieuwer.
-- Alarmen gaan af wanneer de app gesloten is op Android; op Windows en Linux moet de app actief zijn (in het systeemvak is voldoende).
-- Een hobbyproject, aangeboden zoals het is, zonder garantie.
-- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Bekijk [SECURITY.md](.github/SECURITY.md).
+- Alarmen gaan af als de app gesloten is op Android; op Windows en Linux moet de app draaien (in de tray is voldoende).
+- Backup, Logs, **Waar de app staat**, het kleine venster, de taakbalktimer en sneltoetsen zijn alleen op Windows en Linux.
+- Een hobbyproject, geleverd zoals het is, zonder garantie.
+- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
 
 ## Wat er veranderd is
 
-Zie [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met gewijzigde bestanden ten opzichte van de vorige, met een link naar de regel-voor-regel vergelijking.
+Zie [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met de bestanden die sinds de vorige release zijn gewijzigd, met een link naar de regel-voor-regelvergelijking.
 
-## Licence
+## Licentie
 
 [MIT](LICENSE).
 
-## About
+## Over
 
-Timers, alarmen, een willekeurige timer, muntworpen en dobbelstenen, op Windows, Linux en Android. Alles blijft op jouw apparaat. Geen account, geen tracking. ⏰🛡️
+Timers, een stopwatch, alarmen, een willekeurige timer, muntgooien, dobbelstenen en lijsten om uit te kiezen, op Windows, Linux en Android. Alles blijft op je apparaat. Geen account, geen tracking.

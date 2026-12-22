@@ -1,152 +1,160 @@
-<!-- source-sha256: 543fc53d71fc2404ee06d35eb67bb1567c72d712d481b66079844a0c197eb5a2 -->
+<!-- source-sha256: 57586f9f075832770e49136797c066114c0ca0a23b05ea173d0ddabb67459e8c -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenTimer
 
-Windows, Linux ve Android için zamanlayıcılar, alarmlar, rastgele zamanlayıcı, yazı tura ve zar atma. Her şey cihazınızda kalır.
+Zamanlayıcılar, bir kronometre, alarm, rastgele zamanlayıcı, para atma, zar ve seçim yapılacak listeler; Windows, Linux ve Android üzerinde. Her şey cihazınızda kalır.
 
-Ücretsiz ve açık kaynaklıdır. İndirmeler, bu depodaki koddan GitHub tarafından oluşturulmuştur ve bunu kendiniz kontrol edebilirsiniz (bkz. [Kendiniz Kontrol Etme](#checking-it-yourself)).
+Ücretsiz ve açık kaynak. İndirmeler, bu depodaki kodlardan GitHub tarafından derlenir ve bunu kendiniz de kontrol edebilirsiniz (bkz. [Kendiniz kontrol edin](#checking-it-yourself)).
 
-## Languages
+## Diller
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 15 dil: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
-Українська, Türkçe, 日本語, 한국어, 简体中文 ve 繁體中文. English dışındaki tüm diller yerel bir yapay zeka modeliyle çevrildi ve ardından
-kontrol edildi: birkaç satır İngilizce kalabilir veya biraz garip okunabilir. Düzeltmeler bekliyoruz (bir sorun açın).
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. İngilizce dışındaki tüm diller yerel bir yapay zeka modeliyle çevrilmiş ve ardından
+kontrol edilmiştir: birkaç satır İngilizce kalabilir veya biraz sert okunabilir. Düzeltmeler memnuniyetle karşılanır (bir sorun açın).
 
-Uygulama, cihazınızın diline sahipse o dilde açılır, aksi takdirde İngilizce olarak açılır. **Ayarlar → Dil** istediğiniz zaman değiştirmenizi sağlar: bir arama kutusu içeren, katlanabilir bir menü, her dil kendi adıyla yazılmıştır. Tüm metin uygulamanın kendisindedir (`app/src/main/assets/lang/`): hiçbir şey çevrimiçi olarak çevrilmez ve hiçbir şey indirilmez.
+Uygulama, dil desteği varsa cihazınızın dilinde, yoksa İngilizce olarak açılır. **Ayarlar → Dil** seçeneği bunu her zaman değiştirir: katlanabilir bir menü, bir arama kutusu ve her dilin kendi adıyla yazılı olduğu bir liste. Tüm metinler uygulamanın kendisinde yer alır (`app/src/main/assets/lang/`): çevrimiçi olarak hiçbir şey çevrilmez ve hiçbir şey indirilmez.
 
-## Özel Teşekkürler
+## Özel teşekkürler
 
-- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, testler ve fikirler
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, testler ve fikirler
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, testler ve fikirler
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, testler ve fikirler
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, test ve fikirler
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, test ve fikirler
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, test ve fikirler
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, test ve fikirler
 
 ## Önizleme
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Coin, dice and random timer"></a><br><b>Para, zar ve rastgele zamanlayıcı</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Timers and log"></a><br><b>Zamanlayıcılar ve günlük</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Ayarlar (her seçenek)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>Android'de (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-coin-dark.png"><img src="docs/screenshots/timer-coin-dark.png" width="420" alt="Madeni para, zar ve rastgele zamanlayıcı"></a><br><b>Madeni para, zar ve rastgele zamanlayıcı</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-timers-light.png"><img src="docs/screenshots/timer-timers-light.png" width="420" alt="Zamanlayıcılar ve günlük"></a><br><b>Zamanlayıcılar ve günlük</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/timer-settings-dark.png"><img src="docs/screenshots/timer-settings-dark.png" width="420" alt="Ayarlar (her seçenek)"></a><br><b>Ayarlar (her seçenek)</b></td><td align="center" valign="top"><a href="docs/screenshots/timer-phone-amoled.png"><img src="docs/screenshots/timer-phone-amoled.png" width="220" alt="Android'da (AMOLED)"></a><br><b>Android'da (AMOLED)</b></td></tr>
 </table>
 
-<sub>Ekran görüntüleri, bu kodla oluşturulan uygulamanın kendi arayüzüdür (adının yanındaki küçük *Web* / *Android* etiketi, çekildikleri önizleme modudur).</sub>
+<sub>Ekran görüntüleri, bu kodla oluşturulan uygulamanın kendi arayüzüdür (isminin yanındaki küçük *Web* / *Android* etiketi, görüntülerin alındığı önizleme modudur).</sub>
 
-## İlk Başlatma
+## İlk açılış
 
-Uygulamayı ilk açtığınızda (ve bir güncellemeden sonra bir kez), kısa bir **Başlangıç Ayarı** her ayarı tek tek ekranlarda size sunar. Değiştirmediğiniz sürece hiçbir şey değişmez; **Başlangıç Ayarını Atla** her şeyi olduğu gibi bırakır ve Ayarlar → Başlangıç Ayarı → **Başlangıç Ayarını Tekrar Çalıştır** tekrar gösterir. **Çıkışta Onay İste** (Ayarlar, kapalı) X ve Çıkış'ın önce onay istemesini sağlar.
+İlk açtığınızda (ve bir güncellemeden sonra bir kez), kısa bir **Başlangıç kurulumu** her ayarı üzerinden geçer: üzerinde ileri-geri dolaşabileceğiniz bir adım yolu, her adımın ayarları yaptığınız değişiklikleri ve **Geri Al** seçeneğini gösteren büyük kartlar halinde, Geri ve İleri düğmeleri her zaman görünür durumda. Bir şeyi değiştirmediğiniz sürece hiçbir şey değişmez; **Başlangıç kurulumunu atla** her şeyi olduğu gibi bırakır ve Ayarlar → Başlangıç kurulumu → **Başlangıç kurulumunu tekrar çalıştır** onu tekrar gösterir. **Çıkıştan önce sor** (Ayarlar, kapalı) X ve Çıkış düğmelerinin önce sormasını sağlar.
 
-## Ne İşe Yarar
+Windows ve Linux'ta, bu bilgisayardaki başka bir aGolden uygulaması tercihlerini kaydettiğinde, başlangıç kurulumu **Başka bir aGolden uygulamasından ayarları getir** (kapalı) seçeneğini sunar: o uygulamanın temasını, dilini, aGoldenHub çubuğunu ve pencere anahtarlarını alır. Sadece o uygulamaların küçük `look.json` dosyaları okunur ve hiçbir şey bilgisayardan dışarı çıkmaz.
 
-- **Madeni para atışı ve zar:** d3'ten d20'ye: yazı veya tura deyin, *En İyi 3*, yerleşik bir madeni para sesi veya kendi sesiniz, istatistikler ve son 10 atış ve yuvarlama.
-- **Rastgele zamanlayıcı:** en kısa ve en uzun süre arasında bir yerde tetiklenir (hızlı aralıklar: 5–20 s, 30 s–3 dk, 1–10 dk, 10–30 dk). İsteğe bağlı: süreyi gizli tutun, otomatik olarak tekrarlayın, bir atış veya yuvarlamayı kazandığınızda başlatın.
-- **Zamanlayıcılar:** aynı anda birden fazla, ön ayarlar (molalar, öğle yemeği, rastgele, özel), kategoriler ve notlar; kendi için *Ön ayar olarak kaydet*.
-- **Alarmlar:** saat ve hafta gününe göre; uygulama kapalıyken bile çalar.
-- **Zamanlayıcı günlüğü:** zamanladığınız her şey, güne göre gruplandırılmış, arama, kategoriler, bir arşiv, *CSV olarak kopyala* ve bir *kategoriye göre süre* grafiği.
-- **Süre dolduğunda:** ekranı yanıp sönün, en üste çıkın, yalnızca titreşim, kendi alarm sesleriniz (sırayla veya rastgele), alarm sesi.
-- **Zamanlayıcı çalışırken:** ekranı açık tutun, sistem tepsisi seçenekleri (Windows ve Linux); uygulamayı kapalıysa yeniden açın, yüzen bir baloncuk ve ana ekran widget'ı (yalnızca Android: bir PC'de bu anahtarlar görünmez).
-- **Klavye:** **Boşluk** atış veya yuvarlama yapar, **Enter** zamanlayıcıyı başlatır / durdurur.
-- **Güncellemeler:** *Güncellemeleri kontrol et* (Windows) veya aşağı çek (Android). Bir tane bulunduğunda: **Şimdi yükle** veya **Sonra**; hiçbir şey bir tıklama olmadan indirilmez. *Uygulama açıldığında güncellemeleri kontrol et* ve *Güncellemeleri otomatik olarak yükle* isteğe bağlıdır (kapalı): her ikisi de açık olduğunda, uygulama açıldığında bulunan bir güncelleme bir tuşa basmadan yüklenir. *Güncellemeleri kontrol ettiğimde hemen yükle* (Ayarlar → Güncellemeler, kapalı) başlattığınız bir kontrolün bulduğu bir sürümü yükler.
-- **Windows ile başlat** (Linux: *Oturum açtığımda başlat*, isteğe bağlı, kapalı): oturum açtığınızda gizli olarak açılır.
-- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu.
-- **Madeni para sesi:** EricsSoundschmiede tarafından [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/) üzerinde "Coin Flip", CC0 (kamu malı); [SOUND-LICENSE.txt](SOUND-LICENSE.txt) adresine bakın. Uygulamanın içine yerleştirildi.
+## Ne yapar
 
-**Her şey kapalı başlar.** Ayarlardaki her anahtar, uygulamayı ilk açtığınızda kapalıdır ve uygulama bir şeye tıklayana kadar çevrimiçi olmaz. Tema, bir tane seçene kadar cihazınızın açık / koyu ayarını izler.
+- **Para atışı, zar ve listeler:** d3'ten d20'ye, birden fazla zar aynı anda ve ekleyip çıkarılacak bir sayı; tura veya yazı çağırma, *3, 5 veya 7'de en iyi*, madeni paranın iki yüzü için kendi kelimeleriniz (Ayarlar → Madeni para), yerleşik bir madeni para sesi veya kendi sesiniz. **Liste**: içinden birini seçmek için kendi listeleriniz, *Aynı seçeneği iki kez seçme* (liste bitene kadar) ve *Hepsini geri koy*. İstatistikler (kazandığınız çağrılar ve seçimlerinizle) ve son 10 atış ve zar.
+- **Rastgele zamanlayıcı:** en kısa ve en uzun süre arasında bir yerde çalar (hızlı aralıklar: 5–20 sn, 30 sn–3 dk, 1–10 dk, 10–30 dk). İsteğe bağlı: süreyi gizli tutma, otomatik tekrarlama, para atışını veya zarı kazandığınızda başlatma.
+- **Zamanlayıcılar:** birden fazlası aynı anda, ön ayarlar (mola, öğle yemeği, rastgele, özel), kategoriler ve notlar; kendi ön ayarlarınız için *Ön ayar olarak kaydet*, dilerse her birinin kendi alarm sesi. Türler: bir süre, bir aralıkta rastgele bir süre, **Bir saate kadar** (günün bir saatinde çalar), **Kronometre** (yukarı doğru sayar; *Tur* şu ana kadarki süreyi not eder ve turlar günlüğün notuna gider) ve **Dizi** (satır başına bir adım, önce dakikalar sonra isim, istediğiniz kadar üst üste). **Bittiğinde:** sadece çal, çal ve tekrar başlat veya çal ve ardından ön ayarlarınızdan birini başlat.
+- **⛶ Tam ekran:** çalışan bir zamanlayıcı veya rastgele zamanlayıcı tüm ekranı kaplar (Esc ile çıkılır).
+- **Alarmlar:** saat ve gün bazında; uygulama kapalıyken bile çalarlar (Android). Bir sonraki alarm Alarmlar altında görünür.
+- **Zamanlayıcı günlüğü:** zamanladığınız her şey, gün bazında gruplandırılmış, arama, kategoriler, bir arşiv, *CSV olarak kopyala*, *kategorilere göre zaman* grafiği, *Güne göre zaman* (7 gün, 30 gün veya ay görünümü) ve her kategori için dakikada bir **günlük hedef** (boş: yok).
+- **Süre dolduğunda:** 00:00'da kırmızı parlayan büyük atış kartları, **5 dk ertele** ve **Tekrar başlat** (Space veya Esc kapatır, S erteler). Ekranı flaşla, en üste çık, sadece titre, kendi alarm sesleriniz (sırayla veya rastgele), alarm sesi.
+- **Zamanlayıcı çalışırken:** ekranı uyandırmayı sürdür. Windows ve Linux: tepsisi seçenekleri, **▣ Küçük pencere** (diğer pencerelerinizin üzerinde kalan küçük bir pencerede tek bir zamanlayıcı, kenarlıksız bir pencerede bir oyun da) ve *En yakın zamanlayıcıyı görev çubuğu simgesinde, pencere başlığında ve tepside göster* (kapalı). Android: kapalıysa uygulamayı yeniden aç, yüzen bir balon (dokunmak uygulamayı açar, basılı tutmak gösterdiği zamanlayıcıyı durdurur) ve ana ekran widget'ı (bir PC'de bu anahtarlar görünmez).
+- **Klavye:** **Space** atar veya zar atar, **Enter** zamanlayıcıyı başlatır / durdurur. Windows ve Linux: her yerden, hatta bir oyun ön plandayken bile çalışan **Klavye kısayolları** (Ayarlar): *At, zar at veya seç*, *Son ön ayarımı başlat* ve *Hepsini duraklat veya devam ettir*. Bir tane ayarlayana kadar hiçbiri ayarlı değildir. Bunlar sistemin kendi kısayol hizmetine devredilir: uygulama yalnızca tam olarak o kombinasyon basıldığında bilgilendirilir ve başka hiçbir tuşa bakılmaz.
+- **Güncellemeler:** *Güncellemeleri kontrol et* (Windows ve Linux) veya aşağı çek (Android); bir ekran her adımı gösterir, en üstte şu an ne olduğu. Bir tane bulunursa: **Şimdi yükle** veya **Sonra**; bir tıklama olmadan hiçbir şey indirilmez. Bir güncelleme geri sayım çalışırken veya bir alarm çalarken bekler (yükleme uygulamayı yeniden başlatır) ve kesilen, bir program olmayan veya dolu bir diske sığmayan bir indirme reddedilir ve nedenini söyler. *Uygulama açıldığında güncellemeleri kontrol et* ve *Güncellemeleri otomatik olarak yükle* isteğe bağlıdır (kapalı): ikisi de açıkken, uygulama açıldığında bulunan bir güncelleme bir basış olmadan yüklenir. *Güncellemeleri kontrol et'e bastığımda hemen yükle* (Ayarlar → Güncellemeler, kapalı) sizin başlattığınız bir kontrolün bulduğu bir sürümü yükler.
+- **Windows ile başlat** (Linux: *Giriş yaptığımda başlat*, isteğe bağlı, kapalı): giriş yaptığınızda gizli açılır.
+- **Görünümünüz:** diğer aGolden uygulamalarıyla aynı. Açık, Koyu ve AMOLED temaları, metin boyutu (pencerenin gerçek yakınlaştırması: büyük metinle uygulama kendisini daha küçük bir pencere gibi yerleştirir ve üst satır tek satır kalır). Bir bilgisayarda her sekme, pencere kadar yüksek sütunlarda oturur; bir telefonda veya tablette sekmeler simgeli alt kısımda bir çubuktur ve her sekme tam boyutta gösterilir ve kaydırılır. Dokunmatik ekranda sekmeler arasında geçmek için sola veya sağa kaydırın. Tepside veya küçültülmüşken, yalnızca çizim işi dinlenir (zamanlayıcılar ve alarmlar tam hızda devam eder).
+- **Ayarlar:** geniş bir pencerede her grup bir karttır, 2 veya 3 sütunda, üstte tek bir arama (yakın eşleşmeleri de bulur) ve altta boyunca Güncellemeler ve Tehlike bölgesi. **Uygulamanın yeri** (Windows ve Linux) .exe'yi (AppImage) **Göster** ve **Taşı…** ile gösterir (Windows ile başlat ve kısayollarınız onu takip eder).
+- **Ayarlar → AI/İnternet:** Ayarlar'da ilk sırada. **İnternet** kapalı başlar: kapalıyken güncelleme kontrolleri dışında (kendi anahtarlarına sahiptirler) uygulamada hiçbir şey çevrimiçi gitmez ve Yedekleme'nin WebDAV kopyaları bekler. Altındaki **Kim cevap verir ✨** seçenekleri her aGolden uygulamasında aynıdır ve **Kapalı** ile başlar; bu uygulamanın bir ✨ düğmesi yoktur, bu yüzden bir yapay zekaya asla bir şey sormaz.
+- **Yedekleme (Windows ve Linux, isteğe bağlı, kapalı):** Ayarlar'ın yanındaki kayıt simgesi. Uygulamanın ayarlarının bir kopyası, zamanlayıcılarınız, ön ayarlarınız ve günlüğünüzle (anahtarlarınız yalnızca şifreyle kilitli bir kopyada), seçtiğiniz yerlere gider: **bir klasör** (OneDrive, Google Drive veya Dropbox klasörleri de işe yarar), **bir USB anahtar** (takıldığında kopyalanır) veya **WebDAV / Nextcloud** (yalnızca İnternet açıkken), her değişiklikte, günde bir kez veya yalnızca siz bastığınızda. **Şifreyle kilitle** kopyayı şifreler (AES-256-GCM, anahtar şifrenizden scrypt ile); **Karşılaştır** bir kopyanın neyi değiştireceğini gösterir ve **Geri getir** onu geri yükler (yalnızca uygulamanın kendi ayarları, şu anki durumun bir kopyasından sonra).
+- **Günlükler (Windows ve Linux):** uygulama kendi hatalarının kısa bir listesini yalnızca bu bilgisayarda tutar (`Settings\logs\errors.txt`, en fazla 512 KB, bir eski dosya saklanır; Sıfırla onu boşaltır). Hiçbir şey gönderilmez. **Günlüklerimi dışa aktar** önce kişisel ayrıntılar çıkarılarak bir kopya kaydeder (kullanıcı adınız, bu bilgisayarın adı, ana klasörünüz, e-posta ve internet adresleri, anahtarlar) ve kaydetmeden önce gösterir.
+- **Madeni para sesi:** "Coin Flip" by EricsSoundschmiede on [Freesound](https://freesound.org/people/EricsSoundschmiede/sounds/709261/), CC0 (public domain); bkz. [SOUND-LICENSE.txt](SOUND-LICENSE.txt). Uygulamaya yerleştirilmiştir.
 
-## İndirip Çalıştırın
+**Her şey kapalı başlar.** Ayarlar'daki her anahtar, uygulamayı ilk açtığınızda kapalıdır ve bir şeye basana kadar uygulama çevrimiçi olmaz. **İnternet** (Ayarlar → AI/İnternet) kapalı başlar, **Kim cevap verir ✨** **Kapalı** konumunda başlar, **Yedekleme** kapalıdır, klavye kısayolu ayarlanmamıştır ve günlükler yalnızca bu bilgisayarda tutulur. Tema, siz bir seçim yapana kadar cihazınızın açık / koyu ayarını takip eder.
+
+## İndir ve çalıştır
 
 ### Windows 10 / 11 (64-bit)
-1. En son sürümü [indirin](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) **`aGoldenTimer.exe`** dosyasını.
-2. Çalıştırın. Kurulum gerektirmez.
-3. Dosya kod imzalı değil (her yıl para ödemek gerekiyor), bu yüzden Windows *"Windows bilgisayarınızı korudu"* uyarısı verebilir*: **Diğer Bilgiler → Yine de Çalıştır**'a tıklayın. Dosyanın gerçekten bu koddan oluşturulduğundan emin olmak için [kendiniz kontrol edin](#checking-it-yourself).
+1. [En son sürüm](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) adresinden **`aGoldenTimer.exe`** dosyasını indirin.
+2. Çalıştırın. Kurulacak bir şey yok.
+3. Dosya kod imzalı değildir (bu her yıl para maliyeti gerektirir), bu nedenle Windows *"Windows bilgisayarınızı korudu"* mesajı gösterebilir: **Daha fazla bilgi → Yine de çalıştır** seçeneğine tıklayın. Dosyanın gerçekten bu koddan derlendiğinden emin olmak için [Kendi başınıza kontrol etme](#checking-it-yourself) bölümüne bakın.
 
 ### Linux (64-bit)
-1. **`aGoldenTimer.AppImage`** dosyasını [en son sürümden](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) indirin.
-2. Çalıştırma izni verin: sağ tıklayın → Özellikler → *Dosyanın program olarak çalışmasına izin ver*, veya `chmod +x aGoldenTimer.AppImage`.
-3. Açın. Kurulum gerektirmez, yönetici hakları gerekmez. Açılmazsa, nedeni görmek için bir terminalden başlatın; bazı sistemlerin AppImage'ler için FUSE 2'ye ihtiyacı vardır (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).
+1. [En son sürüm](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) adresinden **`aGoldenTimer.AppImage`** dosyasını indirin.
+2. Çalıştırılabilir hale getirin: sağ tıklayın → Özellikler → *Dosyayı program olarak çalıştırmaya izin ver* veya `chmod +x aGoldenTimer.AppImage` komutunu kullanın.
+3. Dosyayı açın. Kurulum gerektirmez, yönetici yetkisi istemez. Açılmazsa, nedenini görmek için terminalden başlatın; bazı sistemlerde AppImage dosyaları için FUSE 2 gereklidir (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).
 
-### Android 7 veya daha yenisi
-1. **`aGoldenTimer.apk`** dosyasını [en son sürümden](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) telefonunuza indirin.
-2. Açın ve Android sorunca tarayıcınızın uygulamaları yüklemesine izin verin.
-3. Yükleyin. Güncellemeler yalnızca bu depodan gelir.
+### Android 7 veya üzeri
+1. **`aGoldenTimer.apk`** dosyasını telefonunuza [en son sürüm](https://github.com/SirGoldenTaco/agoldentimer-public/releases/latest) adresinden indirin.
+2. Dosyayı açın ve Android istediğinde tarayıcınıza uygulama kurulumuna izin verin.
+3. Kurun. Güncellemeler yalnızca bu repodan gelir.
 
-Veya her aGolden uygulamasını yükleyen ve güncelleyen [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) üzerinden yükleyin.
+Veya tüm aGolden uygulamalarını kuran ve güncelleyen [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) üzerinden kurabilirsiniz.
 
-.exe ve AppImage, koyduğunuz herhangi bir klasörden çalışır ve istediğiniz zaman taşıyabilirsiniz: uygulamanın sakladığı şeyler kendi klasöründe (bkz. [Nereye saklar](#where-it-keeps-things)), asla yanında değil.
+.exe ve AppImage dosyaları, koyduğunuz herhangi bir klasörden çalışır ve bunları her zaman taşıyabilirsiniz: uygulamanın sakladığı şeyler kendi klasöründedir (bkz. [Nerede saklar](#where-it-keeps-things)), asla yanındaki klasörde değil.
 
-## Neleri Saklar
+## Verilerini nerede tutar
 
-- **Windows:** Uygulamanın sakladığı her şey, kendi Windows hesabınızdaki tek bir klasörde bulunur: `C:\Users\<you>\aGolden\aGoldenTimer`:
-  `Settings` (zamanlayıcılarınız, alarmlarınız, günlük ve ayarlar), `Files` (kaydettikleriniz) ve uygulamanın yardımcı bir programa ihtiyacı varsa `bin` (her başlatmada SHA-256 ile kontrol edilir; hiçbir şey geçici bir klasörden çalıştırılmaz). Sadece hesabınız bu klasöre erişebilir, böylece paylaşımlı bir bilgisayardaki her hesabın kendi klasörü olur.
-- **Linux:** Aynı şekilde, `~/aGolden/aGoldenTimer` içinde.
-- **Android:** Zamanlayıcılar ve ayarlar uygulama içinde kalır; kaydettğiniz dosyalar `Documents/aGoldenApps/aGoldenTimer` konumuna gider.
-- **.exe (veya AppImage) herhangi bir klasörde bulunabilir** ve istediğiniz zaman taşıyabilirsiniz: hiçbir şey bulunduğu yere bağlı değildir. Kendiliğinden hareket etmez.
+- **Windows:** uygulamanın tuttuğu her şey, kendi Windows hesabınızın tek bir klasöründe, `C:\Users\<you>\aGolden\aGoldenTimer`:
+  `Settings` (zamanlayıcılarınız, alarmalarınız, günlük ve ayarlar, eklerseniz anahtarlar ve şifreler, şifreli ve kendi hatalarıyla `logs`), `Files` (kaydettikleriniz), `Backups` (sadece Yedekleme kullanıyorsanız) ve uygulama yardımcı bir programa ihtiyaç duyarsa `bin` (her başlatmadan önce SHA-256 ile kontrol edilir; geçici bir klasörden hiçbir şey çalıştırılmaz). Sadece hesabınız açabilir, bu yüzden paylaşılan bir PC'deki her hesabın kendine ait olanı vardır.
+- **Linux:** aynı şey, `~/aGolden/aGoldenTimer` içinde.
+- **Android:** zamanlayıcılar ve ayarlar uygulamanın içinde kalır; kaydettiğiniz dosyalar `Documents/aGoldenApps/aGoldenTimer` konumuna gider.
+- **.exe (veya AppImage) herhangi bir klasörde durabilir** ve her zaman taşıyabilirsiniz: hiçbir şey nerede olduğuna bağlı değildir. Kendi kendine asla taşınmaz. Ayarlar → **Uygulamanın konumu** → **Taşı…** bunu sizin için yapar: dosyayı seçtiğiniz bir klasöre kopyalar, *Windows ile başlat* ve kısayollarınızı (Masaüstü, Başlat menüsü, görev çubuğu) yeni dosyaya yönlendirir, oradan başlatır ve eski dosyayı siler. Zamanlayıcılarınız, günlük ve ayarlar oldukları yerde kalır.
+- **Anahtarlar ve şifreler (WebDAV ve Yedekleme şifreleri, eklerseniz bir yapay zeka anahtarı) şifreli olarak saklanır:** Windows'ta hesabınız için Windows'un kendi korumasıyla (DPAPI), Linux'ta sistem anahtar halkasında (anahtar halkası yoksa: sadece uygulama çalışırken, bu yüzden bir sonraki seferde tekrar girersiniz).
 
-### Daha eski bir sürümden (1.3 veya daha eski) bilgisayardan geçiş
+### Bilgisayarda önceki bir sürümden (1.3 veya daha eski) geçiş
 
-Önceki sürüm verilerinizi başka bir yerde saklıyordu. Bu sürüm ilk açıldığında, zamanlayıcılarınızı, günlüğünüzü ve
-ayarlarınızı oradan kopyalar ve eski klasörü olduğu gibi bırakır:
+Daha önceki sürüm verilerini başka bir yerde saklıyordu. Bu sürüm ilk açıldığında, zamanlayıcılarınızı, günlüğünüzü ve ayarlarınızı oradan kopyalar ve eski klasörü olduğu gibi bırakır:
 
 - **Windows:** `%APPDATA%\aGoldenTimer.exe` (bunu Dosya Gezgini adres çubuğuna yazın).
 - **Linux:** `~/.local/share/aGoldenTimer`.
 
-Yeni sürüm zamanlayıcılarınızı ve günlüğünüzü gösterdiğinde, eski klasör artık kullanılmaz ve silinebilir. İndirme, eskisine göre daha büyüktür (uygulama artık diğer aGolden uygulamalarıyla aynı kabukta çalışıyor).
+Yeni sürüm zamanlayıcılarınızı ve günlüğünüzü gösterdiğinde, o eski klasör artık kullanılmaz ve silinebilir. İndirme boyutu daha öncekinden büyük (uygulama artık diğer aGolden uygulamalarıyla aynı kabukta çalışıyor).
 
-## Bilgisayarınızda Neleri Değiştiriyor
+## Bilgisayarınızda nelere dokunur
 
 ### Windows
 | | |
 |---|---|
-| **Okur** | Yalnızca kendi verilerini ve alarmlar için seçtiğiniz ses dosyalarını. |
-| **aGoldenHub'dan Notlar** | Uygulama çalışırken, kendi `Settings` klasöründe iki küçük not dosyası ( `quit.txt` ve `raise.txt`) için yaklaşık iki saniyede bir kontrol eder. `quit.txt`, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) tarafından güncelleme, kaldırma veya uygulamayı kapatmadan önce veya uygulamanın ikinci bir kopyası tarafından **Zorla Kapat** seçeneğini seçtiğinizde (açık kopya daha sonra normal şekilde çıkar) bırakılır. `raise.txt` ise aGoldenHub'da uygulama zaten açıkken uygulamaya tıkladığınızda (öne gelir) bırakılır. Uygulama notu siler ve içinden hiçbir şey okumaz; ayrıca başlatıldığında kalan bir notu da siler. Hiçbir şey çevrimiçi gitmez. |
-| **Yazar** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (zamanlayıcılar, alarmlar, günlük, ayarlar) ve yanındaki `Files` (kaydettikleriniz). Seçtiğiniz bir güncelleme kurulurken: yeni `.exe` eskiyanın yanına yerleştirilir ve Windows'un kendi komut istemi tarafından yer değiştirilir (bkz. [Açılır Pencereler ve Komut Penceresi](#pop-ups-and-command-windows)). |
-| **Windows'ta Değişiklikler** | Yalnızca *Windows ile Başlat*'ı açarsanız: kullanıcınızın başlangıç listesinde bir girdi (Görev Yöneticisi → Başlangıç Uygulamaları), kapattığınızda kaldırılır. |
-| **Yönetici Hakları** | Asla istenmez. |
+| **Reads** | Sadece kendi verilerini ve alarm için seçtiğiniz ses dosyalarını. Başlangıç kurulumu açıldığında: diğer aGolden uygulamalarının `Settings\look.json` dosyalarını (temaları, dilleri, aGoldenHub çubuğu ve pencere anahtarları), **Başka bir aGolden uygulamasından ayarları getir** seçeneğini sunmak için; onların başka hiçbir şeyini okumaz. |
+| **Notes from aGoldenHub** | Uygulama çalışırken, kendi `Settings` klasöründe iki küçük not dosyasını yaklaşık saniyede iki kez kontrol eder: `quit.txt`, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) tarafından güncelleme, kaldırma veya uygulamayı kapatmadan önce bırakılır ya da bu uygulamanın ikinci bir kopyasını seçtiğinizde **Zorla kapat** seçeneğini kullanırsanız o kopya tarafından bırakılır (açık kopya o zaman normal şekilde kapanır) ve `raise.txt`, aGoldenHub tarafından uygulama zaten açıkken orada uygulamaya tıkladığınızda bırakılır (ön plana gelir). Uygulama notu siler ve içinden hiçbir şey okumaz; ayrıca başlangıçta kalan bir notu da siler. Hiçbir şey çevrimiçi gitmez. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenTimer\Settings` (zamanlayıcılar, alarmlar, günlük, ayarlar, bu uygulamanın temasını, dilini ve pencere anahtarlarını içeren `look.json`, kendi hatalarını içeren `logs`) ve yanındaki `Files` (kaydettiğiniz şeyler). Yedekleme açıyken: yanlarındaki `Backups` ve seçtiğiniz konumlar. Seçtiğiniz bir güncelleme kurulurken: eski `.exe` dosyasının yanına yeni `.exe`, Windows'un kendi komut istemcisi tarafından yerinde değiştirilir (bkz. [Pop-ups and command windows](#pop-ups-and-command-windows)). **Move…** ile: seçtiğiniz klasördeki .exe (eski dosya o zaman silinir). |
+| **Changes to Windows** | Sadece *Start with Windows*'i açarsanız: kullanıcı başlangıç listenizde bir giriş (Görev Yöneticisi → Başlangıç uygulamaları), kapatınca kaldırılır. **Move…**, o girişi ve kendi kısayollarınızı (Masaüstü, Başlat menüsü, görev çubuğu) taşınan dosyaya yönlendirir. Ayarladığınız klavye kısayolları, uygulama çalışırken Windows'un kendi kısayol servisine kaydedilir ve uygulama kapanınca bırakılır. |
+| **Administrator rights** | Asla istenmez. |
 
 ### Linux
 | | |
 |---|---|
-| **Okur** | Yalnızca kendi verilerini ve alarmlar için seçtiğiniz ses dosyalarını. |
-| **Yazar** | `~/aGolden/aGoldenTimer/Settings` (zamanlayıcılar, alarmlar, günlük, ayarlar) ve bunun yanındaki `Files`. Seçtiğiniz bir güncelleme yüklenirken: eski olanın yerine yeni `.AppImage` dosyası takılır. |
-| **Sisteminizde yaptığı değişiklikler** | Yalnızca *Oturum açtığımda başla* seçeneğini açarsanız: `~/.config/autostart` içinde bir dosya, kapatıldığında kaldırılır. |
-| **Yönetici hakları** | Asla istenmez. |
+| **Reads** | Sadece kendi verilerini ve alarm için seçtiğiniz ses dosyalarını. Başlangıç kurulumu açıldığında: diğer aGolden uygulamalarının `Settings/look.json` dosyalarını, **Bring settings from another aGolden app** seçeneğini sunmak için; bunların dışında hiçbir şeyi okumaz. |
+| **Writes** | `~/aGolden/aGoldenTimer/Settings` (zamanlayıcılar, alarmlar, günlük, ayarlar, `look.json`, `logs`) ve yanındaki `Files`. Yedekleme açıkken: yanlarındaki `Backups` ve seçtiğiniz konumlar. Seçtiğiniz bir güncelleme yüklenirken: yeni `.AppImage` dosyası, eskisinin yanına, yerinde değiştirilecek şekilde. **Move…** ile: AppImage dosyası, seçtiğiniz klasöre (eski dosya o zaman silinir). |
+| **Changes to your system** | Sadece *Start when I sign in* seçeneğini açarsanız: `~/.config/autostart` içinde bir dosya, seçeneği kapattığınızda kaldırılır (**Move…** bunu taşınan dosyaya yönlendirir). Ayarladığınız klavye kısayolları, uygulama çalışırken masaüstünün kendi kısayol servisine kaydedilir. |
+| **Administrator rights** | Hiçbir zaman istenmez. |
 
 ### Android
 | | |
 |---|---|
 | **Okur** | Yalnızca kendi verilerini ve seçtiğiniz ses dosyalarını. |
-| **Yazar** | Kendi özel depolama alanını; `Documents/aGoldenApps/aGoldenTimer` içinde kaydettiğiniz dosyaları. |
-| **İzinler** | İnternet; ön plan hizmeti ve bildirimler (çalışan zamanlayıcılar ve alarmlar); kesin alarmlar; tam ekran alarm; diğer uygulamaların üzerinde görüntüleme (kayan baloncuk, *Üstte Açılır*); titreşim; başlatmada çalışma (alarmlarınızı yeniden başlatma sonrası geri getirir); kendi güncellemelerini yükleme (Android sorar). |
-| **Root (isteğe bağlı)** | Yalnızca izin verirseniz: telefon yeniden başlatıldıktan sonra uygulamayı yeniden açar veya bir zamanlayıcı çalışırken uygulama kapatılırsa (`am start`). |
+| **Yazar** | Kendi özel depolama alanı; `Documents/aGoldenApps/aGoldenTimer` içinde kaydettiğiniz dosyalar. |
+| **İzinler** | İnternet; ön plan servisi ve bildirimler (çalışan zamanlayıcılar ve alarmalar); kesin alarmalar; tam ekran alarmı; diğer uygulamaların üzerine görüntüleme (yüzen baloncuk, *Üstte göster*); titreşim; açılışta çalıştırma (yeniden başlatma sonrası alarmalarınızı geri getirmek için); kendi güncellemelerini yükleme (Android sorar). |
+| **Root (isteğe bağlı)** | Yalnızca izin verirseniz: telefon yeniden başlatıldıktan sonra uygulamayı yeniden açar veya bir zamanlayıcı çalışırken kapatıldıysa (`am start`). |
 
-## İnternet Üzerinden Ne Gönderir
+## İnternet üzerinden ne gönderir
 
-**Kendi başına:** hiçbir şey. Yalnızca *Güncellemeleri Kontrol Et* (Windows ve Linux) veya aşağı çekme (Android) tuşuna bastığınızda veya uygulamayı açtığınızda *Uygulama açıldığında güncellemeleri kontrol et* seçeneğini etkinleştirdiğinizde güncelleme kontrolü yapar. Bir güncelleme yalnızca **Şimdi Kur** tuşuna bastığınızda veya *Güncellemeleri otomatik olarak yükle* (açılışta yapılan kontrol için) veya *Güncellemeleri Kontrol Et tuşuna bastığımda hemen yükle* (başlattığınız bir kontrol için) seçeneğini etkinleştirdiğinizde indirilir.
+**Kendi kendine:** Hiçbir şey. Sadece *Güncellemeleri kontrol et* düğmesine bastığınızda (Windows ve Linux) veya aşağı çektiğinizde (Android), ya da *Uygulama açıldığında güncellemeleri kontrol et* seçeneğini açtıysanız her açılışta güncellemeleri kontrol eder. Bir güncelleme yalnızca **Şimdi yükle** düğmesine bastığınızda indirilir ya da *Güncellemeleri otomatik olarak yükle* (açılışta kontrol için) veya *Güncellemeleri kontrol et'e bastığımda hemen yükle* (başlattığınız kontrol için) seçeneğini açtıysanız kendi kendine indirilir.
 
-Geri kalan her şey yalnızca özelliği kullandığınızda gerçekleşir:
+Diğer her şey yalnızca özelliği kullandığınızda gerçekleşir:
 
-- **Güncelleme kontrolleri:** `github.com`: bu deponun "en son sürüm" adresinin işaret ettiği yer (yani en son sürüm) ve **Şimdi Kur** tuşuna bastığınızda dosyanın düz indirme bağlantısı. GitHub, ikisini de saatlik sınıra dahil etmez; eğer hiç "çok fazla" derse, uygulama size tekrar denemeniz gereken zamanı bildirir.
-- **Yazı Tipleri:** hiçbiri. Alfa Slab One, Barlow ve JetBrains Mono uygulamaya dahildir (SIL Open Font License, [FONTS-LICENSE.md](FONTS-LICENSE.md) bölümüne bakın).
+- **Güncelleme kontrolleri:** Windows ve Linux: `github.com`: bu repodaki "en yeni sürüm" adresinin işaret ettiği yer (yani en yeni sürüm) ve **Şimdi yükle** düğmesine bastığınızda dosyanın düz indirme bağlantısı. GitHub, bunların hiçbirini saatlik limitine saymaz; eğer bir gün "çok fazla" derse, uygulama size tekrar denemek için zamanı söyler. Android: `api.github.com` üzerindeki bu repodaki en yeni sürüm ve **Şimdi yükle** düğmesine bastığınızda `github.com` üzerindeki dosyanın indirme bağlantısı.
+- **Yazı tipleri:** Yok. Alfa Slab One, Barlow ve JetBrains Mono uygulamaya gömülüdür (SIL Açık Yazı Tipi Lisansı, bkz. [FONTS-LICENSE.md](FONTS-LICENSE.md)).
+- **WebDAV / Nextcloud** (Windows ve Linux), yalnızca WebDAV yeriyle Yedeklemeyi açtıysanız ve İnternet açıksa: yedek kopyası, yazdığınız adrese (başında `https://` olmalıdır).
+- **Bir yapay zeka hizmeti** (Ayarlar → AI/İnternet, başlangıçta Kapalı). Bu uygulamanın ✨ düğmesi yoktur ve asla bir yapay zekaya bir şey sormaz. Orada yine de bir tane seçerseniz, kart yalnızca model listesini ister (OpenRouter, Diğer hizmet, Bu bilgisayarda) ve *Bağlantıyı test et* düğmesine bastığınızda anahtarınızla kısa bir test gönderir. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Diğer hizmet:** yazdığınız adres; **Bu bilgisayarda (Ollama):** `127.0.0.1:11434`, ki bu asla bilgisayarınızdan ayrılmaz.
 
-- **aGoldenHub kartı ve çubuğu** (Ayarlar → aGoldenHub): kart, diğer herkese açık aGolden uygulamalarından birini ve [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) bağlantısını gösterir; **Uygulamanın alt kısmında aGoldenHub çubuğunu göster** (başlangıçta kapalı) bunları geçen bir çubuk ekler. Her ikisi de
-  düz bağlantıdır: hiçbir şey yüklenmez veya gönderilmez, tıklayana kadar.
+- **aGoldenHub kartı ve çubuğu** (Ayarlar → aGoldenHub): kart, diğer herkese açık aGolden uygulamalarından birini, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) bağlantısıyla gösterir; **Uygulamanın alt kısmında aGoldenHub çubuğunu göster** (başlangıçta kapalı) bunları gezen bir çubuk ekler. İkisi de düz bağlantılardır: birine tıklamadan hiçbir şey yüklenmez veya gönderilmez.
 
-Bu, kod içindeki adreslerin tam listesidir. Hesap, reklam, analiz veya günlük sunucusu yoktur.
+Bu, koddaki adreslerin tam listesi. Hesap yok, reklam yok, analitik yok ve kayıt sunucusu yok. **İnternet** kapalıyken (Ayarlar → AI/İnternet, başlangıçta kapalı), yalnızca güncelleme kontrolleri çevrimiçi olabilir ve yalnızca yukarıda anlatıldığı gibi.
 
-## Açılır Pencereler ve Komut Penceresi
+## Açılır pencereler ve komut pencereleri
 
-Her soru ve mesaj, uygulamanın kendi görünümünde, kendi açılır penceresidir. Bir komut penceresi yalnızca iki durumda görünür ve uygulama içi bir açılır pencere önce bunun ne yapacağını belirtir: bir güncelleme kurulurken (**v…'ye Güncelle**, **Zorla Güncelle** veya **Güncellemeleri Kontrol Et'e bastığımda hemen kur**: Windows'un kendi komut istemi, uygulamanın kapanmasını bekler, yeni sürümü eski .exe dosyasının yerine koyar, uygulamayı yeniden açar ve kendisini kapatır) ve Tehlike Bölgesi'ndeki **Uygulamayı Sıfırla** / **Kaldır** seçeneklerinde (işlemi uygulama kapandıktan sonra tamamlar).
+Her soru ve mesaj, kendi görünümüne sahip olan uygulamanın kendi açılır penceresidir. Bir komut penceresi yalnızca iki durumda gösterilir ve bir uygulama içi açılır pencere, ne yaptığını belirterek bunu önceden bildirir: bir güncelleme yüklenirken (**Update to v…**, **Force update** veya **Install right away when I press Check for updates**: Windows'un kendi komut istemcisi uygulamanın kapanmasını bekler, yeni sürümü eski .exe'nin yerine koyar, uygulamayı tekrar açar ve kendini kapatır) ve Tehlike bölgesindeki **Reset the app** / **Uninstall** için (işlem, uygulama kapandıktan sonra tamamlanır).
 
-**Zorla Kapat** (zaten açık bir tane varken ikinci bir kopya açtığınızda sunulur): açık kopya yönetici olarak çalışıyorsa ve Windows kapatmasına izin vermiyorsa, bir açılır pencere bunu söyler ve önce sorar. Yalnızca **Evet**'e bastıktan sonra uygulama bir kez Windows PowerShell'i penceresiz başlatır, Windows'tan yönetici hakları ister (Windows kendi sorusunu gösterir) ve o kopyayı kapatır; başka hiçbir şey çalıştırılmaz. **Hayır** her şeyi olduğu gibi bırakır.
+**Force close** (zaten açık bir kopya varken ikinci bir kopya açtığınızda önerilir): Açık kopya yönetici olarak çalışıyorsa ve Windows kapatmayı reddediyorsa, bir açılır pencere bunu belirtir ve önce sorar. Yalnızca **Yes** seçildikten sonra uygulama, Windows PowerShell'i bir kez, pencere olmadan başlatır, Windows'tan yönetici hakları ister (Windows kendi sorusunu gösterir) ve o kopyayı kapatır; başka hiçbir şey çalıştırılmaz. **No** seçeneği her şeyi olduğu gibi bırakır.
 
-**Çıkış Yap…?** sorusu (**Çıkış Yapmadan Önce Sor** açık olduğunda gösterilir) bir **Tekrar Sorma** kutusuna sahiptir: bunu işaretleyip **Çıkış Yap**'a bastırmak **Çıkış Yapmadan Önce Sor**'u kapatır ve Ayarlar tekrar açar. Başka hiçbir açılır pencerede böyle bir kutu yoktur; Tehlike Bölgesi ve dosyaları taşıyan veya silen her şey her seferinde sorar.
+**Quit …?** sorusu (**Ask before quitting** açıyken gösterilir) bir **Don't ask again** kutucuğuna sahiptir: Bu kutucuğu işaretleyip **Quit** tuşuna bastığınızda **Ask before quitting** kapatılır ve Ayarlar bunu tekrar açar. Başka hiçbir açılır pencerede böyle bir kutucuğu yoktur; Tehlike bölgesi ve dosyaları taşıyan veya silen her şey her seferinde sorar.
 
-## Kendi Kontrolünüz
+## Kendiniz doğrulayın
 
-- **Kod:** uygulamanın çalıştığı her şey bu depoda (`desktop/` Windows ve Linux için, `app/` Android için).
-- **GitHub tarafından oluşturuldu:** her sürüm, bu koddan ([`.github/workflows/build.yml`](.github/workflows/build.yml)), GitHub'ın kendi makinelerinde GitHub Actions tarafından oluşturulur; hiçbir şey elle yüklenmez. Her sürüm, commit'i adlandırır ve tam derlemeye bağlantı verir.
-- **İmzalı onaylar:** GitHub, her dosyayı oluşturan derlemenin kaydını imzalar. [GitHub CLI](https://cli.github.com) ile:
+- **Kod:** uygulamanın çalıştırdığı her şey bu repodadır (Windows ve Linux için `desktop/`, Android için `app/`).
+- **GitHub tarafından derlendi:** her sürüm, bu koddan GitHub Actions tarafından oluşturulur ([`.github/workflows/build.yml`](.github/workflows/build.yml)), GitHub'ın kendi makinelerinde; hiçbir şey elle yüklenmez. Her sürüm, commit'i adlandırır ve tam derlemeye bağlantı verir.
+- **İmzalı beyanlar:** GitHub, hangi derlemenin her dosyayı oluşturduğunu belgeleyen bir kaydı imzalar. [GitHub CLI](https://cli.github.com) ile:
 
   ```
   gh attestation verify aGoldenTimer.exe -R SirGoldenTaco/agoldentimer-public
@@ -154,10 +162,10 @@ Her soru ve mesaj, uygulamanın kendi görünümünde, kendi açılır penceresi
   gh attestation verify aGoldenTimer.AppImage -R SirGoldenTaco/agoldentimer-public
   ```
 
-- **SHA-256 ve VirusTotal:** Her sürüm, her dosyanın SHA-256 değerini listeler ve VirusTotal taramasını (yaklaşık 70 antivirüs motoru) içeren bağlantıları içerir.
-- **Günlük sunucusu yok:** Uygulama, günlük veya rapor göndermek için bir adrese sahip değildir.
-- **Android imzalama anahtarı** yalnızca aGolden genel sürümlerine aittir; sertifikası hiçbir kişiyi (`CN=aGolden public edition`) belirtmez.
-- **Kendiniz oluşturun:** Depoyu çatallayın ve *Uygulamaları oluştur* iş akışını çalıştırın veya bilgisayarınızda:
+- **SHA-256 and VirusTotal:** her sürüm, her dosyanın SHA-256 değerini listeler ve VirusTotal taramasına (yaklaşık 70 antivirüs motoru) bağlantı verir.
+- **Günlük sunucusu yok:** uygulamanın, günlükleri veya raporları göndermek için bir adresi yoktur.
+- **Android imzalama anahtarı** yalnızca aGolden genel sürümlerine aittir; sertifikası hiçbir kişiyi belirtmez (`CN=aGolden public edition`).
+- **Kendiniz derleyin:** repoyu fork edin ve *Build apps* iş akışını çalıştırın veya bilgisayarınızda:
 
   Windows (Node.js 22):
 
@@ -168,7 +176,7 @@ Her soru ve mesaj, uygulamanın kendi görünümünde, kendi açılır penceresi
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -177,48 +185,54 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Kaldırma
 
-> ⚠️ **Uygulamayı Sıfırla** ve **Kaldır** geri alınamaz: zamanlayıcılarınızı, alarmlarınızı, günlüklerini ve ayarlarını silerler. **Kaydettiğiniz dosyalar kalır** aşağıda işaret kutusunu seçmediğiniz sürece.
+> ⚠️ **Uygulamayı sıfırla** ve **Kaldır** işlemleri geri alınamaz: zamanlayıcılarınızı, alarmlarınızı, bunların günlüklerini ve ayarlarını, anahtarlarını ve hata günlüğünü siler. **Kaydettiğiniz dosyalar**, aşağıdaki kutuyu işaretlememeniz durumunda kalır; Yedekleme'nin kopyaları da (`Backups` ve seçtiğiniz konumlar) kalır: bunları da silmek istiyorsanız kendiniz silin.
 
-**Uygulamadan:** Ayarlar → **Tehlike Bölgesi** (koyu kırmızı, açılana kadar katlanmış). Bir düğmeye 3 kez basın, ardından uygulama bir kez daha sorar ve nelerin gideceğini, nelerin kalacağını tam olarak gösterir; Evet demediğiniz sürece hiçbir şey olmaz.
+**Uygulamadan:** Ayarlar → **Tehlike bölgesi** (koyu kırmızı, açana kadar katlanmış durumda). Bir düğmeye 3 kez basın, ardından uygulama
+bir kez daha sorar ve tam olarak neyin gideceğini ve neyin kalacağını gösterir; Evet demeniz durumunda hiçbir şey gerçekleşmez.
 
-- **Uygulamayı Sıfırla**, `Settings` klasörünü boşaltır ve yeniden açar.
-- **Kaldır**, `Settings` ve `bin` klasörlerini, kısayollarını ve Windows ile birlikte başlatmayı (Linux: oturum açmada) kaldırır, ardından size
-  .exe dosyasının nerede olduğunu söyler (o da yalnızca uygulamanın klasörü içindeyse silinir; aksi takdirde kendiniz silin).
-  **Kaydettiğiniz dosyalar kalır**, **Ayrıca Kaydedilmiş Dosyalarımı Sil (N dosya, X MB)** (başlangıçta işaretli değil) seçeneğini işaretlemediğiniz sürece. Kendi seçtiğiniz bir klasör her zaman kalır. Uygulamanın klasörü yalnızca içinde hiçbir şey kalmadığında gider.
+- **Uygulamayı sıfırla**, `Settings` klasörünü boşaltır ve yeniden açar.
+- **Kaldır**, `Settings` ve `bin` klasörlerini, kısayollarını ve Windows ile başlatma özelliğini (Linux: oturum açma sırasında) kaldırır, ardından
+  .exe dosyasının nerede olduğunu söyler (yalnızca uygulama klasörünün içindeyse silinir; aksi halde kendiniz silin).
+  **Kaydettiğiniz dosyalar**, **Kaydettiğim dosyaları da sil (N dosya, X MB)** kutusunu işaretlememeniz durumunda kalır (başlangıçta işaretli değildir). Kendi
+  seçtiğiniz bir klasör her zaman kalır; `Backups` içinde kopyalar varsa o da kalır (açılır pencere bunu *Bunlar kalır* altında listeler). Uygulama klasörü yalnızca içinde hiçbir şey kalmadıysa gider.
 
-**Elle:**
+**Manuel olarak:**
 
-**Windows:** Kapatın (tepsiden de) ve nereye koyduysanız `aGoldenTimer.exe` dosyasını silin, ardından `C:\Users\<you>\aGolden\aGoldenTimer`
-(içindeki `Files` klasörü kaydettiklerinizi tutar: isterseniz saklayın). *Windows ile Başlatmayı* etkinleştirdiyseniz, önce kapatın. Önceki sürümün `%APPDATA%\aGoldenTimer.exe` klasörü de hala varsa kaldırılabilir.
+**Windows:** Kapatın (görev çubuğundan da) ve `aGoldenTimer.exe` dosyasını nereye koyduysanız oradan silin, ardından `C:\Users\<you>\aGolden\aGoldenTimer`
+( `Files` klasörü kaydettiğiniz dosyaları ve `Backups` Yedekleme'nin kopyalarını içerir: istiyorsanız saklayın). *Windows ile başlat* seçeneğini açtıysanız, önce kapatın. Önceki sürümün `%APPDATA%\aGoldenTimer.exe` klasörü de hâlâ oradaysa silinebilir.
 
-**Linux:** Kapatın (tepsiden de) ve `aGoldenTimer.AppImage` dosyasını silin, ardından `~/aGolden/aGoldenTimer` (ve önceki sürümün `~/.local/share/aGoldenTimer`, hala varsa). *Oturum açtığımda başlatmayı* etkinleştirdiyseniz,
+**Linux:** Kapatın (görev çubuğundan da) ve `aGoldenTimer.AppImage` dosyasını silin, ardından `~/aGolden/aGoldenTimer` (ve hâlâ oradaysa önceki sürümün `~/.local/share/aGoldenTimer` klasörünü). *Oturum açtığımda başlat* seçeneğini açtıysanız,
 önce kapatın (veya `~/.config/autostart` içindeki dosyasını silin).
 
-**Android:** Ayarlar → Tehlike Bölgesi → **Kaldır** (aynı kutuyla: işaretlendiğinde, `Documents/aGoldenApps/aGoldenTimer` içindeki kaydedilmiş dosyalarınız hemen silinir, hatta Android'in kendi kaldırma işlemini iptal etseniz bile), veya herhangi bir uygulamayı kaldırdığınız gibi kaldırın (simgeye uzun basın → Kaldır): ayarlarınız ve anahtarlarınız onunla birlikte gider; `Documents/aGoldenApps/aGoldenTimer` içinde kaydettiğiniz dosyalar kalır.
+**Android:** Ayarlar → Tehlike bölgesi → **Kaldır** (aynı kutuyla: işaretlendiğinde,
+`Documents/aGoldenApps/aGoldenTimer` içindeki kaydettiğiniz dosyalar, ardından Android'in kendi kaldırma işlemini iptal etseniz bile hemen silinir) veya herhangi bir
+uygulama gibi kaldırın (simgesine uzun basın → Kaldır): ayarları ve anahtarları birlikte gider;
+`Documents/aGoldenApps/aGoldenTimer` içinde kaydettiğiniz dosyalar kalır.
 
 ## Notlar
 
-- Windows 10 / 11 (64-bit), Linux (64-bit) ve Android 7 veya daha yeni.
-- Alarmlar Android'de uygulama kapalıyken çalar; Windows ve Linux'ta uygulamanın çalışır durumda olması gerekir (tepside yeterlidir).
-- Bir hobi projesi, herhangi bir garanti olmaksızın, olduğu gibi sağlanmıştır.
-- Bir hata buldunuz mu? [Yeni bir sorun açın](../../issues/new/choose) (kişisel bilgilerinizi dışarıda tutun). Bir güvenlik sorunu mu? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
+- Windows 10 / 11 (64-bit), Linux (64-bit) ve Android 7 veya üzeri.
+- Alarmlar, Android'de uygulama kapalıyken çalar; Windows ve Linux'ta uygulamanın çalışıyor olması gerekir (görev çubuğunda olması yeterlidir).
+- Yedekleme, Günlükler, **Uygulamanın konumu**, küçük pencere, görev çubuğu zamanlayıcısı ve klavye kısayolları yalnızca Windows ve Linux'ta mevcuttur.
+- Bir hobi projesi, olduğu gibi sunulmaktadır, garanti verilmemektedir.
+- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
 
-## Ne değişti
+## Neler değişti
 
-See [CHANGELOG.md](CHANGELOG.md). Her sürüm, önceki sürüme göre değişen dosyaları ve satır satır karşılaştırma bağlantısını da içerir.
+[CHANGELOG.md](CHANGELOG.md) dosyasına bakın. Her sürüm, bir önceki sürümden bu yana değiştirilen dosyaları, satır satır karşılaştırma bağlantısıyla birlikte listeler.
 
-## Licence
+## Lisans
 
 [MIT](LICENSE).
 
-## About
+## Hakkında
 
-Windows, Linux ve Android'de zamanlayıcılar, alarmlar, rastgele zamanlayıcı, yazı tura ve zar atma. Her şey cihazınızda kalır. Hesap yok, takip yok. ⏰✨
+Zamanlayıcılar, kronometre, alarm, rastgele zamanlayıcı, madeni para atma, zar ve seçim listeleri; Windows, Linux ve Android üzerinde. Her şey cihazınızda kalır. Hesap yok, takip yok.

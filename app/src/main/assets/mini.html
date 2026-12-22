@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>aGoldenTimer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#e8e6df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;user-select:none}
+body{display:flex;flex-direction:column;border:1px solid #6b5520;box-sizing:border-box}
+#top{display:flex;align-items:center;gap:6px;padding:4px 6px 0 9px;-webkit-app-region:drag;flex:none}
+#name{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#9aa1ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{-webkit-app-region:no-drag;background:#15171c;border:1px solid #2c3038;color:#e8e6df;border-radius:6px;font:inherit;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer}button:hover{border-color:#e3b341}
+#mid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;-webkit-app-region:drag;container-type:size}
+#time{font-weight:900;font-variant-numeric:tabular-nums;color:#e3b341;line-height:1;white-space:nowrap;font-size:min(86cqh,24cqw)}#time.long{font-size:min(86cqh,17cqw)}body.paused #time{color:#9aa1ad}body.done #time{color:#ff6b3d}
+#fuse{height:5px;background:#15171c;flex:none}#bar{display:block;height:100%;background:linear-gradient(90deg,#e3b341,#ff7b72);width:0}
+#low{display:flex;gap:6px;padding:5px 6px;flex:none;-webkit-app-region:drag}#low span{flex:1}
+</style></head><body>
+<div id="top"><span id="name"></span><button type="button" id="show" title="">⤢</button><button type="button" id="close" title="">✕</button></div>
+<div id="mid"><div id="time">--:--</div></div>
+<div id="fuse"><span id="bar"></span></div>
+<div id="low"><button type="button" id="pause">Pause</button><button type="button" id="add">+1 min</button><span></span></div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, M = window.mini; if (!M) return;
+  M.onData(function (d) { if (!d) return;
+    $("name").textContent = d.label || ""; var t = $("time"); if (t.textContent !== d.text) t.textContent = d.text; t.classList.toggle("long", String(d.text).length > 5);
+    document.body.classList.toggle("paused", d.st === "paused"); document.body.classList.toggle("done", d.st === "ringing");
+    $("bar").style.width = (d.pct >= 0 ? d.pct : 0) + "%"; $("fuse").style.visibility = d.up ? "hidden" : "";
+    $("pause").textContent = d.lbl.pause; $("pause").hidden = !!d.noPause; $("add").textContent = d.lbl.add; $("add").hidden = !!d.noAdd;
+    $("show").title = d.lbl.show; $("close").title = d.lbl.close; });
+  $("pause").onclick = function () { M.act("pause"); }; $("add").onclick = function () { M.act("add"); };
+  $("show").onclick = function () { M.act("show"); }; $("close").onclick = function () { M.act("close"); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") M.act("close"); });
+})();
+</script></body></html>

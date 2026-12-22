@@ -44,6 +44,11 @@ public class MainActivity extends Activity {
     static volatile boolean visible;
     // timer state mirrored from the page, read by the floating bubble
     static volatile String timerState = "idle";
+
+    /** A countdown running or an alarm ringing: an automatic update waits (it restarts the app). */
+    static boolean busyTimer(String st) {
+        return "ringing".equals(st) || "running".equals(st);
+    }
     static volatile long timerEnd, timerRemain;
     static volatile boolean timerHidden;
     static volatile String timerId = "";
@@ -88,12 +93,18 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
                 if ("file".equals(u.getScheme())) return false;
-                startActivity(new Intent(Intent.ACTION_VIEW, u));
+                // (12-17) a link no app on the phone opens (no browser, an odd scheme) used to crash the app
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, u));
+                } catch (Exception e) {
+                    android.widget.Toast.makeText(MainActivity.this, "No app on this phone opens this link.", android.widget.Toast.LENGTH_LONG).show();
+                }
                 return true;
             }
         });
         // Lets the page's "Choose sound" button open the phone's file picker.
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {  return super.onConsoleMessage(m); }
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
                 if (pending != null) pending.onReceiveValue(null);
@@ -364,7 +375,7 @@ public class MainActivity extends Activity {
             try { timerEnd = Long.parseLong(end); } catch (Exception ignored) { }
             try { timerRemain = Long.parseLong(remain); } catch (Exception ignored) { }
             timerHidden = hidden;
-            if (!"ringing".equals(st) && deferredUrl != null && canInstall()) {
+            if (!busyTimer(st) && deferredUrl != null && canInstall()) {
                 final String u = deferredUrl, t = deferredTag; final long z = deferredSize;
                 deferredUrl = null;
                 pageStatus("Installing update " + t.substring(1) + "…");
@@ -381,7 +392,7 @@ public class MainActivity extends Activity {
                         .setTitle("Allow the floating bubble")
                         .setMessage("Android needs your OK to show the timer bubble over other apps. "
                                 + "Turn on \"Allow display over other apps\" for aGoldenTimer, then come back.")
-                        .setPositiveButton("Open settings", (d, w) -> startActivity(new Intent(
+                        .setPositiveButton("Open settings", (d, w) -> openSettings(new Intent(
                                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                                 Uri.parse("package:" + getPackageName()))))
                         .setNegativeButton("Cancel", null)
@@ -551,14 +562,14 @@ public class MainActivity extends Activity {
                 final long fSize = assetSize;
                 if ((force || latest > currentVersionCode()) && fUrl != null) {
                     boolean auto = !manual && !force && prefs().getBoolean("autoInstall", false) && canInstall();
-                    // timers and alarms are saved and set again after the update (BootReceiver), so only a ringing
-                    // alarm holds an update back; the app opens again by itself afterwards
-                    if (auto && !"ringing".equals(timerState)) {
+                    // (12-17) an update restarts the app: it waits while a countdown runs or an alarm rings (alarms waiting
+                    // for their time don't count, they are set again after the update by BootReceiver)
+                    if (auto && !busyTimer(timerState)) {
                         pageStatus("Installing update " + fTag.substring(1) + "…");
                         runOnUiThread(() -> downloadAndInstall(fUrl, fSize, true));
                     } else if (auto) {
                         deferredUrl = fUrl; deferredSize = fSize; deferredTag = fTag;
-                        pageStatus("Update " + fTag.substring(1) + " is ready. It installs as soon as the alarm stops ringing.");
+                        pageStatus("Update " + fTag.substring(1) + " is ready. It installs as soon as no timer is running or ringing.");
                     } else {
                         runOnUiThread(() -> showUpdateDialog(fTag, fUrl, fSize));
                         pageStatus("Update available: " + fTag.substring(1));
@@ -585,6 +596,19 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /** A settings screen some phones don't have: the app's own details page instead, never a crash (12-17). */
+    private void openSettings(Intent i) {
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+            } catch (Exception e2) {
+                android.widget.Toast.makeText(this, "This phone has no such settings screen.", android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
     private boolean canInstall() {
         return Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls();
     }
@@ -600,7 +624,7 @@ public class MainActivity extends Activity {
                 .setTitle("Allow updates")
                 .setMessage("Android needs your OK once before aGoldenTimer can install its own updates. "
                         + "Turn on \"Allow from this source\", then come back.")
-                .setPositiveButton("Open settings", (d, w) -> startActivity(new Intent(
+                .setPositiveButton("Open settings", (d, w) -> openSettings(new Intent(
                         Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + getPackageName()))))
                 .setNegativeButton("Cancel", (d, w) -> pendingAssetUrl = null)

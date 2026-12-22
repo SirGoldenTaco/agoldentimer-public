@@ -25,10 +25,13 @@
       "home.js",
       "agdialog.js",
       "main.js",
+      "backup.js",
       "preload.js",
+      "mini-preload.js",
       "oldhome.js",
       "tray.js",
       "danger.js",
+      "locallog.js",
       "i18n-main.js",
       "icon.png",
       "web/**/*"
